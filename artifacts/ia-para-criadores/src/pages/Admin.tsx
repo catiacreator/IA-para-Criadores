@@ -182,12 +182,11 @@ export default function Admin() {
   const [emailResult, setEmailResult] = useState<{ sent: number; total: number; errors?: string[] } | null>(null);
   const [emailError, setEmailError] = useState("");
 
-  // Invite single user state
+  // Invite single/bulk user state
   const [showInviteForm, setShowInviteForm] = useState(false);
-  const [inviteName, setInviteName] = useState("");
-  const [inviteEmail, setInviteEmail] = useState("");
+  const [inviteEmails, setInviteEmails] = useState("");
   const [inviteLoading, setInviteLoading] = useState(false);
-  const [inviteMsg, setInviteMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [inviteResults, setInviteResults] = useState<{ email: string; ok: boolean; text: string }[]>([]);
 
   // Import state
   const [importParsed, setImportParsed] = useState<{ email: string; name: string }[]>([]);
@@ -347,40 +346,40 @@ export default function Admin() {
     } finally { setConfirmDeleteTool(null); }
   }
 
-  // ── Invite single user ──────────────────────────────────────────────────────
+  // ── Invite users by email ───────────────────────────────────────────────────
   async function handleInvite() {
-    if (!inviteName.trim() || !inviteEmail.trim()) {
-      setInviteMsg({ ok: false, text: "Nome e email são obrigatórios." });
-      return;
-    }
+    const rawEmails = inviteEmails
+      .split(/[\n,;]+/)
+      .map(e => e.trim().toLowerCase())
+      .filter(e => e.includes("@"));
+    if (!rawEmails.length) return;
     setInviteLoading(true);
-    setInviteMsg(null);
-    try {
-      const appUrl = `${window.location.protocol}//${window.location.host}`;
-      const res = await fetch("/api/admin/users/invite", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${token()}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ name: inviteName.trim(), email: inviteEmail.trim(), appUrl }),
-      });
-      const d = await res.json();
-      if (!res.ok) {
-        setInviteMsg({ ok: false, text: d.error || "Erro ao adicionar." });
-      } else {
-        const wasNew = !d.alreadyExisted;
-        const emailNote = d.emailSent
-          ? " Email enviado com sucesso."
-          : d.reason ? ` Conta criada mas email não enviado: ${d.reason}` : "";
-        setInviteMsg({
-          ok: true,
-          text: wasNew
-            ? `✓ ${inviteName.split(" ")[0]} adicionada(o) com sucesso!${emailNote}`
-            : `✓ ${inviteName.split(" ")[0]} já tinha conta — aprovada e email reenviado.${emailNote}`,
+    setInviteResults([]);
+    const appUrl = `${window.location.protocol}//${window.location.host}`;
+    const results: { email: string; ok: boolean; text: string }[] = [];
+    for (const email of rawEmails) {
+      const name = email.split("@")[0].replace(/[._+-]/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      try {
+        const res = await fetch("/api/admin/users/invite", {
+          method: "POST",
+          headers: { Authorization: `Bearer ${token()}`, "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, appUrl }),
         });
-        setInviteName("");
-        setInviteEmail("");
-        await loadUsers();
+        const d = await res.json();
+        if (!res.ok) {
+          results.push({ email, ok: false, text: d.error || "Erro" });
+        } else {
+          const emailNote = d.emailSent ? " · email enviado ✓" : d.reason ? ` · sem email (${d.reason})` : "";
+          results.push({ email, ok: true, text: d.alreadyExisted ? `conta já existia${emailNote}` : `conta criada${emailNote}` });
+        }
+      } catch {
+        results.push({ email, ok: false, text: "Erro de rede" });
       }
-    } finally { setInviteLoading(false); }
+    }
+    setInviteResults(results);
+    setInviteEmails("");
+    await loadUsers();
+    setInviteLoading(false);
   }
 
   // ── CSV import ──────────────────────────────────────────────────────────────
@@ -549,48 +548,58 @@ export default function Admin() {
             {/* Invite Form */}
             {showInviteForm && (
               <div style={{ background: "var(--bg-card)", border: "1px solid var(--border-clr)", borderRadius: 12, padding: "20px 24px", marginBottom: 24 }}>
-                <p style={{ fontSize: 13, fontWeight: 700, color: "var(--t1)", margin: "0 0 16px" }}>
-                  Novo membro — password inicial: <code style={{ background: "rgba(255,107,53,.12)", color: "var(--clr-accent)", padding: "2px 8px", borderRadius: 5, fontFamily: "monospace", fontWeight: 900 }}>creator123</code>
+                <p style={{ fontSize: 13, fontWeight: 700, color: "var(--t1)", margin: "0 0 4px" }}>
+                  Adicionar membros por email
                 </p>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr auto", gap: 10, alignItems: "end" }}>
-                  <div>
-                    <label style={{ fontSize: 10, fontWeight: 700, color: "var(--t2)", textTransform: "uppercase", letterSpacing: ".06em", display: "block", marginBottom: 5 }}>Nome completo *</label>
-                    <input
-                      type="text" value={inviteName} onChange={(e) => setInviteName(e.target.value)}
-                      placeholder="Ex: Maria Santos"
-                      onKeyDown={(e) => e.key === "Enter" && handleInvite()}
-                      style={{ width: "100%", padding: "9px 12px", background: "var(--bg)", border: "1px solid var(--border-clr)", borderRadius: 8, color: "var(--t1)", fontSize: 13, fontFamily: "inherit", outline: "none", boxSizing: "border-box" }}
-                    />
-                  </div>
-                  <div>
-                    <label style={{ fontSize: 10, fontWeight: 700, color: "var(--t2)", textTransform: "uppercase", letterSpacing: ".06em", display: "block", marginBottom: 5 }}>Email *</label>
-                    <input
-                      type="email" value={inviteEmail} onChange={(e) => setInviteEmail(e.target.value)}
-                      placeholder="email@exemplo.com"
-                      onKeyDown={(e) => e.key === "Enter" && handleInvite()}
-                      style={{ width: "100%", padding: "9px 12px", background: "var(--bg)", border: "1px solid var(--border-clr)", borderRadius: 8, color: "var(--t1)", fontSize: 13, fontFamily: "inherit", outline: "none", boxSizing: "border-box" }}
-                    />
-                  </div>
+                <p style={{ fontSize: 12, color: "var(--t3)", margin: "0 0 14px" }}>
+                  Cola um ou vários emails (separados por linha, vírgula ou ponto-e-vírgula). Password inicial: <code style={{ background: "rgba(255,107,53,.12)", color: "var(--clr-accent)", padding: "2px 6px", borderRadius: 4, fontFamily: "monospace", fontWeight: 900 }}>creator123</code>
+                </p>
+                <textarea
+                  value={inviteEmails}
+                  onChange={(e) => setInviteEmails(e.target.value)}
+                  placeholder={"joana@gmail.com\nrui.silva@hotmail.com\nana.ferreira@gmail.com"}
+                  rows={4}
+                  style={{
+                    width: "100%", padding: "10px 12px", background: "var(--bg)",
+                    border: "1px solid var(--border-clr)", borderRadius: 8, color: "var(--t1)",
+                    fontSize: 13, fontFamily: "monospace", outline: "none", resize: "vertical",
+                    boxSizing: "border-box", marginBottom: 12,
+                  }}
+                />
+                <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
                   <button
-                    onClick={handleInvite} disabled={inviteLoading}
+                    onClick={handleInvite}
+                    disabled={inviteLoading || !inviteEmails.trim()}
                     style={{
-                      background: inviteLoading ? "var(--bg-card)" : "var(--clr-accent)",
-                      border: "none", borderRadius: 8, color: "#fff", fontWeight: 700,
-                      fontSize: 13, padding: "9px 20px", cursor: inviteLoading ? "not-allowed" : "pointer",
+                      background: (inviteLoading || !inviteEmails.trim()) ? "var(--bg)" : "var(--clr-accent)",
+                      border: `1px solid ${(inviteLoading || !inviteEmails.trim()) ? "var(--border-clr)" : "transparent"}`,
+                      borderRadius: 8, color: "#fff", fontWeight: 700,
+                      fontSize: 13, padding: "10px 22px", cursor: (inviteLoading || !inviteEmails.trim()) ? "not-allowed" : "pointer",
                       fontFamily: "inherit", whiteSpace: "nowrap",
                     }}
                   >
-                    {inviteLoading ? "A enviar…" : "Adicionar + Enviar email"}
+                    {inviteLoading ? "A processar…" : "Adicionar + Enviar email"}
                   </button>
+                  <span style={{ fontSize: 11, color: "var(--t3)" }}>
+                    {inviteEmails.split(/[\n,;]+/).filter(e => e.trim().includes("@")).length > 0
+                      ? `${inviteEmails.split(/[\n,;]+/).filter(e => e.trim().includes("@")).length} email(s) detectado(s)`
+                      : "Cola os emails acima"}
+                  </span>
                 </div>
-                {inviteMsg && (
-                  <div style={{
-                    marginTop: 12, padding: "10px 14px", borderRadius: 8, fontSize: 12, fontWeight: 600,
-                    background: inviteMsg.ok ? "rgba(76,175,112,.08)" : "rgba(255,96,96,.08)",
-                    border: `1px solid ${inviteMsg.ok ? "rgba(76,175,112,.3)" : "rgba(255,96,96,.3)"}`,
-                    color: inviteMsg.ok ? "#4caf70" : "#ff6060",
-                  }}>
-                    {inviteMsg.text}
+
+                {inviteResults.length > 0 && (
+                  <div style={{ marginTop: 14 }}>
+                    {inviteResults.map((r) => (
+                      <div key={r.email} style={{
+                        display: "flex", alignItems: "center", gap: 10,
+                        padding: "6px 10px", borderRadius: 6, marginBottom: 4, fontSize: 12,
+                        background: r.ok ? "rgba(76,175,112,.06)" : "rgba(255,96,96,.06)",
+                        border: `1px solid ${r.ok ? "rgba(76,175,112,.2)" : "rgba(255,96,96,.2)"}`,
+                      }}>
+                        <span style={{ fontFamily: "monospace", color: r.ok ? "#4caf70" : "#ff6060", fontWeight: 700 }}>{r.email}</span>
+                        <span style={{ color: "var(--t3)" }}>— {r.text}</span>
+                      </div>
+                    ))}
                   </div>
                 )}
               </div>

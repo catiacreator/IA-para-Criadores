@@ -83,14 +83,16 @@ router.delete("/users/:id", async (req: Request, res: Response) => {
 router.post("/users/invite", async (req: Request, res: Response) => {
   if (!await getAdminUser(req, res)) return;
 
-  const { name, email, appUrl } = req.body as { name: string; email: string; appUrl?: string };
-  if (!name?.trim() || !email?.trim()) {
-    res.status(400).json({ error: "Nome e email são obrigatórios." });
+  const { name: rawName, email, appUrl } = req.body as { name?: string; email: string; appUrl?: string };
+  if (!email?.trim()) {
+    res.status(400).json({ error: "Email é obrigatório." });
     return;
   }
+  const emailClean = email.trim().toLowerCase();
+  const name = rawName?.trim() || emailClean.split("@")[0].replace(/[._+-]/g, " ").replace(/\b\w/g, c => c.toUpperCase());
 
   try {
-    const { alreadyExisted } = await createInvitedUser(email.trim().toLowerCase(), name.trim());
+    const { alreadyExisted } = await createInvitedUser(emailClean, name);
 
     const apiKey = process.env["RESEND_API_KEY"];
     if (!apiKey) {
