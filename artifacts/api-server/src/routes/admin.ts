@@ -37,21 +37,21 @@ router.get("/users", (req: Request, res: Response) => {
 
 router.post("/users/:id/approve", (req: Request, res: Response) => {
   if (!getAdminUser(req, res)) return;
-  const ok = updateUserStatus(req.params.id, "approved");
+  const ok = updateUserStatus(String(req.params["id"]), "approved");
   if (!ok) { res.status(404).json({ error: "Utilizador não encontrado." }); return; }
   res.json({ ok: true });
 });
 
 router.post("/users/:id/reject", (req: Request, res: Response) => {
   if (!getAdminUser(req, res)) return;
-  const ok = updateUserStatus(req.params.id, "rejected");
+  const ok = updateUserStatus(String(req.params["id"]), "rejected");
   if (!ok) { res.status(404).json({ error: "Utilizador não encontrado." }); return; }
   res.json({ ok: true });
 });
 
 router.post("/users/:id/pending", (req: Request, res: Response) => {
   if (!getAdminUser(req, res)) return;
-  const ok = updateUserStatus(req.params.id, "pending");
+  const ok = updateUserStatus(String(req.params["id"]), "pending");
   if (!ok) { res.status(404).json({ error: "Utilizador não encontrado." }); return; }
   res.json({ ok: true });
 });
@@ -59,11 +59,11 @@ router.post("/users/:id/pending", (req: Request, res: Response) => {
 router.delete("/users/:id", (req: Request, res: Response) => {
   const admin = getAdminUser(req, res);
   if (!admin) return;
-  if (admin.id === req.params.id) {
+  if (admin.id === String(req.params["id"])) {
     res.status(400).json({ error: "Não podes eliminar a tua própria conta." });
     return;
   }
-  const ok = deleteUser(req.params.id);
+  const ok = deleteUser(String(req.params["id"]));
   if (!ok) { res.status(404).json({ error: "Utilizador não encontrado." }); return; }
   res.json({ ok: true });
 });
@@ -101,7 +101,7 @@ router.post("/tools", (req: Request, res: Response) => {
 router.put("/tools/:id", (req: Request, res: Response) => {
   if (!getAdminUser(req, res)) return;
   const { name, url, tagline, desc, tags, badges, pricingLabel, rating, stars, category, featured } = req.body;
-  const ok = updateCustomTool(req.params.id, {
+  const ok = updateCustomTool(String(req.params["id"]), {
     name,
     url,
     tagline,
@@ -120,7 +120,7 @@ router.put("/tools/:id", (req: Request, res: Response) => {
 
 router.delete("/tools/:id", (req: Request, res: Response) => {
   if (!getAdminUser(req, res)) return;
-  const ok = deleteCustomTool(req.params.id);
+  const ok = deleteCustomTool(String(req.params["id"]));
   if (!ok) { res.status(404).json({ error: "Ferramenta não encontrada." }); return; }
   res.json({ ok: true });
 });
