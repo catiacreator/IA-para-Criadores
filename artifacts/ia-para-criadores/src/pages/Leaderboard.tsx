@@ -6,6 +6,7 @@ import { getInitials } from "@/lib/auth";
 import LeftNav from "@/components/LeftNav";
 import LangPicker from "@/components/LangPicker";
 import { useLang } from "@/lib/i18n";
+import ToolLogo from "@/components/ToolLogo";
 
 type CustomTool = Tool & { createdAt?: string };
 
@@ -133,7 +134,9 @@ export default function Leaderboard() {
                     <div style={{ fontSize: 9, fontWeight: 800, color: med.color, letterSpacing: ".08em", textTransform: "uppercase", marginBottom: 8 }}>
                       #{i + 1} {t("lb_place")}
                     </div>
-                    <div style={{ fontSize: 22, marginBottom: 6 }}>{tool.icon}</div>
+                    <div style={{ marginBottom: 6, display: "flex", justifyContent: "center" }}>
+                      <ToolLogo tool={tool} size={42} borderRadius={10} />
+                    </div>
                     <div style={{ fontSize: 14, fontWeight: 900, color: "var(--t1)", marginBottom: 4, lineHeight: 1.2 }}>{tool.name}</div>
                     <div style={{ fontSize: 11, color: "var(--t3)", marginBottom: 10, lineHeight: 1.4 }}>{tool.tagline}</div>
                     <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
@@ -199,7 +202,7 @@ export default function Leaderboard() {
                   </div>
 
                   {/* Icon */}
-                  <div style={{ fontSize: 20, flexShrink: 0, width: 28, textAlign: "center" }}>{tool.icon}</div>
+                  <ToolLogo tool={tool} size={32} borderRadius={6} fontSize={14} />
 
                   {/* Name + tagline */}
                   <div style={{ flex: 1, minWidth: 0 }}>

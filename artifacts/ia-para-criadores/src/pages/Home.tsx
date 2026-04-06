@@ -6,6 +6,7 @@ import { getInitials } from "@/lib/auth";
 import LeftNav from "@/components/LeftNav";
 import LangPicker from "@/components/LangPicker";
 import { useLang } from "@/lib/i18n";
+import ToolLogo from "@/components/ToolLogo";
 
 export default function Home() {
   const [, navigate] = useLocation();
@@ -405,9 +406,7 @@ export default function Home() {
                 }}>
                 <div>
                   <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 12 }}>
-                    <div style={{ width: 38, height: 38, borderRadius: 8, background: "var(--tag-bg)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 17 }}>
-                      {featuredTool.icon}
-                    </div>
+                    <ToolLogo tool={featuredTool} size={38} borderRadius={8} />
                     <div style={{ display: "flex", gap: 5, flexWrap: "wrap" as const, justifyContent: "flex-end" }}>
                       <BadgeEl type="hot">Destaque</BadgeEl>
                       <BadgeEl type="paid">{featuredTool.pricingLabel || "Pago"}</BadgeEl>
@@ -569,9 +568,7 @@ function ToolCard({ tool }: { tool: Tool }) {
       }}
     >
       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 12 }}>
-        <div style={{ width: 38, height: 38, borderRadius: 8, background: "var(--tag-bg)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 17 }}>
-          {tool.icon}
-        </div>
+        <ToolLogo tool={tool} size={38} borderRadius={8} />
         <div style={{ display: "flex", gap: 5, flexWrap: "wrap" as const, justifyContent: "flex-end" }}>
           {badgesToShow.map((b) => (
             <BadgeEl key={b} type={b}>{badgeLabels[b]}</BadgeEl>
