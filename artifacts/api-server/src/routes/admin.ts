@@ -14,13 +14,13 @@ import {
 
 const router = Router();
 
-function getAdminUser(req: Request, res: Response) {
+async function getAdminUser(req: Request, res: Response) {
   const auth = req.headers.authorization;
   if (!auth?.startsWith("Bearer ")) {
     res.status(401).json({ error: "Sem autenticação." });
     return null;
   }
-  const user = findUserByToken(auth.slice(7));
+  const user = await findUserByToken(auth.slice(7));
   if (!user || !user.isAdmin) {
     res.status(403).json({ error: "Acesso negado." });
     return null;
@@ -30,53 +30,59 @@ function getAdminUser(req: Request, res: Response) {
 
 // ── User management ──────────────────────────────────────────────────────────
 
-router.get("/users", (req: Request, res: Response) => {
-  if (!getAdminUser(req, res)) return;
-  res.json({ users: getAllUsers() });
+router.get("/users", async (req: Request, res: Response) => {
+  if (!await getAdminUser(req, res)) return;
+  try {
+    const users = await getAllUsers();
+    res.json({ users });
+  } catch (err) {
+    console.error("Get users error:", err);
+    res.status(500).json({ error: "Erro ao carregar utilizadores." });
+  }
 });
 
-router.post("/users/:id/approve", (req: Request, res: Response) => {
-  if (!getAdminUser(req, res)) return;
-  const ok = updateUserStatus(String(req.params["id"]), "approved");
+router.post("/users/:id/approve", async (req: Request, res: Response) => {
+  if (!await getAdminUser(req, res)) return;
+  const ok = await updateUserStatus(String(req.params["id"]), "approved");
   if (!ok) { res.status(404).json({ error: "Utilizador não encontrado." }); return; }
   res.json({ ok: true });
 });
 
-router.post("/users/:id/reject", (req: Request, res: Response) => {
-  if (!getAdminUser(req, res)) return;
-  const ok = updateUserStatus(String(req.params["id"]), "rejected");
+router.post("/users/:id/reject", async (req: Request, res: Response) => {
+  if (!await getAdminUser(req, res)) return;
+  const ok = await updateUserStatus(String(req.params["id"]), "rejected");
   if (!ok) { res.status(404).json({ error: "Utilizador não encontrado." }); return; }
   res.json({ ok: true });
 });
 
-router.post("/users/:id/pending", (req: Request, res: Response) => {
-  if (!getAdminUser(req, res)) return;
-  const ok = updateUserStatus(String(req.params["id"]), "pending");
+router.post("/users/:id/pending", async (req: Request, res: Response) => {
+  if (!await getAdminUser(req, res)) return;
+  const ok = await updateUserStatus(String(req.params["id"]), "pending");
   if (!ok) { res.status(404).json({ error: "Utilizador não encontrado." }); return; }
   res.json({ ok: true });
 });
 
-router.delete("/users/:id", (req: Request, res: Response) => {
-  const admin = getAdminUser(req, res);
+router.delete("/users/:id", async (req: Request, res: Response) => {
+  const admin = await getAdminUser(req, res);
   if (!admin) return;
   if (admin.id === String(req.params["id"])) {
     res.status(400).json({ error: "Não podes eliminar a tua própria conta." });
     return;
   }
-  const ok = deleteUser(String(req.params["id"]));
+  const ok = await deleteUser(String(req.params["id"]));
   if (!ok) { res.status(404).json({ error: "Utilizador não encontrado." }); return; }
   res.json({ ok: true });
 });
 
 // ── Custom tools management ───────────────────────────────────────────────────
 
-router.get("/tools", (req: Request, res: Response) => {
-  if (!getAdminUser(req, res)) return;
+router.get("/tools", async (req: Request, res: Response) => {
+  if (!await getAdminUser(req, res)) return;
   res.json({ tools: getAllCustomTools() });
 });
 
-router.post("/tools", (req: Request, res: Response) => {
-  if (!getAdminUser(req, res)) return;
+router.post("/tools", async (req: Request, res: Response) => {
+  if (!await getAdminUser(req, res)) return;
   const { name, url, tagline, desc, tags, badges, pricingLabel, rating, stars, category, featured } = req.body;
   if (!name || !tagline || !desc || !category) {
     res.status(400).json({ error: "Campos obrigatórios em falta: name, tagline, desc, category." });
@@ -98,8 +104,8 @@ router.post("/tools", (req: Request, res: Response) => {
   res.json({ ok: true, tool });
 });
 
-router.put("/tools/:id", (req: Request, res: Response) => {
-  if (!getAdminUser(req, res)) return;
+router.put("/tools/:id", async (req: Request, res: Response) => {
+  if (!await getAdminUser(req, res)) return;
   const { name, url, tagline, desc, tags, badges, pricingLabel, rating, stars, category, featured } = req.body;
   const ok = updateCustomTool(String(req.params["id"]), {
     name,
@@ -118,8 +124,8 @@ router.put("/tools/:id", (req: Request, res: Response) => {
   res.json({ ok: true });
 });
 
-router.delete("/tools/:id", (req: Request, res: Response) => {
-  if (!getAdminUser(req, res)) return;
+router.delete("/tools/:id", async (req: Request, res: Response) => {
+  if (!await getAdminUser(req, res)) return;
   const ok = deleteCustomTool(String(req.params["id"]));
   if (!ok) { res.status(404).json({ error: "Ferramenta não encontrada." }); return; }
   res.json({ ok: true });
@@ -128,7 +134,7 @@ router.delete("/tools/:id", (req: Request, res: Response) => {
 // ── Email broadcast ───────────────────────────────────────────────────────────
 
 router.post("/broadcast", async (req: Request, res: Response) => {
-  if (!getAdminUser(req, res)) return;
+  if (!await getAdminUser(req, res)) return;
 
   const apiKey = process.env["RESEND_API_KEY"];
   if (!apiKey) {
@@ -142,7 +148,7 @@ router.post("/broadcast", async (req: Request, res: Response) => {
     return;
   }
 
-  const users = getAllUsers().filter((u) => u.status === "approved" && !u.isAdmin);
+  const users = (await getAllUsers()).filter((u) => u.status === "approved" && !u.isAdmin);
   if (users.length === 0) {
     res.json({ ok: true, sent: 0, message: "Nenhum utilizador aprovado para enviar." });
     return;

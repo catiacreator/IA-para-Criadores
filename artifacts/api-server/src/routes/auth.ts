@@ -28,7 +28,7 @@ function getBearerToken(req: Request): string | null {
   return auth.slice(7);
 }
 
-router.post("/register", (req: Request, res: Response) => {
+router.post("/register", async (req: Request, res: Response) => {
   const { name, email, password } = req.body ?? {};
   if (!name || !email || !password) {
     res.status(400).json({ error: "Campos obrigatórios em falta." });
@@ -38,70 +38,91 @@ router.post("/register", (req: Request, res: Response) => {
     res.status(400).json({ error: "A password deve ter pelo menos 6 caracteres." });
     return;
   }
-  if (findUserByEmail(email)) {
-    res.status(409).json({ error: "Este email já está registado." });
-    return;
+  try {
+    const existing = await findUserByEmail(email);
+    if (existing) {
+      res.status(409).json({ error: "Este email já está registado." });
+      return;
+    }
+    const user = await createUser(name, email, hashPassword(password));
+    const token = createToken();
+    await saveSession(token, user.id);
+    res.json({ token, user: safeUser(user) });
+  } catch (err) {
+    console.error("Register error:", err);
+    res.status(500).json({ error: "Erro interno. Tenta novamente." });
   }
-  const user = createUser(name, email, hashPassword(password));
-  const token = createToken();
-  saveSession(token, user.id);
-  res.json({ token, user: safeUser(user) });
 });
 
-router.post("/login", (req: Request, res: Response) => {
+router.post("/login", async (req: Request, res: Response) => {
   const { email, password } = req.body ?? {};
   if (!email || !password) {
     res.status(400).json({ error: "Campos obrigatórios em falta." });
     return;
   }
-  const user = findUserByEmail(email);
-  if (!user || user.passwordHash !== hashPassword(password)) {
-    res.status(401).json({ error: "Email ou password incorrectos." });
-    return;
+  try {
+    const user = await findUserByEmail(email);
+    if (!user || user.passwordHash !== hashPassword(password)) {
+      res.status(401).json({ error: "Email ou password incorrectos." });
+      return;
+    }
+    if (user.status === "rejected") {
+      res.status(403).json({ error: "A tua conta foi rejeitada pelo administrador." });
+      return;
+    }
+    const token = createToken();
+    await saveSession(token, user.id);
+    res.json({ token, user: safeUser(user) });
+  } catch (err) {
+    console.error("Login error:", err);
+    res.status(500).json({ error: "Erro interno. Tenta novamente." });
   }
-  if (user.status === "rejected") {
-    res.status(403).json({ error: "A tua conta foi rejeitada pelo administrador." });
-    return;
-  }
-  const token = createToken();
-  saveSession(token, user.id);
-  res.json({ token, user: safeUser(user) });
 });
 
-router.get("/me", (req: Request, res: Response) => {
+router.get("/me", async (req: Request, res: Response) => {
   const token = getBearerToken(req);
   if (!token) { res.status(401).json({ error: "Sem autenticação." }); return; }
-  const user = findUserByToken(token);
-  if (!user) { res.status(401).json({ error: "Sessão inválida." }); return; }
-  res.json({ user: safeUser(user) });
+  try {
+    const user = await findUserByToken(token);
+    if (!user) { res.status(401).json({ error: "Sessão inválida." }); return; }
+    res.json({ user: safeUser(user) });
+  } catch (err) {
+    console.error("Me error:", err);
+    res.status(500).json({ error: "Erro interno." });
+  }
 });
 
-router.post("/logout", (req: Request, res: Response) => {
+router.post("/logout", async (req: Request, res: Response) => {
   const token = getBearerToken(req);
-  if (token) removeSession(token);
+  if (token) await removeSession(token);
   res.json({ ok: true });
 });
 
-router.post("/change-password", (req: Request, res: Response) => {
+router.post("/change-password", async (req: Request, res: Response) => {
   const token = getBearerToken(req);
   if (!token) { res.status(401).json({ error: "Sem autenticação." }); return; }
-  const user = findUserByToken(token);
-  if (!user) { res.status(401).json({ error: "Sessão inválida." }); return; }
-  const { currentPassword, newPassword } = req.body ?? {};
-  if (!currentPassword || !newPassword) {
-    res.status(400).json({ error: "Campos obrigatórios em falta." });
-    return;
+  try {
+    const user = await findUserByToken(token);
+    if (!user) { res.status(401).json({ error: "Sessão inválida." }); return; }
+    const { currentPassword, newPassword } = req.body ?? {};
+    if (!currentPassword || !newPassword) {
+      res.status(400).json({ error: "Campos obrigatórios em falta." });
+      return;
+    }
+    if ((newPassword as string).length < 6) {
+      res.status(400).json({ error: "A nova password deve ter pelo menos 6 caracteres." });
+      return;
+    }
+    if (user.passwordHash !== hashPassword(currentPassword)) {
+      res.status(400).json({ error: "Password actual incorrecta." });
+      return;
+    }
+    await updateUserPassword(user.id, hashPassword(newPassword));
+    res.json({ ok: true });
+  } catch (err) {
+    console.error("Change-password error:", err);
+    res.status(500).json({ error: "Erro interno." });
   }
-  if ((newPassword as string).length < 6) {
-    res.status(400).json({ error: "A nova password deve ter pelo menos 6 caracteres." });
-    return;
-  }
-  if (user.passwordHash !== hashPassword(currentPassword)) {
-    res.status(400).json({ error: "Password actual incorrecta." });
-    return;
-  }
-  updateUserPassword(user.id, hashPassword(newPassword));
-  res.json({ ok: true });
 });
 
 export default router;

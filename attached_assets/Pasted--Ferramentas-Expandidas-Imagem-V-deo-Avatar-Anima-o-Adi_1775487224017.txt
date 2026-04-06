@@ -1,0 +1,216 @@
+# Ferramentas Expandidas — Imagem, Vídeo, Avatar & Animação
+## Adição à lista principal · iapara criadores.pt
+### Abril 2026 — Foco em ferramentas novas e categorias em falta
+
+---
+
+## 01 · GERAÇÃO DE VÍDEO — MODELOS NOVOS 2025/2026 (25 ferramentas)
+
+> Modelos que não estavam na lista anterior — ordenados por relevância actual
+
+| # | Nome | URL | Preço | Modelo/Versão | Para criadores |
+|---|------|-----|-------|---------------|----------------|
+| 1 | Hailuo AI (MiniMax) | https://hailuoai.com | Freemium (200 créditos grátis) | Hailuo 2.3 | Excelente micro-expressões e física. Modelo focado em storytelling. 6s por clip. Melhorado significativamente em Out 2025. |
+| 2 | PixVerse | https://pixverse.ai | Freemium (5/dia grátis) | V6 | Geração mais rápida do mercado (3–5 min). Clips até 8s com áudio integrado (vozes/SFX). Para testar ideias rapidamente. |
+| 3 | Vidu | https://vidu.ai | Freemium | Q3 / 2.0 | Geração em menos de 10s. 55% mais barato que a média do mercado. Consistência de múltiplos personagens na mesma cena. |
+| 4 | Wan (Alibaba) | https://wan.video | Freemium (open source) | 2.6 | Open source da Alibaba. Clips de 15s multi-shot com "Video Roleplay". Disponível para uso local. |
+| 5 | HunyuanVideo (Tencent) | https://hunyuan.tencent.com | Grátis (open source) | 1.5 | Open source do Tencent. 8.3B parâmetros. Corre num RTX 4090 em 75 segundos. Qualidade de topo sem custo de API. |
+| 6 | Higgsfield | https://higgsfield.ai | Freemium | DoP I2V-01 | Controlo de câmara cinematográfico de nível profissional. Para criadores que querem direção de fotografia real nos vídeos. |
+| 7 | Morph Studio | https://morphstudio.com | Freemium | Morph | Transições entre keyframes (imagens separadas). Para criadores que querem narrativas visuais fluidas entre cenas. |
+| 8 | Dreamina / Seedance | https://dreamina.capcut.com | Freemium | Seedance 2.0 | Actualmente #1 no leaderboard Artificial Analysis (Elo 1273). Do mesmo grupo que o CapCut. Muito forte para texto-para-vídeo. |
+| 9 | SkyReels | https://skyreels.ai | Freemium | V4 | #2 no leaderboard com áudio (Elo 1139). Focado em cinematografia e filmes curtos com IA. |
+| 10 | Adobe Firefly Video | https://firefly.adobe.com | Freemium (Creative Cloud) | Firefly Video | O único modelo treinado com dados licenciados — 100% seguro para uso comercial. Integra com Premiere Pro. |
+| 11 | Sora 2 (OpenAI) | https://openai.com | Via ChatGPT Plus | Sora 2 | ⚠️ Consumer app fecha Abril 2026. API disponível até Set 2026. Fisica excepcional, áudio sincronizado. |
+| 12 | LTX Video (Lightricks) | https://ltx.studio | Freemium (open source) | LTX-2 Pro | Open source da Lightricks. Muito rápido e eficiente. Disponível via fal.ai e Replicate. |
+| 13 | Grok Video (xAI) | https://grok.com | Via Grok+ | Grok Imagine 1.0 | Modelo da xAI (Elon Musk). Novo entrant em 2026. API enterprise prevista para breve. |
+| 14 | Meta AI Video | https://ai.meta.com | Via Meta apps | EMU Video | Focado em pesquisa. Influencia modelos de terceiros. Disponível via Meta apps (Instagram, WhatsApp). |
+| 15 | AnimateDiff | https://animatediff.github.io | Grátis (open source) | — | Plugin open source para Stable Diffusion. Cria vídeos em loop e animações. Para criadores técnicos. |
+| 16 | Stable Video Diffusion | https://stability.ai | Grátis (open source) | SVD | Open source da Stability AI. Imagem para vídeo. Para criadores que querem controlo total sem custos. |
+| 17 | Viggle | https://viggle.ai | Freemium | — | Cola imagem de personagem + clip de movimento — o personagem anima com aquele movimento. Para conteúdo viral. |
+| 18 | Kling Omni | https://klingai.com | Pago ($37/mês) | 3.0 Omni | Versão do Kling com geração de áudio nativa simultânea. Som, voz e efeitos no mesmo render que o vídeo. |
+| 19 | MiniMax Video | https://minimaxi.com | Freemium | Image-01 / Music 2.5 | Suite MiniMax: geração de imagem ($0.01/imagem), vídeo e música. Excelente relação qualidade-preço. |
+| 20 | Bytedance Daydream | https://jimeng.jianying.com | Freemium (mercado CN) | JiMeng | Ecossistema ByteDance para vídeos curtos e anúncios. Integra com CapCut. Mais relevante para mercado asiático. |
+| 21 | Google Flow | https://labs.google | Via Google AI Pro | Flow | Ferramenta da Google para produção de vídeo narrativo com personagens consistentes. Usa Veo + Imagen. |
+| 22 | Google Vids | https://workspace.google.com | Grátis (Gmail users) | Vids | Criação de vídeo com IA dentro do Google Workspace. Grátis para utilizadores Gmail. Para apresentações e tutoriais. |
+| 23 | ImagineArt Video | https://www.imagine.art | Freemium | Multi-model | Interface que agrega Kling, Hailuo, PixVerse, Veo 3, Luma Ray2. Para criadores que querem comparar modelos. |
+| 24 | LumeFlow | https://www.lumeflow.ai | Freemium | Multi-model | Agrega Kling, Vidu, Sora-style numa interface. Para criadores que querem experimentar sem conta por ferramenta. |
+| 25 | Luma Ray3 | https://lumalabs.ai | Freemium ($0–7.90/mês) | Ray3.14 | Versão mais recente do Luma Dream Machine. Melhor qualidade cinematic. Preço de entrada baixo. |
+
+---
+
+## 02 · FOTOGRAFIA DE PRODUTO COM IA (20 ferramentas)
+
+| # | Nome | URL | Preço | Especialidade | Para criadores |
+|---|------|-----|-------|---------------|----------------|
+| 26 | Photoroom | https://www.photoroom.com | Freemium ($0–9.99/mês) | Suite completa de produto | Remove fundo, gera cenários lifestyle, Virtual Model para roupa. Batch editing para centenas de imagens. Anima imagens em vídeo. |
+| 27 | Claid.ai | https://claid.ai | Freemium / API | Upscale + melhoria automática | Upscaling, melhoria de iluminação, geração de fundo. API para automação em volume. Para marcas com catálogo grande. |
+| 28 | WeShop AI | https://www.weshop.ai | Freemium | Modelo virtual + produto | Cria modelo de IA customizável para roupa em 60 segundos. Virtual try-on para joias e acessórios. Para criadores de moda. |
+| 29 | SellerPic | https://www.sellerpic.ai | Freemium | E-commerce e produto | Virtual try-on, background remover, image enhancer, lip-sync video, magic eraser. Suite completa para vendedores. |
+| 30 | ProductAI Photo | https://www.productai.photo | Freemium | Produto em cenários pro | Upload de foto de produto — gera cenas profissionais customizadas. Para criadores que vendem produtos online. |
+| 31 | Pebblely | https://pebblely.com | Freemium ($0–19/mês) | Produto em backgrounds temáticos | Gera backgrounds temáticos para produtos de forma muito rápida. 40+ temas prontos. |
+| 32 | Picwing | https://picwing.com | Freemium | Produto em lifestyle scenes | Coloca produto em cenas de lifestyle realistas. Para criadores de e-commerce e social. |
+| 33 | StudioShot AI | https://studioshot.ai | Freemium | Fotos de studio sem studio | Simula iluminação e cenários de estúdio profissional. Para qualquer tipo de produto. |
+| 34 | Bria AI | https://bria.ai | Pago (API) | Imagens comercialmente seguras | Modelos treinados com dados licenciados. Para marcas que precisam de segurança legal absoluta nas imagens. |
+| 35 | Erase.bg | https://erase.bg | Freemium | Remove fundo em bulk | Alternativa ao Remove.bg. Remoção de fundo em massa. Bom preço para volumes grandes. |
+| 36 | PicWish | https://picwish.com | Freemium ($0–9.99/mês) | Melhoria e remoção de fundo | Remove fundo, melhora qualidade, aumenta resolução. Interface simples e rápida. |
+| 37 | Luminar Neo | https://skylum.com/luminar | Pago ($9.95/mês ou $149 lifetime) | Retoque fotográfico com IA | Sky replacement, portrait retouching, luz automática. Para fotógrafos que querem IA sem perder controlo artístico. |
+| 38 | Topaz Photo AI | https://www.topazlabs.com | Pago ($199 one-time) | Upscaling e enhancement máximo | A melhor qualidade de upscaling do mercado. Super Focus para áreas desfocadas específicas. Para qualidade de impressão. |
+| 39 | Remini | https://remini.ai | Freemium ($0–9.99/mês) | Restauração de fotos antigas | Especializado em restaurar e melhorar fotos de baixa qualidade. Para criadores com fotos antigas de marca. |
+| 40 | Lensa AI | https://lensa-app.com | Freemium | Retratos e avatares com filtros | App mobile para retratos com filtros artísticos e geração de avatares estilizados. Popular no Instagram. |
+| 41 | Facetune | https://www.facetuneapp.com | Freemium ($5.99/mês) | Reoque de retratos | App de retoque de faces muito usada por criadores. Dentes, pele, corpo. Para fotos de perfil e posts pessoais. |
+| 42 | Meero | https://www.meero.com | Pago (contacto) | Fotografia automática de produto | Edição automática e consistente de grandes volumes de fotos de produto. Para marcas com catálogo grande. |
+| 43 | Imagen AI | https://imagen-ai.com | Pago ($9.99/mês) | Edição automática no estilo do fotógrafo | Aprende o estilo de edição do fotógrafo e aplica automaticamente. Para criadores com grande volume de fotos. |
+| 44 | Pixelcut | https://www.pixelcut.ai | Freemium | Mobile-first para criadores | App mobile muito popular. Remove fundo, gera assets criativos, edição rápida para social. |
+| 45 | Dzine (StockIMG) | https://dzine.ai | Freemium | Geração de imagem para e-commerce | Especializado em imagens para e-commerce e marketing. Templates por categoria de produto. |
+
+---
+
+## 03 · ANIMAÇÃO & MOTION GRAPHICS (20 ferramentas)
+
+| # | Nome | URL | Preço | Tipo | Para criadores |
+|---|------|-----|-------|------|----------------|
+| 46 | Animaker | https://www.animaker.com | Freemium ($0–49/mês) | 2D animação para social | 10M+ utilizadores. Drag-and-drop. Caracteres customizáveis, 100M+ stock assets, auto-subtitle. Para criadores de conteúdo educativo e marketing. |
+| 47 | Vyond | https://www.vyond.com | Pago ($25–54/mês) | Animação profissional corporativa | O mais profissional da categoria. Automatic lip-sync, AI avatars, tradução automática. Para formação, pitch e conteúdo empresarial. |
+| 48 | Doodly | https://www.doodle.video | Pago ($20–40/mês) | Whiteboard animation | Especializado em animações de quadro branco. 1000+ imagens royalty-free. Para explicar conceitos complexos de forma simples. |
+| 49 | VideoScribe | https://www.videoscribe.co | Pago ($14/mês) | Whiteboard e scribing | Criador original de whiteboard animations. Para criadores educativos que querem estilo mais artístico. |
+| 50 | Toonly | https://www.toonly.com | Pago ($49/mês) | Cartoon explainer videos | Cartoons explicativos simples e rápidos. Para criadores que querem vídeos animados sem curva de aprendizagem. |
+| 51 | Kaiber | https://kaiber.ai | Freemium ($0–30/mês) | Vídeo artístico generativo | Transforma música e imagens em animações com estilo artístico único. Para músicos e criadores de conteúdo artístico. |
+| 52 | LottieFiles | https://lottiefiles.com | Freemium | Animações lightweight web/app | Motion Copilot com IA: descreve o movimento e gera keyframes. Integra com Figma, After Effects. Para criadores com site ou app. |
+| 53 | Rive | https://rive.app | Freemium ($0–25/mês) | Animação interactiva em tempo real | Design, animação e integração em qualquer plataforma. Para criadores com produto digital ou site interactivo. |
+| 54 | Spline | https://spline.design | Freemium | Animação e design 3D no browser | Cria objetos e cenas 3D directamente no browser. Para criadores que querem visuais 3D nos posts. |
+| 55 | Renderforest | https://www.renderforest.com | Freemium ($0–24.99/mês) | Vídeo, logo, mockup tudo em 1 | Suite completa: vídeo animado, logo, site, mockup. Para criadores que precisam de múltiplos tipos de asset numa plataforma. |
+| 56 | Powtoon | https://www.powtoon.com | Freemium ($0–99/mês) | Apresentações animadas | Apresentações e vídeos explicativos animados. Para criadores de conteúdo educativo e empresarial. |
+| 57 | Moovly | https://www.moovly.com | Pago ($25/mês) | Motion graphics acessíveis | Criação de motion graphics sem software desktop. Para criar intro/outro de vídeos e animações de marca. |
+| 58 | Adobe Animate | https://www.adobe.com/animate | Pago ($22.99/mês) | Animação profissional 2D | Software de referência para animação 2D profissional. Para criadores com necessidades de animação complexa. |
+| 59 | Adobe After Effects | https://www.adobe.com/after-effects | Pago ($22.99/mês) | Motion graphics profissional | O standard da indústria para motion graphics. Para criadores com produção avançada e efeitos visuais. |
+| 60 | Blender | https://www.blender.org | Grátis (open source) | 3D profissional completo | Software 3D completo e gratuito. Curva de aprendizagem alta mas sem limitações. Para criadores que querem dominar 3D. |
+| 61 | Cascadeur | https://cascadeur.com | Freemium | Animação de personagem com física | Physics-based character animation. Para criadores de gaming e animação de personagens realista. |
+| 62 | DeepMotion | https://www.deepmotion.com | Freemium ($0–25/mês) | Motion capture por vídeo | Upload de vídeo de pessoa a mover-se — converte em movimento 3D animado. Para criadores sem equipamento de captura. |
+| 63 | Steve.AI | https://www.steve.ai | Freemium ($0–30/mês) | Texto para vídeo animado | Converte artigos e scripts em vídeos animados rapidamente. Para criadores de conteúdo educativo com blog. |
+| 64 | Artbreeder | https://www.artbreeder.com | Freemium | Evolução e combinação de imagens | Combina e evolui imagens de forma criativa. Para criadores que querem explorar variações de personagens e cenários. |
+| 65 | Character Animator (Adobe) | https://www.adobe.com/character-animator | Pago ($22.99/mês) | Puppets em tempo real | Anima personagens em tempo real com webcam e microfone. Para criadores de conteúdo animado ao vivo. |
+
+---
+
+## 04 · EDIÇÃO DE IMAGEM AVANÇADA (15 ferramentas)
+
+| # | Nome | URL | Preço | Especialidade | Para criadores |
+|---|------|-----|-------|---------------|----------------|
+| 66 | Adobe Photoshop | https://www.adobe.com/photoshop | Pago ($22.99/mês) | Editor profissional de referência | Generative Fill com Firefly AI: adiciona, remove e substitui elementos por texto. Para criadores com necessidades avançadas. |
+| 67 | Luminar Neo | https://skylum.com/luminar | Pago ($9.95/mês) | IA para fotografia | Sky replacement, portrait enhancement, luz automática. Para fotógrafos que querem IA sem abrir código. |
+| 68 | Topaz Photo AI | https://www.topazlabs.com | Pago ($199 one-time) | Upscaling e sharpening máximo | Autopilot analisa e aplica melhorias automaticamente. Super Focus para áreas específicas. Qualidade de impressão. |
+| 69 | Pixlr | https://pixlr.com | Freemium ($0–7.99/mês) | Edição browser-based | Alternativa ao Photoshop no browser. Para edições intermédias sem instalação. |
+| 70 | Fotor | https://www.fotor.com | Freemium ($0–8.99/mês) | Edição + design numa plataforma | Combina edição fotográfica com design de posts. Para criadores que querem edição e criação de conteúdo juntos. |
+| 71 | Snapseed | https://snapseed.online | Grátis (Google) | Edição mobile profissional | App gratuita do Google. Ferramentas de nível profissional para edição mobile. Para criadores que editam no telemóvel. |
+| 72 | VSCO | https://vsco.co | Freemium ($0–19.99/mês) | Filtros e estilo de fotografia | Filtros de qualidade para estilo de fotografia consistente. Para criadores com estética fotográfica definida. |
+| 73 | Lightroom Mobile | https://lightroom.adobe.com | Freemium ($0–9.99/mês) | Edição fotográfica profissional mobile | Máscaras com IA, presets, sincronização cloud. Para fotógrafos que editam em mobile e desktop. |
+| 74 | Canva Photo Editor | https://www.canva.com | Freemium | Edição integrada no workflow | Magic Erase, Background Remover, Magic Edit por texto. Para quem já usa Canva e não quer trocar de plataforma. |
+| 75 | Pincel.ai | https://pincel.ai | Freemium | Inpainting e edição rápida | Remove e adiciona elementos em fotos com grande precisão. Para limpeza rápida de imagens de produto. |
+| 76 | Inpaint | https://theinpaint.com | Freemium | Remove objectos indesejados | Especializado em remover elementos de fotos de forma limpa. Para fotos de produto e portraits. |
+| 77 | Let's Enhance | https://letsenhance.io | Freemium ($0–24/mês) | Upscaling de qualidade | Aumenta resolução de imagens mantendo qualidade. Para upscalar logos, fotos antigas e imagens de produto. |
+| 78 | PicMonkey | https://www.picmonkey.com | Pago ($7.99/mês) | Edição e design para criadores | Edição de fotos + templates de design social. Para criadores que querem uma ferramenta completa a preço acessível. |
+| 79 | BeFunky | https://www.befunky.com | Freemium | Edição + colagem + design | Combina edição de foto com criador de colagens e design gráfico. Para criadores de carrosséis e stories. |
+| 80 | Pixelmator Pro | https://www.pixelmator.com | Pago ($49.99 one-time) | Editor Mac profissional acessível | Alternativa ao Photoshop para Mac. Sem subscrição. IA para melhorar e editar imagens. Para criadores Mac. |
+
+---
+
+## 05 · IDENTIDADE VISUAL & BRANDING COM IA (15 ferramentas)
+
+| # | Nome | URL | Preço | Especialidade | Para criadores |
+|---|------|-----|-------|---------------|----------------|
+| 81 | Looka | https://looka.com | Pago ($20–65 one-time) | Logo e brand kit completo | Cria logo + paleta + tipografia + mockups de marca. Para criadores que querem profissionalizar o branding. |
+| 82 | Brandmark | https://brandmark.io | Pago ($25–65 one-time) | Logo com IA | Alternativa ao Looka. Gera logo, paleta e tipografia em segundos. Para quem precisa de logo profissional rapidamente. |
+| 83 | Designs.ai | https://designs.ai | Freemium ($0–49/mês) | Suite de branding completa | Logo, vídeo, copy e social numa plataforma. Para criadores que querem consistência de marca em múltiplos formatos. |
+| 84 | Namecheap Logo Maker | https://www.namecheap.com/logo-maker | Grátis | Logo básico gratuito | Gerador de logo completamente gratuito. Para começar sem investimento. |
+| 85 | Hatchful (Shopify) | https://hatchful.shopify.com | Grátis | Logo para negócios online | Gerador de logo gratuito da Shopify. Para criadores que vendem produtos online. |
+| 86 | Tailor Brands | https://www.tailorbrands.com | Pago ($3.99–9.99/mês) | Branding + registo empresa | Logo + brand kit + presença web + LLC registration. Para criadores que querem profissionalizar o negócio. |
+| 87 | Khroma | https://www.khroma.co | Grátis | Paletas de cor personalizadas | Aprende as preferências de cor e gera paletas infinitas. Para definir ou actualizar o brand kit. |
+| 88 | Coolors | https://coolors.co | Grátis / Pago ($4/mês) | Gerador de paletas de cor | Referência para gerar e testar combinações de cor. Para criadores que definem o visual da marca. |
+| 89 | FontJoy | https://fontjoy.com | Grátis | Combinações de tipografia | Sugere pares de fontes harmoniosos com IA. Para criadores que querem tipografia diferenciada. |
+| 90 | Fontpair | https://fontpair.co | Grátis | Pares de Google Fonts | Biblioteca curada de combinações de Google Fonts. Para criadores que usam fontes gratuitas. |
+| 91 | Recraft | https://www.recraft.ai | Freemium ($0–10/mês) | Brand system em vectores | Cria conjuntos de assets com estilo coerente. Exporta SVG. Para criadores que precisam de assets de marca escaláveis. |
+| 92 | Canva Brand Kit | https://www.canva.com | Freemium | Brand kit integrado no design | Guarda logos, fontes e cores. Aplica automaticamente em todos os designs. Para quem usa Canva como ferramenta principal. |
+| 93 | Fiverr Logo Design | https://www.fiverr.com | $5–500 | Marketplace de designers | Para criadores que preferem trabalho humano. Milhares de designers de logo a preços acessíveis. |
+| 94 | 99designs | https://99designs.com | Pago ($299+) | Concurso de design profissional | Para criadores que querem múltiplas propostas de designers reais. Mais caro mas mais criativo. |
+| 95 | Adobe Illustrator | https://www.adobe.com/illustrator | Pago ($22.99/mês) | Design vectorial profissional | Software de referência para design de marca profissional. Para criadores com necessidades avançadas de design. |
+
+---
+
+## 06 · MOCKUPS & APRESENTAÇÃO DE PRODUTO (10 ferramentas)
+
+| # | Nome | URL | Preço | Para criadores |
+|---|------|-----|-------|----------------|
+| 96 | Smartmockups | https://smartmockups.com | Freemium ($0–9/mês) | Mockups de produto e device em segundos. Para mostrar ebooks, templates e produtos digitais de forma profissional. |
+| 97 | Placeit | https://placeit.net | Freemium ($0–14.95/mês) | Mockups, logos, vídeos e merch numa plataforma. Para criadores de produtos digitais que precisam de apresentações visuais. |
+| 98 | Mockuuups Studio | https://mockuuups.studio | Pago ($9/mês) | Mockups premium de alta qualidade para dispositivos. Para criadores de apps e produtos SaaS. |
+| 99 | Artboard Studio | https://artboard.studio | Freemium | Mockups e design de produto num editor web. Para criar apresentações visuais de produtos digitais. |
+| 100 | Canva Mockups | https://www.canva.com | Freemium | Mockups integrados na biblioteca Canva. Para criadores que já usam Canva e querem mockups sem sair da plataforma. |
+| 101 | Rotato | https://rotato.app | Pago ($12/mês) | Mockups 3D de dispositivos com animação. Para criadores de apps que querem apresentações cinematográficas. |
+| 102 | ScreenSpace | https://www.screenspace.io | Pago ($29/mês) | Vídeos de produto e app com 3D. Para criadores de produtos digitais que querem vídeos de apresentação profissionais. |
+| 103 | Visme | https://www.visme.co | Freemium ($0–29/mês) | Infografias, apresentações e mockups. Para criadores com necessidade de apresentações de dados e produto. |
+| 104 | Piktochart | https://piktochart.com | Freemium | Infografias e apresentações com templates de qualidade. Para criadores de conteúdo educativo e relatórios visuais. |
+| 105 | Beautiful.ai | https://www.beautiful.ai | Pago ($12/mês) | Apresentações que se formatam sozinhas com IA. Para criadores que fazem pitch decks e apresentações de produto. |
+
+---
+
+## 07 · FERRAMENTAS EMERGENTES & NICHO (15 ferramentas)
+
+| # | Nome | URL | Preço | Para criadores |
+|---|------|-----|-------|----------------|
+| 106 | Higgsfield Social | https://higgsfield.ai | Freemium | Vídeos sociais com controlo cinematográfico. Para criadores que querem Reels com qualidade de cinema. |
+| 107 | Vidu Studio | https://vidu.studio | Freemium | Interface simplificada do Vidu para criadores de conteúdo sem experiência técnica. |
+| 108 | Genmo | https://www.genmo.ai | Freemium | Vídeos criativos e artísticos com IA. Para criadores com estética mais artística e experimental. |
+| 109 | Moonvalley | https://moonvalley.ai | Pago (waitlist) | Vídeos de qualidade cinematográfica focados em narrativa. Em waitlist — para criadores avançados. |
+| 110 | Hotshot | https://hotshot.co | Freemium | GIFs e clips curtos com IA. Para criadores de memes e conteúdo viral em formato GIF. |
+| 111 | Hedra Character-1 | https://www.hedra.com | Pago ($8+/mês) | Lip-sync de qualidade de foto única. A forma mais rápida e barata de criar vídeo de avatar sem gravar. |
+| 112 | Puppeteer (Google) | https://labs.google | Grátis (via Google Labs) | Anima personagens 2D com IA. Ferramenta experimental da Google para animação de personagens. |
+| 113 | Sketch to Image (Adobe) | https://firefly.adobe.com | Freemium | Transforma esboços em imagens profissionais. Para criadores que esboçam ideias à mão e querem visualizá-las. |
+| 114 | Whisk (Google) | https://labs.google/whisk | Grátis | Prototipa visuais a partir de imagens de referência. Para criadores que querem explorar estilos visuais rapidamente. |
+| 115 | ImageFX (Google) | https://labs.google/imagefx | Grátis | Geração de imagem grátis com Imagen. Completamente gratuito. Para criadores que querem imagens de qualidade sem custos. |
+| 116 | MusicFX DJ (Google) | https://labs.google/musicfx | Grátis | Gera música ambiente e DJ sets com IA. Completamente gratuito. Para criadores que precisam de som de fundo. |
+| 117 | Dream Track (YouTube) | https://support.google.com/youtube | Grátis (criadores YT) | Música gerada por IA para YouTube Shorts. Powered by Lyria 3. Para criadores de YouTube Shorts. |
+| 118 | ProducerAI (Google) | https://labs.google | Freemium | Criação de música profissional com Lyria 3. Para criadores que querem música de qualidade de produção profissional. |
+| 119 | Lyria 3 (Google DeepMind) | https://deepmind.google | Via Google AI Pro | Modelo de música de topo da Google. Disponível via Gemini e Google Labs. Para criadores com necessidades de música custom. |
+| 120 | Udio API | https://www.udio.com | Freemium | Geração de música de alta qualidade com API para integração em ferramentas de criação. |
+
+---
+
+## TABELA COMPARATIVA — VÍDEO GENERATIVO 2026
+
+> Rankings baseados no Artificial Analysis Video Arena (votação cega de utilizadores)
+
+| Posição | Modelo | Plataforma | Elo (com áudio) | Preço entrada |
+|---------|--------|-----------|-----------------|---------------|
+| #1 | Seedance 2.0 | Dreamina/CapCut | 1219 | Freemium |
+| #2 | SkyReels V4 | SkyReels | 1139 | Freemium |
+| #3 | Kling 3.0 Omni | Kling AI | 1105 | $37/mês |
+| #4 | Kling 3.0 Pro | Kling AI | 1099 | $37/mês |
+| #5 | Veo 3.1 Fast | Google | 1096 | $19.99/mês |
+| — | Hailuo 2.3 | MiniMax | 1219 (sem áudio) | Freemium |
+| — | PixVerse V6 | PixVerse | 1242 (sem áudio) | Freemium |
+| — | Runway Gen-4 | Runway | — | $12/mês |
+| — | Luma Ray3 | Luma Labs | — | $7.90/mês |
+| — | Wan 2.6 | Alibaba | — | Grátis |
+
+---
+
+## NOTAS IMPORTANTES 2026
+
+**Ferramentas encerradas:**
+- ❌ Play.ht — encerrado Dezembro 2025 (Meta)
+- ⚠️ Sora consumer app — fecha Abril 2026 (API continua até Set 2026)
+- ⚠️ Haiper AI — temporariamente inacessível (Março 2026)
+
+**Open source que valem a pena:**
+- HunyuanVideo 1.5 (Tencent) — qualidade de topo, grátis
+- Wan 2.6 (Alibaba) — clips de 15s, grátis
+- LTX-2 Pro (Lightricks) — muito rápido, grátis
+- AnimateDiff — animações em loop, grátis
+- Kokoro TTS — voz de alta qualidade, grátis
+
+**Gratuitos que surpreendem:**
+- Google ImageFX — Imagen grátis
+- Google MusicFX DJ — música grátis
+- Google Dream Track — música para YouTube Shorts grátis
+- Bing Image Creator — DALL·E grátis e sem limite
+- Adobe Podcast Enhance — melhora áudio grátis

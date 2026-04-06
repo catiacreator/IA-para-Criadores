@@ -1,13 +1,14 @@
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from "fs";
-import { join, dirname } from "path";
-import { fileURLToPath } from "url";
+import pg from "pg";
 import crypto from "crypto";
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const DATA_DIR = join(__dirname, "../../data");
-const DB_FILE = join(DATA_DIR, "users.json");
+const { Pool } = pg;
 
 export const ADMIN_EMAIL = "catiacreator@gmail.com";
+
+const pool = new Pool({
+  connectionString: process.env["DATABASE_URL"],
+  ssl: process.env["NODE_ENV"] === "production" ? { rejectUnauthorized: false } : false,
+});
 
 export interface UserRecord {
   id: string;
@@ -19,32 +20,35 @@ export interface UserRecord {
   createdAt: string;
 }
 
-interface DB {
-  users: UserRecord[];
-  sessions: Record<string, string>;
+async function ensureTables(): Promise<void> {
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS iapc_users (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      email TEXT NOT NULL UNIQUE,
+      password_hash TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'pending',
+      is_admin BOOLEAN NOT NULL DEFAULT false,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    CREATE TABLE IF NOT EXISTS iapc_sessions (
+      token TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL REFERENCES iapc_users(id) ON DELETE CASCADE,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+  `);
 }
 
-function ensureDir() {
-  if (!existsSync(DATA_DIR)) mkdirSync(DATA_DIR, { recursive: true });
-}
-
-function readDB(): DB {
-  ensureDir();
-  if (!existsSync(DB_FILE)) {
-    const empty: DB = { users: [], sessions: {} };
-    writeFileSync(DB_FILE, JSON.stringify(empty, null, 2), "utf-8");
-    return empty;
-  }
-  try {
-    return JSON.parse(readFileSync(DB_FILE, "utf-8")) as DB;
-  } catch {
-    return { users: [], sessions: {} };
-  }
-}
-
-function writeDB(db: DB): void {
-  ensureDir();
-  writeFileSync(DB_FILE, JSON.stringify(db, null, 2), "utf-8");
+function rowToUser(row: Record<string, unknown>): UserRecord {
+  return {
+    id: row["id"] as string,
+    name: row["name"] as string,
+    email: row["email"] as string,
+    passwordHash: row["password_hash"] as string,
+    status: row["status"] as "pending" | "approved" | "rejected",
+    isAdmin: row["is_admin"] as boolean,
+    createdAt: (row["created_at"] as Date).toISOString(),
+  };
 }
 
 export function hashPassword(password: string): string {
@@ -58,90 +62,91 @@ export function createToken(): string {
   return crypto.randomUUID();
 }
 
-export function findUserByToken(token: string): UserRecord | null {
-  const db = readDB();
-  const userId = db.sessions[token];
-  if (!userId) return null;
-  return db.users.find((u) => u.id === userId) ?? null;
+export async function findUserByToken(token: string): Promise<UserRecord | null> {
+  await ensureTables();
+  const res = await pool.query(
+    `SELECT u.* FROM iapc_users u
+     JOIN iapc_sessions s ON s.user_id = u.id
+     WHERE s.token = $1`,
+    [token]
+  );
+  return res.rows[0] ? rowToUser(res.rows[0]) : null;
 }
 
-export function findUserByEmail(email: string): UserRecord | null {
-  const db = readDB();
-  return db.users.find((u) => u.email === email.toLowerCase().trim()) ?? null;
+export async function findUserByEmail(email: string): Promise<UserRecord | null> {
+  await ensureTables();
+  const res = await pool.query(
+    "SELECT * FROM iapc_users WHERE email = $1",
+    [email.toLowerCase().trim()]
+  );
+  return res.rows[0] ? rowToUser(res.rows[0]) : null;
 }
 
-export function findUserById(id: string): UserRecord | null {
-  const db = readDB();
-  return db.users.find((u) => u.id === id) ?? null;
+export async function findUserById(id: string): Promise<UserRecord | null> {
+  await ensureTables();
+  const res = await pool.query("SELECT * FROM iapc_users WHERE id = $1", [id]);
+  return res.rows[0] ? rowToUser(res.rows[0]) : null;
 }
 
-export function createUser(
+export async function createUser(
   name: string,
   email: string,
   passwordHash: string
-): UserRecord {
-  const db = readDB();
+): Promise<UserRecord> {
+  await ensureTables();
   const isAdmin = email.toLowerCase().trim() === ADMIN_EMAIL;
-  const user: UserRecord = {
-    id: crypto.randomUUID(),
-    name: name.trim(),
-    email: email.toLowerCase().trim(),
-    passwordHash,
-    status: isAdmin ? "approved" : "pending",
-    isAdmin,
-    createdAt: new Date().toISOString(),
-  };
-  db.users.push(user);
-  writeDB(db);
-  return user;
+  const id = crypto.randomUUID();
+  const status = isAdmin ? "approved" : "pending";
+  const res = await pool.query(
+    `INSERT INTO iapc_users (id, name, email, password_hash, status, is_admin)
+     VALUES ($1, $2, $3, $4, $5, $6)
+     RETURNING *`,
+    [id, name.trim(), email.toLowerCase().trim(), passwordHash, status, isAdmin]
+  );
+  return rowToUser(res.rows[0]);
 }
 
-export function saveSession(token: string, userId: string): void {
-  const db = readDB();
-  db.sessions[token] = userId;
-  writeDB(db);
+export async function saveSession(token: string, userId: string): Promise<void> {
+  await ensureTables();
+  await pool.query(
+    "INSERT INTO iapc_sessions (token, user_id) VALUES ($1, $2) ON CONFLICT (token) DO NOTHING",
+    [token, userId]
+  );
 }
 
-export function removeSession(token: string): void {
-  const db = readDB();
-  delete db.sessions[token];
-  writeDB(db);
+export async function removeSession(token: string): Promise<void> {
+  await pool.query("DELETE FROM iapc_sessions WHERE token = $1", [token]);
 }
 
-export function updateUserStatus(
+export async function updateUserStatus(
   id: string,
   status: "approved" | "rejected" | "pending"
-): boolean {
-  const db = readDB();
-  const idx = db.users.findIndex((u) => u.id === id);
-  if (idx === -1) return false;
-  db.users[idx].status = status;
-  writeDB(db);
-  return true;
+): Promise<boolean> {
+  const res = await pool.query(
+    "UPDATE iapc_users SET status = $1 WHERE id = $2",
+    [status, id]
+  );
+  return (res.rowCount ?? 0) > 0;
 }
 
-export function deleteUser(id: string): boolean {
-  const db = readDB();
-  const idx = db.users.findIndex((u) => u.id === id);
-  if (idx === -1) return false;
-  db.users.splice(idx, 1);
-  for (const [token, uid] of Object.entries(db.sessions)) {
-    if (uid === id) delete db.sessions[token];
-  }
-  writeDB(db);
-  return true;
+export async function deleteUser(id: string): Promise<boolean> {
+  const res = await pool.query("DELETE FROM iapc_users WHERE id = $1", [id]);
+  return (res.rowCount ?? 0) > 0;
 }
 
-export function updateUserPassword(id: string, passwordHash: string): boolean {
-  const db = readDB();
-  const idx = db.users.findIndex((u) => u.id === id);
-  if (idx === -1) return false;
-  db.users[idx].passwordHash = passwordHash;
-  writeDB(db);
-  return true;
+export async function updateUserPassword(id: string, passwordHash: string): Promise<boolean> {
+  const res = await pool.query(
+    "UPDATE iapc_users SET password_hash = $1 WHERE id = $2",
+    [passwordHash, id]
+  );
+  return (res.rowCount ?? 0) > 0;
 }
 
-export function getAllUsers(): Omit<UserRecord, "passwordHash">[] {
-  const db = readDB();
-  return db.users.map(({ passwordHash: _ph, ...rest }) => rest);
+export async function getAllUsers(): Promise<Omit<UserRecord, "passwordHash">[]> {
+  await ensureTables();
+  const res = await pool.query("SELECT * FROM iapc_users ORDER BY created_at DESC");
+  return res.rows.map((row) => {
+    const { passwordHash: _ph, ...rest } = rowToUser(row);
+    return rest;
+  });
 }
