@@ -537,14 +537,13 @@ function BadgeEl({ type, children }: { type: string; children: React.ReactNode }
 }
 
 function ToolCard({ tool }: { tool: Tool }) {
-  const { t } = useLang();
   const badgeLabels: Record<string, string> = {
-    free: tool.pricingLabel || t("badge_free"),
-    paid: tool.pricingLabel || t("badge_paid"),
-    freemium: tool.pricingLabel ? tool.pricingLabel : t("badge_freemium"),
-    hot: tool.pricingLabel || t("badge_hot"),
-    new: t("badge_new"),
-    popular: t("badge_popular"),
+    free: tool.pricingLabel || "Grátis",
+    paid: tool.pricingLabel || "Pago",
+    freemium: tool.pricingLabel || "Freemium",
+    hot: tool.pricingLabel || "Destaque",
+    new: "Novo",
+    popular: "Popular",
   };
 
   // Deduplicate: if freemium + paid (pricing label), just show freemium with label
