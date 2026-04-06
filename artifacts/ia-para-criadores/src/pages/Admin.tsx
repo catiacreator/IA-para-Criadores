@@ -533,7 +533,7 @@ export default function Admin() {
                 <p style={{ fontSize: 13, color: "var(--t3)" }}>Acesso exclusivo a <strong style={{ color: "var(--clr-accent)" }}>catiacreator@gmail.com</strong>.</p>
               </div>
               <button
-                onClick={() => { setShowInviteForm(!showInviteForm); setInviteMsg(null); }}
+                onClick={() => { setShowInviteForm(!showInviteForm); setInviteResults([]); setInviteEmails(""); }}
                 style={{
                   background: showInviteForm ? "var(--bg-card)" : "linear-gradient(135deg,#ff6b35,#ffb347)",
                   border: showInviteForm ? "1px solid var(--border-clr)" : "none",

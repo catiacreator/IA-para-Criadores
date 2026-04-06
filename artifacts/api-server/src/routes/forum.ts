@@ -1,7 +1,7 @@
 import { Router, type Request, type Response } from "express";
 import multer from "multer";
 import crypto from "crypto";
-import { Storage } from "@google-cloud/storage";
+import { objectStorageClient } from "../lib/objectStorage.js";
 import { findUserByToken, findUserById } from "../lib/usersDb.js";
 import {
   createPost, getPosts, getPostById, getPostsByUser, deletePost,
@@ -10,19 +10,15 @@ import {
   type ForumComment,
 } from "../lib/forumDb.js";
 
-// Object Storage (GCS)
+// Object Storage (GCS via Replit sidecar auth)
 const GCS_BUCKET = process.env["DEFAULT_OBJECT_STORAGE_BUCKET_ID"];
-let gcsBucket: import("@google-cloud/storage").Bucket | null = null;
-try {
-  if (GCS_BUCKET) gcsBucket = new Storage().bucket(GCS_BUCKET);
-} catch { /* no-op */ }
 
 async function uploadToGCS(buffer: Buffer, filename: string, mimetype: string): Promise<string> {
-  if (!gcsBucket || !GCS_BUCKET) throw new Error("GCS not configured");
-  const file = gcsBucket.file(`uploads/${filename}`);
-  await file.save(buffer, { contentType: mimetype, resumable: false });
-  await file.makePublic();
-  return `https://storage.googleapis.com/${GCS_BUCKET}/uploads/${filename}`;
+  if (!GCS_BUCKET) throw new Error("GCS not configured");
+  const bucket = objectStorageClient.bucket(GCS_BUCKET);
+  const file = bucket.file(`uploads/${filename}`);
+  await file.save(buffer, { contentType: mimetype, resumable: false, public: false });
+  return `/api/forum/media/${filename}`;
 }
 
 const upload = multer({
@@ -96,6 +92,24 @@ router.post("/upload", upload.single("file"), async (req: Request, res: Response
   } catch (err) {
     console.error("Upload error:", err);
     res.status(500).json({ error: "Erro ao fazer upload do ficheiro." });
+  }
+});
+
+// Serve uploaded media from GCS
+router.get("/media/:filename", async (req: Request, res: Response) => {
+  if (!GCS_BUCKET) { res.status(503).json({ error: "Storage not configured." }); return; }
+  const { filename } = req.params as { filename: string };
+  if (!/^[\w\-]+\.\w{2,5}$/.test(filename)) { res.status(400).end(); return; }
+  try {
+    const bucket = objectStorageClient.bucket(GCS_BUCKET);
+    const file = bucket.file(`uploads/${filename}`);
+    const [meta] = await file.getMetadata();
+    const contentType = (meta.contentType as string) || "application/octet-stream";
+    res.setHeader("Content-Type", contentType);
+    res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+    file.createReadStream().pipe(res);
+  } catch {
+    res.status(404).end();
   }
 });
 
