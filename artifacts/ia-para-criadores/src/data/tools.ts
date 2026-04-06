@@ -23,13 +23,13 @@ export interface Category {
 }
 
 export const CATEGORIES: Category[] = [
-  { id: "all", label: "Todos", count: 302 },
+  { id: "all", label: "Todos", count: 313 },
   { id: "carrosseis", label: "Carrosséis", count: 22 },
   { id: "captions", label: "Captions & Copy", count: 22 },
   { id: "hooks", label: "Hooks & Ideias", count: 18 },
   { id: "reels", label: "Reels & Vídeo", count: 38 },
   { id: "avatares", label: "Avatares & Clone", count: 15 },
-  { id: "imagens", label: "Imagens", count: 35 },
+  { id: "imagens", label: "Imagens", count: 42 },
   { id: "agendamento", label: "Agendamento", count: 15 },
   { id: "analytics", label: "Analytics", count: 18 },
   { id: "hashtags", label: "Hashtags & SEO", count: 10 },
@@ -39,7 +39,7 @@ export const CATEGORIES: Category[] = [
   { id: "thumbnails", label: "Thumbnails", count: 10 },
   { id: "tendencias", label: "Tendências", count: 11 },
   { id: "monetizacao", label: "Monetização", count: 15 },
-  { id: "diversas", label: "Diversas", count: 10 },
+  { id: "diversas", label: "Diversas", count: 14 },
 ];
 
 export const SIDEBAR_CATEGORIES: Category[] = [
@@ -48,7 +48,7 @@ export const SIDEBAR_CATEGORIES: Category[] = [
   { id: "hooks-abertura", label: "Hooks & Ideias", count: 18 },
   { id: "reels-video", label: "Reels & Vídeo", count: 38 },
   { id: "avatares-clone", label: "Avatares & Clone", count: 15 },
-  { id: "imagens-design", label: "Imagens & Design", count: 35 },
+  { id: "imagens-design", label: "Imagens & Design", count: 42 },
   { id: "agendamento", label: "Agendamento", count: 15 },
   { id: "analytics", label: "Analytics & Crescimento", count: 18 },
   { id: "hashtags-seo", label: "Hashtags & SEO", count: 10 },
@@ -58,7 +58,7 @@ export const SIDEBAR_CATEGORIES: Category[] = [
   { id: "thumbnails", label: "Thumbnails & Visuals", count: 10 },
   { id: "pesquisa-tendencias", label: "Pesquisa & Tendências", count: 11 },
   { id: "monetizacao", label: "Monetização", count: 15 },
-  { id: "diversas", label: "Diversas", count: 10 },
+  { id: "diversas", label: "Diversas", count: 14 },
 ];
 
 export const PRICING_FILTERS = [
@@ -266,6 +266,13 @@ export const TOOLS: Tool[] = [
   { id: "freepik-ai", icon: icon(140), name: "Freepik AI", tagline: "Imagens seguras para uso comercial", desc: "Integrado na biblioteca do Freepik. Para criadores que já usam a plataforma. Assets treinados com dados licenciados — seguros comercialmente.", tags: ["Comercial", "Stock", "Freepik"], badges: ["freemium"], rating: 4.1, stars: 4, url: "https://www.freepik.com/ai", category: "imagens-design" },
   { id: "dreamstudio", icon: icon(141), name: "DreamStudio", tagline: "Stable Diffusion sem instalação técnica", desc: "Interface acessível para Stable Diffusion sem instalação técnica. Bom ponto de entrada para criadores que querem explorar geração open source.", tags: ["Stable Diffusion", "Open Source", "Acessível"], badges: ["freemium"], rating: 4.0, stars: 4, url: "https://dreamstudio.ai", category: "imagens-design" },
   { id: "getimg-ai", icon: icon(142), name: "Getimg.ai", tagline: "Suite completa de múltiplos modelos", desc: "Acesso a múltiplos modelos numa interface. Texto-para-imagem, edição, inpainting e expansão de imagem num só lugar.", tags: ["Multi-modelo", "Inpainting", "Suite"], badges: ["freemium"], pricingLabel: "$0–36/mês", rating: 4.2, stars: 4, url: "https://getimg.ai", category: "imagens-design" },
+  { id: "picsart-ai", icon: icon(143), name: "Picsart AI", tagline: "Geração de imagem no telemóvel", desc: "App mobile com geração de imagem por IA. Para criadores que trabalham principalmente no telemóvel e querem criar visuais sem abrir um computador.", tags: ["Mobile", "Imagem", "App"], badges: ["freemium"], rating: 4.1, stars: 4, url: "https://picsart.com", category: "imagens-design" },
+  { id: "tensor-art", icon: icon(144), name: "Tensor.art", tagline: "Modelos Stable Diffusion da comunidade", desc: "Grande biblioteca de modelos da comunidade Stable Diffusion. Para criadores que querem estilos artísticos específicos criados por outros utilizadores.", tags: ["Stable Diffusion", "Comunidade", "Estilos"], badges: ["freemium"], rating: 4.0, stars: 4, url: "https://tensor.art", category: "imagens-design" },
+  { id: "civitai", icon: icon(145), name: "Civitai", tagline: "Maior repositório de modelos SD", desc: "O maior repositório de modelos Stable Diffusion da comunidade. Para criadores técnicos que treinam e partilham modelos com estilos únicos.", tags: ["Modelos", "Comunidade", "Open Source"], badges: ["free"], rating: 4.3, stars: 4, url: "https://civitai.com", category: "imagens-design" },
+  { id: "mage-space", icon: icon(146), name: "Mage.space", tagline: "Múltiplos modelos open source, grátis", desc: "Interface simples para múltiplos modelos open source incluindo SD XL e Flux. Para criadores que querem explorar sem compromisso financeiro.", tags: ["Open Source", "Flux", "Grátis"], badges: ["freemium"], rating: 4.0, stars: 4, url: "https://www.mage.space", category: "imagens-design" },
+  { id: "perchance-ai", icon: icon(147), name: "Perchance AI", tagline: "Geração de imagem completamente gratuita", desc: "Geração de imagem completamente gratuita e sem limites. Qualidade básica mas sem custos — para ideação rápida e volume.", tags: ["Grátis", "Sem Limites", "Imagem"], badges: ["free"], rating: 3.9, stars: 4, url: "https://perchance.org", category: "imagens-design" },
+  { id: "this-person", icon: icon(148), name: "This Person Does Not Exist", tagline: "Rostos fotorrealistas de pessoas inexistentes", desc: "Gera rostos fotorrealistas de pessoas que não existem. Para criadores que precisam de faces para mockups, thumbnails e protótipos de conteúdo.", tags: ["Rostos", "Mockup", "Fotorrealismo"], badges: ["free"], rating: 4.1, stars: 4, url: "https://thispersondoesnotexist.com", category: "imagens-design" },
+  { id: "generated-photos", icon: icon(149), name: "Generated Photos", tagline: "Banco de rostos gerados por IA", desc: "Biblioteca de rostos gerados por IA para uso comercial. Para criadores de conteúdo e publicidade que precisam de faces diversas sem preocupações éticas.", tags: ["Rostos", "Comercial", "Diversidade"], badges: ["freemium"], rating: 4.0, stars: 4, url: "https://generated.photos", category: "imagens-design" },
 
   // ── 06 · AGENDAMENTO ─────────────────────────────────────────
   { id: "later", icon: icon(113), name: "Later", tagline: "Agendamento visual para Instagram", desc: "O mais popular para Instagram. Pré-visualização do feed, agendamento de carrosséis, analytics básicos.", tags: ["Agendamento", "Feed", "Instagram"], badges: ["freemium"], pricingLabel: "$0–80/mês", rating: 4.3, stars: 4, url: "https://later.com", category: "agendamento" },
@@ -439,6 +446,10 @@ export const TOOLS: Tool[] = [
   { id: "tally", icon: icon(248), name: "Tally", tagline: "Formulários gratuitos com estilo", desc: "Alternativa gratuita ao Typeform. Para captura de leads e questionários simples.", tags: ["Formulários", "Gratuito", "Leads"], badges: ["freemium"], rating: 4.4, stars: 5, url: "https://tally.so", category: "diversas" },
   { id: "calendly", icon: icon(249), name: "Calendly", tagline: "Agendamento automático de chamadas", desc: "Para marcar calls de mentoria, consultas e collaborações. Sem ir e vir de emails.", tags: ["Agendamento", "Mentoria", "Calls"], badges: ["freemium"], pricingLabel: "$0–16/mês", rating: 4.5, stars: 5, url: "https://calendly.com", category: "diversas" },
   { id: "loom", icon: icon(250), name: "Loom", tagline: "Vídeos assíncronos rápidos", desc: "Grava ecrã + cara em segundos. Para tutoriais, feedback a clientes e onboarding de mentoria.", tags: ["Vídeo", "Tutoriais", "Feedback"], badges: ["freemium"], pricingLabel: "$0–15/mês", rating: 4.5, stars: 5, url: "https://www.loom.com", category: "diversas" },
+  { id: "fal-ai", icon: icon(251), name: "Fal.ai", tagline: "600+ modelos de IA via API, 30-50% mais barato", desc: "Acesso a 600+ modelos de imagem e vídeo via API — Flux, Recraft, Kling, Runway e muitos mais. 30–50% mais barato que usar cada ferramenta separadamente.", tags: ["API", "Modelos", "Imagem"], badges: ["freemium"], rating: 4.5, stars: 5, url: "https://fal.ai", category: "diversas" },
+  { id: "replicate", icon: icon(252), name: "Replicate", tagline: "200+ modelos IA via API com documentação clara", desc: "Alternativa ao Fal.ai com melhor documentação. Para criadores técnicos que querem acesso a modelos específicos incluindo Flux e Stable Diffusion.", tags: ["API", "Open Source", "Modelos"], badges: ["freemium"], rating: 4.3, stars: 4, url: "https://replicate.com", category: "diversas" },
+  { id: "poe", icon: icon(253), name: "Poe", tagline: "100+ modelos de IA numa interface só", desc: "Acesso a dezenas de modelos de texto e imagem numa única interface — Claude, GPT, Flux, vídeo e mais. Para criadores que querem experimentar múltiplos modelos.", tags: ["Multi-modelo", "Claude", "GPT"], badges: ["freemium"], rating: 4.2, stars: 4, url: "https://poe.com", category: "diversas" },
+  { id: "galaxy-ai", icon: icon(254), name: "Galaxy.ai", tagline: "2000+ ferramentas IA numa subscrição", desc: "Plataforma que agrega 2000+ ferramentas IA com texto, imagem e vídeo. Para criadores que querem máxima variedade com um único pagamento mensal.", tags: ["Agregador", "Multi-ferramenta", "Subscrição"], badges: ["paid"], rating: 4.0, stars: 4, url: "https://galaxy.ai", category: "diversas" },
 ];
 
 export function getStarString(count: number): string {
