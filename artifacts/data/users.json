@@ -1,0 +1,16 @@
+{
+  "users": [
+    {
+      "id": "784220a9-0557-4db9-8f9c-ef0aec70f663",
+      "name": "Cátia Creator",
+      "email": "catiacreator@gmail.com",
+      "passwordHash": "61afe92428d77c598a0df826024f8e3b16a098bcb5aa53dc764145f5294469c8",
+      "status": "approved",
+      "isAdmin": true,
+      "createdAt": "2026-04-06T11:31:56.664Z"
+    }
+  ],
+  "sessions": {
+    "c54cc75b-619d-4e30-876f-7389cf95be31": "784220a9-0557-4db9-8f9c-ef0aec70f663"
+  }
+}

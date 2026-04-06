@@ -1,12 +1,14 @@
 import { useState } from "react";
-import { useLocation } from "wouter";
+import { useLocation, useSearch } from "wouter";
 import { register, login } from "@/lib/auth";
 import { useAuth } from "@/hooks/useAuth";
 
 export default function Login() {
   const [, navigate] = useLocation();
+  const search = useSearch();
+  const queryMode = new URLSearchParams(search).get("mode");
   const { refresh } = useAuth();
-  const [mode, setMode] = useState<"login" | "register">("login");
+  const [mode, setMode] = useState<"login" | "register">(queryMode === "register" ? "register" : "login");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -176,7 +178,7 @@ export default function Login() {
       </div>
 
       <p style={{ marginTop: 24, fontSize: 12, color: "var(--t3)", textAlign: "center", lineHeight: 1.6 }}>
-        Os teus dados ficam apenas neste dispositivo.
+        Acesso sujeito a aprovação pela administração.
       </p>
     </div>
   );

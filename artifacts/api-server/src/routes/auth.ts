@@ -1,0 +1,107 @@
+import { Router, type Request, type Response } from "express";
+import {
+  findUserByEmail,
+  findUserByToken,
+  createUser,
+  saveSession,
+  removeSession,
+  updateUserPassword,
+  hashPassword,
+  createToken,
+} from "../lib/usersDb.js";
+
+const router = Router();
+
+function safeUser(u: {
+  id: string;
+  name: string;
+  email: string;
+  status: string;
+  isAdmin: boolean;
+}) {
+  return { id: u.id, name: u.name, email: u.email, status: u.status, isAdmin: u.isAdmin };
+}
+
+function getBearerToken(req: Request): string | null {
+  const auth = req.headers.authorization;
+  if (!auth?.startsWith("Bearer ")) return null;
+  return auth.slice(7);
+}
+
+router.post("/register", (req: Request, res: Response) => {
+  const { name, email, password } = req.body ?? {};
+  if (!name || !email || !password) {
+    res.status(400).json({ error: "Campos obrigatórios em falta." });
+    return;
+  }
+  if ((password as string).length < 6) {
+    res.status(400).json({ error: "A password deve ter pelo menos 6 caracteres." });
+    return;
+  }
+  if (findUserByEmail(email)) {
+    res.status(409).json({ error: "Este email já está registado." });
+    return;
+  }
+  const user = createUser(name, email, hashPassword(password));
+  const token = createToken();
+  saveSession(token, user.id);
+  res.json({ token, user: safeUser(user) });
+});
+
+router.post("/login", (req: Request, res: Response) => {
+  const { email, password } = req.body ?? {};
+  if (!email || !password) {
+    res.status(400).json({ error: "Campos obrigatórios em falta." });
+    return;
+  }
+  const user = findUserByEmail(email);
+  if (!user || user.passwordHash !== hashPassword(password)) {
+    res.status(401).json({ error: "Email ou password incorrectos." });
+    return;
+  }
+  if (user.status === "rejected") {
+    res.status(403).json({ error: "A tua conta foi rejeitada pelo administrador." });
+    return;
+  }
+  const token = createToken();
+  saveSession(token, user.id);
+  res.json({ token, user: safeUser(user) });
+});
+
+router.get("/me", (req: Request, res: Response) => {
+  const token = getBearerToken(req);
+  if (!token) { res.status(401).json({ error: "Sem autenticação." }); return; }
+  const user = findUserByToken(token);
+  if (!user) { res.status(401).json({ error: "Sessão inválida." }); return; }
+  res.json({ user: safeUser(user) });
+});
+
+router.post("/logout", (req: Request, res: Response) => {
+  const token = getBearerToken(req);
+  if (token) removeSession(token);
+  res.json({ ok: true });
+});
+
+router.post("/change-password", (req: Request, res: Response) => {
+  const token = getBearerToken(req);
+  if (!token) { res.status(401).json({ error: "Sem autenticação." }); return; }
+  const user = findUserByToken(token);
+  if (!user) { res.status(401).json({ error: "Sessão inválida." }); return; }
+  const { currentPassword, newPassword } = req.body ?? {};
+  if (!currentPassword || !newPassword) {
+    res.status(400).json({ error: "Campos obrigatórios em falta." });
+    return;
+  }
+  if ((newPassword as string).length < 6) {
+    res.status(400).json({ error: "A nova password deve ter pelo menos 6 caracteres." });
+    return;
+  }
+  if (user.passwordHash !== hashPassword(currentPassword)) {
+    res.status(400).json({ error: "Password actual incorrecta." });
+    return;
+  }
+  updateUserPassword(user.id, hashPassword(newPassword));
+  res.json({ ok: true });
+});
+
+export default router;

@@ -48,6 +48,7 @@ export default function Profile() {
   }
 
   const initials = getInitials(session.name);
+  const isAdmin = session.isAdmin;
 
   return (
     <div style={{
@@ -211,6 +212,33 @@ export default function Profile() {
             </button>
           </form>
         </div>
+
+        {/* Admin link */}
+        {isAdmin && (
+          <div style={{
+            background: "var(--bg-card)",
+            border: "1px solid rgba(255,179,71,.3)",
+            borderRadius: 14, padding: "24px 32px",
+            display: "flex", alignItems: "center", justifyContent: "space-between",
+            marginBottom: 20,
+          }}>
+            <div>
+              <div style={{ fontSize: 13, fontWeight: 700, color: "var(--t1)", marginBottom: 3 }}>Painel de administração</div>
+              <div style={{ fontSize: 11, color: "var(--t3)" }}>Gere os pedidos de acesso à plataforma.</div>
+            </div>
+            <button
+              onClick={() => navigate("/admin")}
+              style={{
+                background: "rgba(255,179,71,.12)", border: "1px solid rgba(255,179,71,.3)",
+                color: "var(--clr-amber)", padding: "9px 18px", borderRadius: 7,
+                fontSize: 11, fontWeight: 800, letterSpacing: ".05em", textTransform: "uppercase",
+                cursor: "pointer", fontFamily: "inherit",
+              }}
+            >
+              Ir para admin →
+            </button>
+          </div>
+        )}
 
         {/* Logout button */}
         <div style={{

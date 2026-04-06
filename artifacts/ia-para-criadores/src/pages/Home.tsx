@@ -243,7 +243,83 @@ export default function Home() {
         ))}
       </div>
 
-      {/* MAIN LAYOUT */}
+      {/* ACCESS GATE */}
+      {!session ? (
+        <div id="ferramentas" style={{
+          maxWidth: 520, margin: "60px auto", padding: "0 24px", textAlign: "center",
+        }}>
+          <div style={{
+            background: "var(--bg-card)", border: "1px solid var(--border-clr)",
+            borderRadius: 16, padding: "48px 40px",
+          }}>
+            <div style={{ fontSize: 36, marginBottom: 16 }}>🔒</div>
+            <h2 style={{ fontSize: 20, fontWeight: 900, color: "var(--t1)", marginBottom: 10, letterSpacing: "-.02em" }}>
+              Acesso reservado
+            </h2>
+            <p style={{ fontSize: 13, color: "var(--t2)", lineHeight: 1.65, marginBottom: 28 }}>
+              Esta biblioteca é curada e exclusiva. Cria a tua conta e aguarda aprovação para teres acesso a {" "}
+              <strong style={{ color: "var(--clr-accent)" }}>313 ferramentas de IA</strong> testadas por @catiacreator.
+            </p>
+            <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
+              <button
+                onClick={() => navigate("/login?mode=register")}
+                style={{
+                  background: "var(--clr-accent)", border: "none", color: "#fff",
+                  padding: "12px 24px", borderRadius: 8, fontSize: 12, fontWeight: 800,
+                  letterSpacing: ".04em", textTransform: "uppercase", cursor: "pointer", fontFamily: "inherit",
+                }}
+              >
+                Criar conta
+              </button>
+              <button
+                onClick={() => navigate("/login")}
+                style={{
+                  background: "transparent", border: "1px solid var(--border-clr)", color: "var(--t2)",
+                  padding: "12px 24px", borderRadius: 8, fontSize: 12, fontWeight: 700,
+                  letterSpacing: ".04em", textTransform: "uppercase", cursor: "pointer", fontFamily: "inherit",
+                }}
+              >
+                Entrar
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : session.status === "pending" ? (
+        <div id="ferramentas" style={{
+          maxWidth: 520, margin: "60px auto", padding: "0 24px", textAlign: "center",
+        }}>
+          <div style={{
+            background: "var(--bg-card)", border: "1px solid rgba(255,179,71,.25)",
+            borderRadius: 16, padding: "48px 40px",
+          }}>
+            <div style={{ fontSize: 36, marginBottom: 16 }}>⏳</div>
+            <h2 style={{ fontSize: 20, fontWeight: 900, color: "var(--t1)", marginBottom: 10, letterSpacing: "-.02em" }}>
+              Conta pendente de aprovação
+            </h2>
+            <p style={{ fontSize: 13, color: "var(--t2)", lineHeight: 1.65 }}>
+              Olá <strong style={{ color: "var(--clr-accent)" }}>{session.name}</strong>! O teu pedido de acesso foi recebido.{" "}
+              A Cátia irá aprovar a tua conta em breve — receberás acesso assim que for validada.
+            </p>
+          </div>
+        </div>
+      ) : session.status === "rejected" ? (
+        <div id="ferramentas" style={{
+          maxWidth: 520, margin: "60px auto", padding: "0 24px", textAlign: "center",
+        }}>
+          <div style={{
+            background: "var(--bg-card)", border: "1px solid rgba(255,96,96,.25)",
+            borderRadius: 16, padding: "48px 40px",
+          }}>
+            <div style={{ fontSize: 36, marginBottom: 16 }}>❌</div>
+            <h2 style={{ fontSize: 20, fontWeight: 900, color: "var(--t1)", marginBottom: 10, letterSpacing: "-.02em" }}>
+              Acesso não aprovado
+            </h2>
+            <p style={{ fontSize: 13, color: "var(--t2)", lineHeight: 1.65 }}>
+              O teu pedido de acesso não foi aprovado. Para mais informações, contacta @catiacreator no Instagram.
+            </p>
+          </div>
+        </div>
+      ) : (
       <div id="ferramentas" style={{
         maxWidth: 1120,
         margin: "0 auto",
@@ -419,6 +495,7 @@ export default function Home() {
           </div>
         </div>
       </div>
+      )}
 
       {/* NEWSLETTER */}
       <section style={{ background: "var(--bg-card)", borderTop: "1px solid var(--border-clr)", padding: "56px 32px", textAlign: "center" }}>

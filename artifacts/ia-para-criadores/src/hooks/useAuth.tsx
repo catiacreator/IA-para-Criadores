@@ -1,23 +1,37 @@
-import { createContext, useContext, useState, useCallback, type ReactNode } from "react";
-import { getSession, clearSession, type Session } from "@/lib/auth";
+import {
+  createContext,
+  useContext,
+  useState,
+  useCallback,
+  useEffect,
+  type ReactNode,
+} from "react";
+import { getSession, clearSession, refreshSession, type Session } from "@/lib/auth";
 
 interface AuthContextValue {
   session: Session | null;
-  refresh: () => void;
+  refresh: () => Promise<void>;
   logout: () => void;
 }
 
 const AuthContext = createContext<AuthContextValue>({
   session: null,
-  refresh: () => {},
+  refresh: async () => {},
   logout: () => {},
 });
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(() => getSession());
 
-  const refresh = useCallback(() => {
-    setSession(getSession());
+  useEffect(() => {
+    refreshSession().then((user) => {
+      if (user) setSession(user);
+    });
+  }, []);
+
+  const refresh = useCallback(async () => {
+    const user = await refreshSession();
+    setSession(user);
   }, []);
 
   const logout = useCallback(() => {
