@@ -6,6 +6,7 @@ import { getInitials } from "@/lib/auth";
 import LeftNav from "@/components/LeftNav";
 import LangPicker from "@/components/LangPicker";
 import { useLang } from "@/lib/i18n";
+import { getTranslatedTool } from "@/lib/toolI18n";
 import ToolLogo from "@/components/ToolLogo";
 
 type CustomTool = Tool & { createdAt?: string };
@@ -30,7 +31,7 @@ const MEDAL: Record<number, { emoji: string; color: string; bg: string }> = {
 export default function Leaderboard() {
   const [, navigate] = useLocation();
   const { session } = useAuth();
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [activeCat, setActiveCat] = useState<string>("all");
   const [customTools, setCustomTools] = useState<CustomTool[]>([]);
 
@@ -50,9 +51,9 @@ export default function Leaderboard() {
   }, [customTools]);
 
   const displayed = useMemo(() => {
-    if (activeCat === "all") return rankedTools;
-    return rankedTools.filter((t) => t.category === activeCat);
-  }, [rankedTools, activeCat]);
+    const filtered = activeCat === "all" ? rankedTools : rankedTools.filter((t) => t.category === activeCat);
+    return filtered.map((t) => getTranslatedTool(t, lang));
+  }, [rankedTools, activeCat, lang]);
 
   const catCounts = useMemo(() => {
     const map: Record<string, number> = {};

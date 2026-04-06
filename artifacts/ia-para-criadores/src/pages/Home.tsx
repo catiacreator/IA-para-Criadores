@@ -6,12 +6,13 @@ import { getInitials } from "@/lib/auth";
 import LeftNav from "@/components/LeftNav";
 import LangPicker from "@/components/LangPicker";
 import { useLang } from "@/lib/i18n";
+import { getTranslatedTool } from "@/lib/toolI18n";
 import ToolLogo from "@/components/ToolLogo";
 
 export default function Home() {
   const [, navigate] = useLocation();
   const { session } = useAuth();
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [activeSidebarCat, setActiveSidebarCat] = useState("carrosseis-slides");
   const [activePricing, setActivePricing] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
@@ -58,10 +59,11 @@ export default function Home() {
     return tools;
   }, [activeSidebarCat, activePricing, searchQuery, customTools]);
 
-  const featuredTool = !searchQuery && !activePricing
+  const featuredToolRaw = !searchQuery && !activePricing
     ? filteredTools.find((t) => t.featured)
     : null;
-  const regularTools = filteredTools.filter((t) => !t.featured || featuredTool === null);
+  const featuredTool = featuredToolRaw ? getTranslatedTool(featuredToolRaw, lang) : null;
+  const regularTools = filteredTools.filter((t) => !t.featured || featuredToolRaw === null);
 
   const currentCatLabel =
     searchQuery ? `Resultados para "${searchQuery}"`
@@ -536,7 +538,9 @@ function BadgeEl({ type, children }: { type: string; children: React.ReactNode }
   );
 }
 
-function ToolCard({ tool }: { tool: Tool }) {
+function ToolCard({ tool: rawTool }: { tool: Tool }) {
+  const { lang, t } = useLang();
+  const tool = getTranslatedTool(rawTool, lang);
   const badgeLabels: Record<string, string> = {
     free: tool.pricingLabel || "Grátis",
     paid: tool.pricingLabel || "Pago",
