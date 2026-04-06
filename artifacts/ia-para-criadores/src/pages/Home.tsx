@@ -206,7 +206,7 @@ export default function Home() {
         </form>
         <div style={{ display: "flex", justifyContent: "center", gap: 36 }}>
           {[
-            { num: "313", lblKey: "stat_tools" },
+            { num: "422", lblKey: "stat_tools" },
             { num: "16", lblKey: "stat_cats" },
             { num: "100%", lblKey: "stat_tested" },
           ].map((stat) => (

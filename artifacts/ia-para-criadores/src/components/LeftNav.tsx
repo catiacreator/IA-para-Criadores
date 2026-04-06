@@ -166,7 +166,7 @@ export default function LeftNav({ activeCat, onCatClick, showCats = false }: Lef
           {t("platform_section")}
         </div>
         {[
-          { labelKey: "platform_tools", value: "313+" },
+          { labelKey: "platform_tools", value: "422+" },
           { labelKey: "platform_cats", value: "16" },
           { labelKey: "platform_curated", value: "@catiacreator" },
         ].map((stat) => (
