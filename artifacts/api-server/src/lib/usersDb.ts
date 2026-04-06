@@ -110,12 +110,24 @@ export function removeSession(token: string): void {
 
 export function updateUserStatus(
   id: string,
-  status: "approved" | "rejected"
+  status: "approved" | "rejected" | "pending"
 ): boolean {
   const db = readDB();
   const idx = db.users.findIndex((u) => u.id === id);
   if (idx === -1) return false;
   db.users[idx].status = status;
+  writeDB(db);
+  return true;
+}
+
+export function deleteUser(id: string): boolean {
+  const db = readDB();
+  const idx = db.users.findIndex((u) => u.id === id);
+  if (idx === -1) return false;
+  db.users.splice(idx, 1);
+  for (const [token, uid] of Object.entries(db.sessions)) {
+    if (uid === id) delete db.sessions[token];
+  }
   writeDB(db);
   return true;
 }
