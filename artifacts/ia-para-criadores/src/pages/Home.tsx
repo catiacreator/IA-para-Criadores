@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect } from "react";
 import { useLocation } from "wouter";
-import { CATEGORIES, SIDEBAR_CATEGORIES, PRICING_FILTERS, TOOLS, CAT_PILL_MAP, getStarString, type Tool } from "@/data/tools";
+import { SIDEBAR_CATEGORIES, PRICING_FILTERS, TOOLS, getStarString, type Tool } from "@/data/tools";
 import { useAuth } from "@/hooks/useAuth";
 import { getInitials } from "@/lib/auth";
 import LeftNav from "@/components/LeftNav";
@@ -8,7 +8,6 @@ import LeftNav from "@/components/LeftNav";
 export default function Home() {
   const [, navigate] = useLocation();
   const { session } = useAuth();
-  const [activeCatPill, setActiveCatPill] = useState("all");
   const [activeSidebarCat, setActiveSidebarCat] = useState("carrosseis-slides");
   const [activePricing, setActivePricing] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
@@ -25,7 +24,7 @@ export default function Home() {
 
   const filteredTools = useMemo(() => {
     // Special category: Ferramentas Cátia Creator
-    if (activeSidebarCat === "catia-creator" && activeCatPill === "all" && !searchQuery && !activePricing) {
+    if (activeSidebarCat === "catia-creator" && !searchQuery && !activePricing) {
       return [...customTools, ...TOOLS.filter((t) => CATIA_TOOL_IDS.includes(t.id))];
     }
 
@@ -48,36 +47,22 @@ export default function Home() {
       tools = tools.filter((t) => t.badges.includes(activePricing as any));
     }
 
-    if (activeCatPill !== "all") {
-      const sidebarCatId = CAT_PILL_MAP[activeCatPill];
-      if (sidebarCatId) {
-        tools = tools.filter((t) => t.category === sidebarCatId);
-      }
-    } else if (activeSidebarCat && !searchQuery && !activePricing) {
+    if (activeSidebarCat && !searchQuery && !activePricing) {
       tools = tools.filter((t) => t.category === activeSidebarCat);
     }
 
     return tools;
-  }, [activeCatPill, activeSidebarCat, activePricing, searchQuery, customTools]);
+  }, [activeSidebarCat, activePricing, searchQuery, customTools]);
 
-  const featuredTool = activeCatPill === "all" && !searchQuery && !activePricing
+  const featuredTool = !searchQuery && !activePricing
     ? filteredTools.find((t) => t.featured)
     : null;
   const regularTools = filteredTools.filter((t) => !t.featured || featuredTool === null);
 
   const currentCatLabel =
     searchQuery ? `Resultados para "${searchQuery}"`
-    : activeCatPill !== "all" ? CATEGORIES.find((c) => c.id === activeCatPill)?.label || "Todos"
     : activePricing ? PRICING_FILTERS.find((p) => p.id === activePricing)?.label || "Todos"
     : SIDEBAR_CATEGORIES.find((c) => c.id === activeSidebarCat)?.label || "Todos";
-
-  function handlePillClick(catId: string) {
-    setActiveCatPill(catId);
-    if (catId !== "all") {
-      const sidebarId = CAT_PILL_MAP[catId];
-      if (sidebarId) setActiveSidebarCat(sidebarId);
-    }
-  }
 
   function handleSearch(e: React.FormEvent) {
     e.preventDefault();
@@ -228,37 +213,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CATEGORY BAR */}
-      <div style={{
-        background: "var(--bg-card)", borderBottom: "1px solid var(--border-clr)",
-        padding: "0 32px", display: "flex", overflowX: "auto",
-        scrollbarWidth: "none",
-      }}>
-        {CATEGORIES.map((cat) => (
-          <a
-            key={cat.id}
-            href="#ferramentas"
-            onClick={(e) => { e.preventDefault(); handlePillClick(cat.id); }}
-            data-testid={`cat-pill-${cat.id}`}
-            style={{
-              padding: "14px 16px",
-              fontSize: 11,
-              fontWeight: 700,
-              letterSpacing: ".04em",
-              textTransform: "uppercase",
-              color: activeCatPill === cat.id ? "var(--clr-accent)" : "var(--t3)",
-              cursor: "pointer",
-              whiteSpace: "nowrap",
-              borderBottom: activeCatPill === cat.id ? "2px solid var(--clr-accent)" : "2px solid transparent",
-              textDecoration: "none",
-              display: "block",
-              transition: "all .15s",
-            }}
-          >
-            {cat.label}
-          </a>
-        ))}
-      </div>
 
       {/* ACCESS GATE */}
       {!session ? (
@@ -351,14 +305,14 @@ export default function Home() {
           <div style={{ marginBottom: 24 }}>
             <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--t3)", marginBottom: 8 }}>Categorias</div>
             {SIDEBAR_CATEGORIES.map((cat) => {
-              const isActive = activeSidebarCat === cat.id && activeCatPill === "all" && !activePricing && !searchQuery;
+              const isActive = activeSidebarCat === cat.id && !activePricing && !searchQuery;
               const isCatia = cat.id === "catia-creator";
               const catiaCount = isCatia ? 3 + customTools.length : cat.count;
               return (
                 <a
                   key={cat.id}
                   href="#ferramentas"
-                  onClick={(e) => { e.preventDefault(); setActiveSidebarCat(cat.id); setActiveCatPill("all"); setActivePricing(null); setSearchQuery(""); }}
+                  onClick={(e) => { e.preventDefault(); setActiveSidebarCat(cat.id); setActivePricing(null); setSearchQuery(""); }}
                   data-testid={`sidebar-cat-${cat.id}`}
                   style={{
                     display: "flex", alignItems: "center", justifyContent: "space-between",
@@ -395,7 +349,7 @@ export default function Home() {
               <a
                 key={pf.id}
                 href="#ferramentas"
-                onClick={(e) => { e.preventDefault(); setActivePricing(activePricing === pf.id ? null : pf.id); setActiveCatPill("all"); setSearchQuery(""); }}
+                onClick={(e) => { e.preventDefault(); setActivePricing(activePricing === pf.id ? null : pf.id); setSearchQuery(""); }}
                 data-testid={`sidebar-pricing-${pf.id}`}
                 style={{
                   display: "flex", alignItems: "center", justifyContent: "space-between",
