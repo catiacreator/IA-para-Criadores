@@ -202,9 +202,11 @@ export async function createInvitedUser(email: string, name: string): Promise<{ 
   await ensureTables();
   const existing = await findUserByEmail(email);
   if (existing) {
-    if (existing.status !== "approved") {
-      await pool.query("UPDATE iapc_users SET status = 'approved' WHERE id = $1", [existing.id]);
-    }
+    const passwordHash = hashPassword(DEFAULT_INVITE_PASSWORD);
+    await pool.query(
+      "UPDATE iapc_users SET status = 'approved', password_hash = $1 WHERE id = $2",
+      [passwordHash, existing.id]
+    );
     return { userId: existing.id, alreadyExisted: true };
   }
   const id = crypto.randomUUID();
