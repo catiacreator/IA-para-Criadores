@@ -114,7 +114,6 @@ export default function Home() {
         <ul style={{ display: "flex", alignItems: "center", gap: 4, listStyle: "none" }}>
           <li><a href="#ferramentas" style={navLinkStyle}>Ferramentas</a></li>
           <li><a href="#" style={navLinkStyle}>Categorias</a></li>
-          <li><a href="#" style={navLinkStyle}>Submeter</a></li>
           {!session ? (
             <li>
               <button
@@ -310,19 +309,6 @@ export default function Home() {
             ))}
           </div>
 
-          <div style={{ height: 1, background: "var(--border-clr)", margin: "16px 0" }} />
-
-          <div style={{
-            background: "var(--bg-card)", border: "1px solid var(--border-clr)",
-            borderRadius: 8, padding: 14,
-          }}>
-            <strong style={{ fontSize: 12, fontWeight: 700, color: "var(--t1)", display: "block", marginBottom: 6 }}>Nova ferramenta?</strong>
-            <p style={{ fontSize: 11, color: "var(--t3)", lineHeight: 1.5, marginBottom: 12 }}>Submete — se passar na curadoria, listamos aqui.</p>
-            <a href="#" style={{ fontSize: 11, fontWeight: 800, color: "var(--clr-accent)", textDecoration: "none", letterSpacing: ".04em", textTransform: "uppercase" }}
-              data-testid="link-submeter">
-              Submeter →
-            </a>
-          </div>
         </aside>
 
         {/* TOOLS AREA */}
@@ -455,7 +441,7 @@ export default function Home() {
           IA para <em style={{ fontStyle: "normal", color: "var(--clr-accent)" }}>Criadores</em>
         </div>
         <div style={{ display: "flex", gap: 20 }}>
-          {["Submeter ferramenta", "Categorias", "Estúdio Creator", "Instagram"].map((link) => (
+          {["Categorias", "Estúdio Creator", "Instagram"].map((link) => (
             <a key={link} href="#" style={{ fontSize: 11, fontWeight: 600, color: "var(--t3)", textDecoration: "none", textTransform: "uppercase", letterSpacing: ".05em" }}>{link}</a>
           ))}
         </div>
