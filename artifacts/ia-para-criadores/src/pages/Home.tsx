@@ -21,8 +21,15 @@ export default function Home() {
       .catch(() => {});
   }, []);
 
+  const CATIA_TOOL_IDS = ["estudio-creator", "robots-criadores", "carousel-snap"];
+
   const filteredTools = useMemo(() => {
-    let tools = [...customTools, ...TOOLS];
+    // Special category: Ferramentas Cátia Creator
+    if (activeSidebarCat === "catia-creator" && activeCatPill === "all" && !searchQuery && !activePricing) {
+      return [...customTools, ...TOOLS.filter((t) => CATIA_TOOL_IDS.includes(t.id))];
+    }
+
+    let tools = [...customTools, ...TOOLS.filter((t) => !CATIA_TOOL_IDS.includes(t.id) || t.id === "estudio-creator")];
 
     if (searchQuery.trim()) {
       const norm = (s: string) =>
@@ -349,35 +356,41 @@ export default function Home() {
         <aside style={{ position: "sticky", top: 72 }}>
           <div style={{ marginBottom: 24 }}>
             <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--t3)", marginBottom: 8 }}>Categorias</div>
-            {SIDEBAR_CATEGORIES.map((cat) => (
-              <a
-                key={cat.id}
-                href="#ferramentas"
-                onClick={(e) => { e.preventDefault(); setActiveSidebarCat(cat.id); setActiveCatPill("all"); setActivePricing(null); setSearchQuery(""); }}
-                data-testid={`sidebar-cat-${cat.id}`}
-                style={{
-                  display: "flex", alignItems: "center", justifyContent: "space-between",
-                  padding: "7px 10px", borderRadius: 6,
-                  fontSize: 12, fontWeight: 600,
-                  color: activeSidebarCat === cat.id && activeCatPill === "all" && !activePricing && !searchQuery ? "var(--clr-accent)" : "var(--t2)",
-                  background: activeSidebarCat === cat.id && activeCatPill === "all" && !activePricing && !searchQuery ? "var(--accent-d)" : "transparent",
-                  textDecoration: "none",
-                  transition: "all .15s",
-                  cursor: "pointer",
-                  marginBottom: 2,
-                }}
-              >
-                <span>{cat.label}</span>
-                <span style={{
-                  fontSize: 10, fontWeight: 700,
-                  color: activeSidebarCat === cat.id && activeCatPill === "all" && !activePricing && !searchQuery ? "var(--clr-accent)" : "var(--t3)",
-                  background: activeSidebarCat === cat.id && activeCatPill === "all" && !activePricing && !searchQuery ? "rgba(255,107,53,.15)" : "var(--tag-bg)",
-                  padding: "1px 6px", borderRadius: 4,
-                }}>
-                  {cat.count}
-                </span>
-              </a>
-            ))}
+            {SIDEBAR_CATEGORIES.map((cat) => {
+              const isActive = activeSidebarCat === cat.id && activeCatPill === "all" && !activePricing && !searchQuery;
+              const isCatia = cat.id === "catia-creator";
+              const catiaCount = isCatia ? 3 + customTools.length : cat.count;
+              return (
+                <a
+                  key={cat.id}
+                  href="#ferramentas"
+                  onClick={(e) => { e.preventDefault(); setActiveSidebarCat(cat.id); setActiveCatPill("all"); setActivePricing(null); setSearchQuery(""); }}
+                  data-testid={`sidebar-cat-${cat.id}`}
+                  style={{
+                    display: "flex", alignItems: "center", justifyContent: "space-between",
+                    padding: "7px 10px", borderRadius: 6,
+                    fontSize: 12, fontWeight: isCatia ? 700 : 600,
+                    color: isActive ? "var(--clr-accent)" : isCatia ? "var(--accent2)" : "var(--t2)",
+                    background: isActive ? "var(--accent-d)" : isCatia && !isActive ? "rgba(255,179,71,.07)" : "transparent",
+                    border: isCatia && !isActive ? "1px solid rgba(255,179,71,.18)" : "1px solid transparent",
+                    textDecoration: "none",
+                    transition: "all .15s",
+                    cursor: "pointer",
+                    marginBottom: isCatia ? 8 : 2,
+                  }}
+                >
+                  <span>{cat.label}</span>
+                  <span style={{
+                    fontSize: 10, fontWeight: 700,
+                    color: isActive ? "var(--clr-accent)" : isCatia ? "var(--accent2)" : "var(--t3)",
+                    background: isActive ? "rgba(255,107,53,.15)" : isCatia ? "rgba(255,179,71,.15)" : "var(--tag-bg)",
+                    padding: "1px 6px", borderRadius: 4,
+                  }}>
+                    {catiaCount}
+                  </span>
+                </a>
+              );
+            })}
           </div>
 
           <div style={{ height: 1, background: "var(--border-clr)", margin: "16px 0" }} />
@@ -479,22 +492,10 @@ export default function Home() {
 
             {/* REGULAR TOOL CARDS */}
             {regularTools.map((tool, idx) => {
-              const showBanners = !searchQuery && !activePricing && regularTools.length > 6;
-              if (showBanners && idx === 5) {
-                return [
-                  <EstudioBanner key="banner-estudio" />,
-                  <ToolCard key={tool.id} tool={tool} />,
-                ];
-              }
-              if (showBanners && idx === 12) {
+              const showPromo = !searchQuery && !activePricing && activeSidebarCat !== "catia-creator" && regularTools.length > 14;
+              if (showPromo && idx === 18) {
                 return [
                   <RobotsBanner key="banner-robots" />,
-                  <ToolCard key={tool.id} tool={tool} />,
-                ];
-              }
-              if (showBanners && idx === 19) {
-                return [
-                  <CarouselSnapBanner key="banner-carousel" />,
                   <ToolCard key={tool.id} tool={tool} />,
                 ];
               }

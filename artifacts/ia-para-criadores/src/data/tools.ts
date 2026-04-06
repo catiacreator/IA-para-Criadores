@@ -43,6 +43,7 @@ export const CATEGORIES: Category[] = [
 ];
 
 export const SIDEBAR_CATEGORIES: Category[] = [
+  { id: "catia-creator", label: "✦ Ferramentas Cátia Creator", count: 3 },
   { id: "carrosseis-slides", label: "Carrosséis & Slides", count: 22 },
   { id: "captions-copy", label: "Captions & Copy", count: 22 },
   { id: "hooks-abertura", label: "Hooks & Ideias", count: 18 },
@@ -105,6 +106,22 @@ export const TOOLS: Tool[] = [
     url: "https://catiacreator.com",
     featured: true,
     category: "carrosseis-slides",
+  },
+
+  // ── CÁTIA CREATOR TOOLS ──────────────────────────────────────
+  {
+    id: "robots-criadores",
+    icon: "🤖",
+    name: "Robots Criadores",
+    tagline: "Agentes prontos a trabalhar por ti",
+    desc: "Pack de agentes IA criados e testados pela Cátia. Prompts e workflows prontos para o teu negócio de criador — sem aprender a fazer prompts do zero.",
+    tags: ["Agentes", "Workflows", "Prompts", "Automação"],
+    badges: ["hot", "paid"],
+    pricingLabel: "Pack Gumroad",
+    rating: 4.9,
+    stars: 5,
+    url: "https://catiacreators.gumroad.com/l/ecxmj",
+    category: "catia-creator",
   },
 
   // ── 01 · CARROSSÉIS & SLIDES ─────────────────────────────────
