@@ -126,7 +126,7 @@ export default function Home() {
             </li>
           ) : null}
           <li>
-            <a href="https://catiacreator.com" target="_blank" rel="noopener noreferrer"
+            <a href="https://estudiocreatorbycatia.lovable.app" target="_blank" rel="noopener noreferrer"
               style={{ ...navLinkStyle, background: "var(--clr-accent)", color: "#fff", fontWeight: 700 }}
               data-testid="link-estudio-cta">
               Estúdio Creator →
@@ -441,8 +441,12 @@ export default function Home() {
           IA para <em style={{ fontStyle: "normal", color: "var(--clr-accent)" }}>Criadores</em>
         </div>
         <div style={{ display: "flex", gap: 20 }}>
-          {["Categorias", "Estúdio Creator", "Instagram"].map((link) => (
-            <a key={link} href="#" style={{ fontSize: 11, fontWeight: 600, color: "var(--t3)", textDecoration: "none", textTransform: "uppercase", letterSpacing: ".05em" }}>{link}</a>
+          {[
+            { label: "Categorias", href: "#" },
+            { label: "Estúdio Creator", href: "https://estudiocreatorbycatia.lovable.app" },
+            { label: "Instagram", href: "https://www.instagram.com/catiacreator" },
+          ].map(({ label, href }) => (
+            <a key={label} href={href} target="_blank" rel="noopener noreferrer" style={{ fontSize: 11, fontWeight: 600, color: "var(--t3)", textDecoration: "none", textTransform: "uppercase", letterSpacing: ".05em" }}>{label}</a>
           ))}
         </div>
         <div style={{ fontSize: 11, color: "var(--t3)" }}>
@@ -566,7 +570,7 @@ function EstudioBanner() {
         <p style={{ fontSize: 13, color: "var(--t2)" }}>8 agentes de IA + comunidade + mentoria. O sistema que faz as ferramentas acima realmente funcionarem.</p>
       </div>
       <a
-        href="https://catiacreator.com"
+        href="https://estudiocreatorbycatia.lovable.app"
         target="_blank"
         rel="noopener noreferrer"
         data-testid="link-estudio-banner"
