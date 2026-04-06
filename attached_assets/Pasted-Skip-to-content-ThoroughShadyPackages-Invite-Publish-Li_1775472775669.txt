@@ -1,0 +1,204 @@
+Skip to content
+
+
+ThoroughShadyPackages
+
+
+Invite
+
+Publish
+
+
+
+
+
+Library
+
+File tree
+Search
+
+New
+Apps
+IA para Criadores
+IA para Criadores
+Website
+
+
+Agent
+4
+
+Canvas
+
+IA para Criadores
+
+
+
+/
+
+
+Add new tools for image, video, and avatar generation
+
+
+
+Pasted--DOCTYPE-html-html-lang-pt-head-meta-charset-UTF-8-meta_1775469859356.txt
+48 minutes ago
+
+10 messages & 13 actions
+
+Presented output
+IA para Criadores
+Website
+
+Open
+The "IA para Criadores" site is live and ready. Here's what was built:
+
+Full faithful recreation of your design, including:
+
+Navigation — sticky nav with logo, links, and the orange "Estúdio Creator →" CTA button
+Hero section — eyebrow tag, bold headline, subtitle, search bar, and stats (187 Ferramentas, 12 Categorias, 100% Testadas)
+Category bar — horizontal scrollable tab pills (Todos, Carrosséis, Captions, Hooks, Reels & Vídeo, etc.)
+Sidebar — category filters with counts, pricing filters (Gratuitas/Freemium/Pagas), and the "Nova ferramenta?" submit box
+Featured card — the full-width Estúdio Creator by Cátia card with the orange right panel
+Tool cards grid — 2-column grid with icons, badges (Grátis/Freemium/Pago/Novo/Hot), taglines, descriptions, tags, and star ratings
+Mid-grid banner — the Estúdio Creator promotional banner between tool sections
+Newsletter section — email capture form
+Footer — links and attribution
+All filtering is functional — clicking sidebar categories, top pills, and pricing filters all update the tool list live. The search bar also filters across tool names, descriptions, and tags.
+
+
+Checkpoint made
+44 minutes ago
+
+Worked for 4 minutes
+Ready to share? Publish this App in one click.
+Publish to domain
+Available
+thorough-shady-packages
+.replit.app
+
+Configure myself
+
+Publish now
+
+Pasted--250-Ferramentas-de-IA-para-Criadores-iapara-criadores-_1775470603980.txt
+adiciona estas ferramentas
+
+36 minutes ago
+
+6 messages & 15 actions
+
+Presented output
+IA para Criadores
+Website
+
+Open
+
+1 message & 1 action
+
+Checkpoint made
+25 minutes ago
+
+Worked for 11 minutes
+adiciona o notebooklm, otimo para criar conteudo a partir de videos do youtube
+
+23 minutes ago
+
+6 messages & 17 actions
+
+Checkpoint made
+22 minutes ago
+
+Worked for 1 minute
+o carousel snap é 9,90 por mes
+
+21 minutes ago
+
+1 message & 3 actions
+
+Checkpoint made
+21 minutes ago
+
+Worked for 10 seconds
+
+Pasted--Ferramentas-de-Imagem-V-deo-Avatares-Voz-Lista-extensa_1775471932411.txt
+adiciona:
+
+14 minutes ago
+
+4 messages & 11 actions
+
+Checkpoint made
+10 minutes ago
+
+Worked for 3 minutes
+Time worked
+3 minutes
+Work done
+5 actions
+Items read
+147 lines
+Code changed
++61
+-58
+Agent Usage
+$1.14
+adicona também https://catiacreators.gumroad.com/l/ecxmj
+
+robots criadores de catia creator
+
+faz anuncio como no estudio creator
+e faz anuncio tambem ao carousel snap
+
+Just now
+
+Planning banner and announcement creation
+Deixa-me ver como está o banner do Estúdio Creator para replicar o padrão:
+
+
+Working...
+
+Scroll to latest
+
+Make, test, iterate…
+
+
+
+Plan
+
+
+
+Pasted--Ferramentas-de-Imagem-V-deo-Avatares-Voz-Lista-extensa_1775471932411.txt
+# Ferramentas de Imagem, Vídeo, Avatares & Voz
+## Lista extensa para criadores de conteúdo
+### iapara criadores.pt — Versão 1.0 · Abril 2026
+
+---
+
+## 01 · GERAÇÃO DE IMAGEM (30 ferramentas)
+
+| # | Nome | URL | Preço | Especialidade | Para criadores |
+|---|------|-----|-------|---------------|----------------|
+| 1 | Midjourney | https://www.midjourney.com | $8–60/mês | Arte e estética cinematográfica | O rei da qualidade artística. V8 com resolução 2K nativa. Para capas de carrosséis e visuais de marca que precisam de impacto visual máximo. |
+| 2 | DALL·E 3 / GPT Image 1.5 | https://chatgpt.com | Grátis / $20/mês | Seguimento de prompt preciso | Integrado no ChatGPT. Melhor para instruções complexas e composições específicas. Edição multi-turno em conversa. |
+| 3 | Flux (Black Forest Labs) | https://blackforestlabs.ai | Freemium / API | Fotorrealismo de topo | O modelo mais fotorrealista disponível. Texturas de pele, iluminação e detalhes sem igual. Disponível via fal.ai e Replicate. |
+| 4 | Stable Diffusion 3.5 | https://stability.ai | Grátis (open source) | Personalização total | Open source. Corre localmente sem custo. Para criadores técnicos que querem controlo total e treino de modelos personalizados. |
+| 5 | Adobe Firefly | https://firefly.adobe.com | Freemium | Segurança comercial | Treinado com dados licenciados — seguro para uso comercial sem preocupações legais. Integra com Photoshop e Illustrator. |
+| 6 | Ideogram 3.0 | https://ideogram.ai | Freemium ($0–20/mês) | Texto legível em imagens | O melhor para imagens com texto integrado: logos, posters, banners, capas. O único que não destrói as letras. |
+| 7 | Recraft V4 | https://www.recraft.ai | Freemium ($0–10/mês) | Vectores e brand consistency | Exporta SVG vectorial real. Para logos, ícones e assets de marca que precisam de escalar. Cria conjuntos de imagens com estilo coerente. |
+| 8 | Leonardo.ai | https://leonardo.ai | Freemium (150 gerações/dia) | Consistência de personagem | Melhor para manter o mesmo personagem em múltiplas cenas. Para criadores com mascote ou personagem de marca. |
+| 9 | Reve Image | https://reve.art | Freemium | Aderência ao prompt | Surgiu em 2025 e subiu ao topo dos rankings. Interpreta prompts complexos com precisão rara. Excelente edição. |
+| 10 | Imagen 4 (Google) | https://labs.google | Freemium (via AI Studio) | Realismo e edição multi-turno | Modelo do Google. Edição conversacional — "torna a luz mais quente", "remove o elemento do fundo". |
+| 11 | Playground AI | https://playground.ai | Freemium (500/dia grátis) | Volume e variações rápidas | 500 gerações gratuitas por dia. Para criadores que testam muitas variações de visual antes de escolher. |
+| 12 | Krea | https://www.krea.ai | Freemium | Geração em tempo real | Gera imagens enquanto escreves o prompt. Iteração ultra-rápida. Para criadores que querem explorar visualmente. |
+| 13 | DreamStudio (Stability) | https://dreamstudio.ai | Pay-per-use | Interface simples para SD | Interface acessível para Stable Diffusion sem instalação técnica. Bom ponto de entrada. |
+| 14 | Freepik AI | https://www.freepik.com/ai | Freemium | Imagens para uso comercial | Integrado na biblioteca do Freepik. Para criadores que já usam a plataforma. Assets seguros comercialmente. |
+| 15 | Getimg.ai | https://getimg.ai | Freemium ($0–36/mês) | Suite completa de geração | Acesso a múltiplos modelos numa interface. Texto-para-imagem, edição, inpainting e expansão de imagem. |
+| 16 | Nightcafe | https://nightcafe.studio | Freemium | Comunidade e estilos artísticos | Grande comunidade criativa. Múltiplos modelos disponíveis. Para explorar estilos artísticos diferentes. |
+| 17 | Canva Text-to-Image | https://www.canva.com | Freemium (50 créditos/mês) | Integrado no workflow de design | Dentro do Canva. Para quem quer gerar imagem e usá-la imediatamente num design sem sair da plataforma. |
+| 18 | Bing Image Creator | https://www.bing.com/images/create | Grátis | Grátis e sem limite | Powered by DALL·E. Completamente grátis. Para gerações casuais e testes rápidos. |
+| 19 | Adobe Express AI | https://www.adobe.com/express | Freemium | Workflow editorial | Geração de imagem dentro do workflow de criação de posts. Para quem usa Adobe Express para carrosséis. |
+| 20 | Picsart AI | https://picsart.com | Freemium | Mobile-first | App mobile com geração de imagem por IA. Para criadores que trabalham no telemóvel. |
+| 21 | Fotor AI | https://www.fotor.com | Freemium | Edição e geração combinadas | Combina geração com edição fotográfica. Para melhorar e criar imagens de produto. |
+| 22 | StarryAI | https://www.starryai.com | Freemium | Arte estilizada | Foco em arte e ilustração com estilos específicos. Para criadores com estética artística definida. |
+| 23 | Craiyon | https://www.craiyon.com | Grátis | Geração gratuita básica | Completamente grátis. Qualidade mais básica mas boa para ideação e brainstorming visual rápido. |
+| 24 | Clipdrop | https://clipdrop.co | Freemium | Suite de edição com IA | R...

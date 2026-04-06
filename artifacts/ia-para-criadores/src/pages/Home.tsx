@@ -150,8 +150,8 @@ export default function Home() {
         </form>
         <div style={{ display: "flex", justifyContent: "center", gap: 36 }}>
           {[
-            { num: "251", lbl: "Ferramentas" },
-            { num: "15", lbl: "Categorias" },
+            { num: "302", lbl: "Ferramentas" },
+            { num: "16", lbl: "Categorias" },
             { num: "100%", lbl: "Testadas" },
           ].map((stat) => (
             <div key={stat.lbl} style={{ textAlign: "center" }}>
@@ -351,10 +351,22 @@ export default function Home() {
 
             {/* REGULAR TOOL CARDS */}
             {regularTools.map((tool, idx) => {
-              const showBanner = idx === 5 && !searchQuery && !activePricing && regularTools.length > 6;
-              if (showBanner) {
+              const showBanners = !searchQuery && !activePricing && regularTools.length > 6;
+              if (showBanners && idx === 5) {
                 return [
-                  <EstudioBanner key="banner" />,
+                  <EstudioBanner key="banner-estudio" />,
+                  <ToolCard key={tool.id} tool={tool} />,
+                ];
+              }
+              if (showBanners && idx === 12) {
+                return [
+                  <RobotsBanner key="banner-robots" />,
+                  <ToolCard key={tool.id} tool={tool} />,
+                ];
+              }
+              if (showBanners && idx === 19) {
+                return [
+                  <CarouselSnapBanner key="banner-carousel" />,
                   <ToolCard key={tool.id} tool={tool} />,
                 ];
               }
@@ -543,6 +555,84 @@ function EstudioBanner() {
         }}
       >
         Entrar por €90/ano →
+      </a>
+    </div>
+  );
+}
+
+function RobotsBanner() {
+  return (
+    <div style={{
+      gridColumn: "span 2",
+      background: "linear-gradient(135deg, rgba(255,179,71,.06) 0%, rgba(255,107,53,.06) 100%)",
+      border: "1px solid rgba(255,179,71,.25)",
+      borderRadius: 12, padding: "28px 32px",
+      display: "flex", alignItems: "center", justifyContent: "space-between", gap: 24,
+    }}>
+      <div>
+        <span style={{ fontSize: 10, fontWeight: 800, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--accent2)", display: "block", marginBottom: 8 }}>
+          ✦ Criado por @catiacreator
+        </span>
+        <h3 style={{ fontSize: 20, fontWeight: 900, color: "var(--t1)", lineHeight: 1.2, marginBottom: 6 }}>
+          Robots Criadores.<br />Agentes prontos a trabalhar por ti.
+        </h3>
+        <p style={{ fontSize: 13, color: "var(--t2)", maxWidth: 480 }}>
+          Pack de agentes IA criados e testados pela Cátia. Prompts e workflows prontos para o teu negócio de criador — sem aprender a fazer prompts do zero.
+        </p>
+      </div>
+      <a
+        href="https://catiacreators.gumroad.com/l/ecxmj"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-testid="link-robots-banner"
+        style={{
+          display: "inline-block",
+          background: "var(--accent2)",
+          color: "#0d0d0f",
+          fontSize: 12, fontWeight: 800, letterSpacing: ".05em", textTransform: "uppercase",
+          padding: "13px 24px", borderRadius: 8, textDecoration: "none", whiteSpace: "nowrap" as const, flexShrink: 0,
+        }}
+      >
+        Ver Robots Criadores →
+      </a>
+    </div>
+  );
+}
+
+function CarouselSnapBanner() {
+  return (
+    <div style={{
+      gridColumn: "span 2",
+      background: "linear-gradient(135deg, rgba(80,120,255,.06) 0%, rgba(120,80,255,.06) 100%)",
+      border: "1px solid rgba(100,130,255,.22)",
+      borderRadius: 12, padding: "28px 32px",
+      display: "flex", alignItems: "center", justifyContent: "space-between", gap: 24,
+    }}>
+      <div>
+        <span style={{ fontSize: 10, fontWeight: 800, letterSpacing: ".1em", textTransform: "uppercase", color: "#8fa8ff", display: "block", marginBottom: 8 }}>
+          Destaque · Carrosséis
+        </span>
+        <h3 style={{ fontSize: 20, fontWeight: 900, color: "var(--t1)", lineHeight: 1.2, marginBottom: 6 }}>
+          Carousel Snap.<br />Carrosséis Instagram com IA em minutos.
+        </h3>
+        <p style={{ fontSize: 13, color: "var(--t2)", maxWidth: 480 }}>
+          Desenvolvido especificamente para formato vertical Instagram. Copy + design integrados. De uma ideia a um carrossel publicável em menos de 5 minutos.
+        </p>
+      </div>
+      <a
+        href="https://carouselsnap.app"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-testid="link-carousel-snap-banner"
+        style={{
+          display: "inline-block",
+          background: "#6480ff",
+          color: "#fff",
+          fontSize: 12, fontWeight: 800, letterSpacing: ".05em", textTransform: "uppercase",
+          padding: "13px 24px", borderRadius: 8, textDecoration: "none", whiteSpace: "nowrap" as const, flexShrink: 0,
+        }}
+      >
+        Experimentar Grátis →
       </a>
     </div>
   );
