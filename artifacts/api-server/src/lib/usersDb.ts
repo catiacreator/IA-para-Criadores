@@ -196,31 +196,33 @@ export interface BulkImportResult {
   alreadyExisted: boolean;
 }
 
+export const DEFAULT_INVITE_PASSWORD = "creator123";
+
+export async function createInvitedUser(email: string, name: string): Promise<{ userId: string; alreadyExisted: boolean }> {
+  await ensureTables();
+  const existing = await findUserByEmail(email);
+  if (existing) {
+    if (existing.status !== "approved") {
+      await pool.query("UPDATE iapc_users SET status = 'approved' WHERE id = $1", [existing.id]);
+    }
+    return { userId: existing.id, alreadyExisted: true };
+  }
+  const id = crypto.randomUUID();
+  const passwordHash = hashPassword(DEFAULT_INVITE_PASSWORD);
+  const isAdmin = email === ADMIN_EMAIL;
+  await pool.query(
+    `INSERT INTO iapc_users (id, name, email, password_hash, status, is_admin)
+     VALUES ($1, $2, $3, $4, 'approved', $5)`,
+    [id, name, email, passwordHash, isAdmin]
+  );
+  return { userId: id, alreadyExisted: false };
+}
+
 export async function bulkImportUsers(users: BulkImportUser[]): Promise<BulkImportResult[]> {
   await ensureTables();
   const results: BulkImportResult[] = [];
   for (const u of users) {
-    const existing = await findUserByEmail(u.email);
-    let userId: string;
-    let alreadyExisted = false;
-    if (existing) {
-      userId = existing.id;
-      alreadyExisted = true;
-      if (existing.status !== "approved") {
-        await pool.query("UPDATE iapc_users SET status = 'approved' WHERE id = $1", [userId]);
-      }
-    } else {
-      const id = crypto.randomUUID();
-      const randomPwd = crypto.randomBytes(24).toString("base64");
-      const passwordHash = await hashPassword(randomPwd);
-      const isAdmin = u.email === ADMIN_EMAIL;
-      await pool.query(
-        `INSERT INTO iapc_users (id, name, email, password_hash, status, is_admin)
-         VALUES ($1, $2, $3, $4, 'approved', $5)`,
-        [id, u.name, u.email, passwordHash, isAdmin]
-      );
-      userId = id;
-    }
+    const { userId, alreadyExisted } = await createInvitedUser(u.email, u.name);
     const magicToken = await createMagicToken(userId);
     results.push({ email: u.email, name: u.name, userId, magicToken, alreadyExisted });
   }
