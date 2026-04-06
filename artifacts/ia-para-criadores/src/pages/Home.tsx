@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { useLocation } from "wouter";
 import { SIDEBAR_CATEGORIES, PRICING_FILTERS, TOOLS, getStarString, type Tool } from "@/data/tools";
 import { useAuth } from "@/hooks/useAuth";
@@ -18,6 +18,13 @@ export default function Home() {
   const [searchQuery, setSearchQuery] = useState("");
   const [customTools, setCustomTools] = useState<Tool[]>([]);
   const [totalToolCount, setTotalToolCount] = useState<number>(TOOLS.length);
+  const toolsAreaRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (toolsAreaRef.current) {
+      toolsAreaRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [activeSidebarCat, activePricing]);
 
   useEffect(() => {
     fetch("/api/tools")
@@ -300,7 +307,7 @@ export default function Home() {
           </div>
         </div>
       ) : (
-      <div id="ferramentas" style={{
+      <div id="ferramentas" ref={toolsAreaRef} style={{
         maxWidth: 1120,
         margin: "0 auto",
         padding: "36px 32px",
