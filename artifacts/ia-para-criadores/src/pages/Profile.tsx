@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useLocation } from "wouter";
 import { changePassword, getInitials, getToken } from "@/lib/auth";
 import { useAuth } from "@/hooks/useAuth";
@@ -35,6 +35,8 @@ export default function Profile() {
   const [profSuccess, setProfSuccess] = useState("");
   const [profLoading, setProfLoading] = useState(false);
   const [toolQuery, setToolQuery] = useState("");
+  const [photoUploading, setPhotoUploading] = useState(false);
+  const photoInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (!session) return;
@@ -86,6 +88,34 @@ export default function Profile() {
       if (r.ok) { setProfSuccess("Perfil actualizado com sucesso."); }
       else { const d = await r.json(); setProfError(d.error || "Erro ao guardar."); }
     } finally { setProfLoading(false); }
+  }
+
+  async function handlePhotoUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setPhotoUploading(true);
+    setProfError("");
+    try {
+      const form = new FormData();
+      form.append("file", file);
+      const token = getToken();
+      const r = await fetch("/api/forum/upload", {
+        method: "POST",
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+        body: form,
+      });
+      const d = await r.json();
+      if (r.ok && d.url) {
+        setProfile(p => ({ ...p, photoUrl: d.url }));
+      } else {
+        setProfError(d.error || "Erro ao fazer upload da foto.");
+      }
+    } catch {
+      setProfError("Erro ao fazer upload da foto.");
+    } finally {
+      setPhotoUploading(false);
+      if (photoInputRef.current) photoInputRef.current.value = "";
+    }
   }
 
   function handleLogout() { logout(); navigate("/"); }
@@ -172,9 +202,50 @@ export default function Profile() {
                 style={{ ...inputStyle, resize: "vertical", fontFamily: "inherit" }} />
             </div>
             <div>
-              <label style={labelStyle}>URL da foto de perfil</label>
-              <input value={profile.photoUrl} onChange={e => setProfile(p => ({ ...p, photoUrl: e.target.value }))}
-                placeholder="https://..." style={inputStyle} />
+              <label style={labelStyle}>Foto de perfil</label>
+              <input
+                ref={photoInputRef}
+                type="file"
+                accept="image/jpeg,image/png,image/gif,image/webp"
+                style={{ display: "none" }}
+                onChange={handlePhotoUpload}
+              />
+              <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+                <div style={{
+                  width: 56, height: 56, borderRadius: "50%", flexShrink: 0, overflow: "hidden",
+                  background: profile.photoUrl ? "transparent" : "var(--bg-nav)",
+                  border: "1px solid var(--border-clr)",
+                  display: "flex", alignItems: "center", justifyContent: "center",
+                  fontSize: 18, fontWeight: 800, color: "var(--t3)",
+                }}>
+                  {profile.photoUrl
+                    ? <img src={profile.photoUrl} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                    : initials}
+                </div>
+                <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                  <button type="button" onClick={() => photoInputRef.current?.click()}
+                    disabled={photoUploading}
+                    style={{
+                      background: "var(--bg-nav)", border: "1px solid var(--border-clr)",
+                      color: "var(--t1)", borderRadius: 8, padding: "7px 16px",
+                      fontSize: 12, fontWeight: 700, cursor: photoUploading ? "wait" : "pointer",
+                      letterSpacing: ".03em", fontFamily: "inherit",
+                      opacity: photoUploading ? 0.6 : 1,
+                    }}>
+                    {photoUploading ? "A carregar..." : "Escolher foto"}
+                  </button>
+                  {profile.photoUrl && (
+                    <button type="button" onClick={() => setProfile(p => ({ ...p, photoUrl: "" }))}
+                      style={{
+                        background: "transparent", border: "none", color: "var(--t3)",
+                        fontSize: 11, cursor: "pointer", textAlign: "left", padding: 0,
+                        fontFamily: "inherit",
+                      }}>
+                      Remover foto
+                    </button>
+                  )}
+                </div>
+              </div>
             </div>
 
             {/* Top 3 tools */}
