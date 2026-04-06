@@ -16,13 +16,15 @@ export default function Home() {
     let tools = [...TOOLS];
 
     if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase();
+      const norm = (s: string) =>
+        s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      const q = norm(searchQuery);
       tools = tools.filter(
         (t) =>
-          t.name.toLowerCase().includes(q) ||
-          t.tagline.toLowerCase().includes(q) ||
-          t.desc.toLowerCase().includes(q) ||
-          t.tags.some((tag) => tag.toLowerCase().includes(q))
+          norm(t.name).includes(q) ||
+          norm(t.tagline).includes(q) ||
+          norm(t.desc).includes(q) ||
+          t.tags.some((tag) => norm(tag).includes(q))
       );
     }
 
