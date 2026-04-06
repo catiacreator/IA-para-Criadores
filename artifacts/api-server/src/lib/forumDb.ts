@@ -16,6 +16,7 @@ export interface ForumPost {
   imageUrl?: string;
   videoUrl?: string;
   toolTags: string[];
+  tags: string[];
   likes: string[];
   reposts: string[];
   repostOf?: string;
@@ -74,7 +75,7 @@ function writeProfiles(profiles: UserProfile[]): void {
 }
 
 export function createPost(userId: string, data: {
-  text: string; imageUrl?: string; videoUrl?: string; toolTags?: string[]; repostOf?: string;
+  text: string; imageUrl?: string; videoUrl?: string; toolTags?: string[]; tags?: string[]; repostOf?: string;
 }): ForumPost {
   const posts = readPosts();
   const post: ForumPost = {
@@ -84,6 +85,7 @@ export function createPost(userId: string, data: {
     imageUrl: data.imageUrl?.trim() || undefined,
     videoUrl: data.videoUrl?.trim() || undefined,
     toolTags: data.toolTags || [],
+    tags: (data.tags || []).map(t => t.toLowerCase().trim()).filter(Boolean),
     likes: [],
     reposts: [],
     repostOf: data.repostOf,
@@ -92,6 +94,16 @@ export function createPost(userId: string, data: {
   posts.unshift(post);
   writePosts(posts);
   return post;
+}
+
+export function searchPosts(query: string): ForumPost[] {
+  const q = query.toLowerCase().trim();
+  if (!q) return readPosts();
+  return readPosts().filter(p => {
+    if (p.text.toLowerCase().includes(q)) return true;
+    if (p.tags?.some(t => t.includes(q))) return true;
+    return false;
+  });
 }
 
 export function getPosts(page = 1, pageSize = 30): { posts: ForumPost[]; total: number } {
@@ -140,6 +152,7 @@ export function doRepost(postId: string, userId: string): ForumPost | null {
     imageUrl: original.imageUrl,
     videoUrl: original.videoUrl,
     toolTags: original.toolTags,
+    tags: original.tags || [],
     likes: [],
     reposts: [],
     repostOf: postId,

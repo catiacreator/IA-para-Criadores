@@ -1,10 +1,36 @@
 import { Router, type Request, type Response } from "express";
+import multer from "multer";
+import { join, dirname, extname } from "path";
+import { fileURLToPath } from "url";
+import { existsSync, mkdirSync } from "fs";
+import crypto from "crypto";
 import { findUserByToken, findUserById } from "../lib/usersDb.js";
 import {
   createPost, getPosts, getPostById, getPostsByUser, deletePost,
   toggleLike, doRepost, createComment, getComments, deleteComment,
-  getProfile, upsertProfile, getCommentCount,
+  getProfile, upsertProfile, getCommentCount, searchPosts,
 } from "../lib/forumDb.js";
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const UPLOADS_DIR = join(__dirname, "../../data/uploads");
+if (!existsSync(UPLOADS_DIR)) mkdirSync(UPLOADS_DIR, { recursive: true });
+
+const storage = multer.diskStorage({
+  destination: (_req, _file, cb) => cb(null, UPLOADS_DIR),
+  filename: (_req, file, cb) => {
+    const ext = extname(file.originalname).toLowerCase();
+    cb(null, `${crypto.randomUUID()}${ext}`);
+  },
+});
+
+const upload = multer({
+  storage,
+  limits: { fileSize: 100 * 1024 * 1024 }, // 100 MB max
+  fileFilter: (_req, file, cb) => {
+    const allowed = ["image/jpeg", "image/png", "image/gif", "image/webp", "video/mp4", "video/webm", "video/quicktime"];
+    cb(null, allowed.includes(file.mimetype));
+  },
+});
 
 const router = Router();
 
@@ -46,10 +72,41 @@ function enrichComment(c: { userId: string; [k: string]: unknown }) {
   };
 }
 
+// Upload media file
+router.post("/upload", upload.single("file"), (req: Request, res: Response) => {
+  const user = requireAuth(req, res);
+  if (!user) return;
+  if (!req.file) { res.status(400).json({ error: "Nenhum ficheiro enviado." }); return; }
+  const url = `/api/uploads/${req.file.filename}`;
+  const isVideo = req.file.mimetype.startsWith("video/");
+  res.json({ url, isVideo });
+});
+
+// Search + list posts
 router.get("/posts", (req: Request, res: Response) => {
+  const q = (req.query.q as string || "").trim();
   const page = Math.max(1, parseInt(req.query.page as string || "1"));
-  const { posts, total } = getPosts(page);
-  res.json({ posts: posts.map(enrichPost), total, page });
+
+  if (q) {
+    const allPosts = searchPosts(q);
+    // Also search by user display name
+    const enriched = allPosts.map(enrichPost);
+    const qLow = q.toLowerCase();
+    const filtered = enriched.filter(p =>
+      p.text?.toLowerCase().includes(qLow) ||
+      p.userDisplayName?.toLowerCase().includes(qLow) ||
+      p.userName?.toLowerCase().includes(qLow) ||
+      (p as any).tags?.some((t: string) => t.includes(qLow)) ||
+      (p as any).toolTags?.some((tid: string) => {
+        // Search by tool ID or name would be matched on frontend
+        return tid.toLowerCase().includes(qLow);
+      })
+    );
+    res.json({ posts: filtered, total: filtered.length, page: 1, query: q });
+  } else {
+    const { posts, total } = getPosts(page);
+    res.json({ posts: posts.map(enrichPost), total, page });
+  }
 });
 
 router.get("/posts/:id", (req: Request, res: Response) => {
@@ -62,9 +119,9 @@ router.get("/posts/:id", (req: Request, res: Response) => {
 router.post("/posts", (req: Request, res: Response) => {
   const user = requireAuth(req, res);
   if (!user) return;
-  const { text, imageUrl, videoUrl, toolTags } = req.body ?? {};
+  const { text, imageUrl, videoUrl, toolTags, tags } = req.body ?? {};
   if (!text?.trim()) { res.status(400).json({ error: "O texto é obrigatório." }); return; }
-  const post = createPost(user.id, { text, imageUrl, videoUrl, toolTags });
+  const post = createPost(user.id, { text, imageUrl, videoUrl, toolTags, tags });
   res.json({ post: enrichPost(post) });
 });
 
@@ -124,11 +181,9 @@ router.get("/profile/me", (req: Request, res: Response) => {
   const profile = getProfile(user.id);
   res.json({
     profile: {
-      userId: user.id,
-      userName: user.name,
+      userId: user.id, userName: user.name,
       displayName: profile?.displayName || user.name,
-      bio: profile?.bio || "",
-      photoUrl: profile?.photoUrl || "",
+      bio: profile?.bio || "", photoUrl: profile?.photoUrl || "",
       top3Tools: profile?.top3Tools || [],
     },
   });
@@ -148,11 +203,9 @@ router.get("/profile/:userId", (req: Request, res: Response) => {
   const profile = getProfile(user.id);
   res.json({
     profile: {
-      userId: user.id,
-      userName: user.name,
+      userId: user.id, userName: user.name,
       displayName: profile?.displayName || user.name,
-      bio: profile?.bio || "",
-      photoUrl: profile?.photoUrl || "",
+      bio: profile?.bio || "", photoUrl: profile?.photoUrl || "",
       top3Tools: profile?.top3Tools || [],
     },
   });
