@@ -34,7 +34,7 @@ async function ensureTable(): Promise<void> {
       icon TEXT NOT NULL DEFAULT '✦',
       name TEXT NOT NULL,
       tagline TEXT NOT NULL,
-      desc TEXT NOT NULL,
+      description TEXT NOT NULL,
       tags TEXT[] NOT NULL DEFAULT '{}',
       badges TEXT[] NOT NULL DEFAULT '{freemium}',
       pricing_label TEXT,
@@ -54,7 +54,7 @@ function rowToTool(row: Record<string, unknown>): CustomTool {
     icon: row["icon"] as string,
     name: row["name"] as string,
     tagline: row["tagline"] as string,
-    desc: row["desc"] as string,
+    desc: row["description"] as string,
     tags: row["tags"] as string[],
     badges: row["badges"] as string[],
     pricingLabel: row["pricing_label"] as string | undefined,
@@ -85,7 +85,7 @@ export async function createCustomTool(
   const icon = randomIcon();
   const res = await pool.query(
     `INSERT INTO iapc_custom_tools
-      (id, icon, name, tagline, desc, tags, badges, pricing_label, rating, stars, url, category, featured)
+      (id, icon, name, tagline, description, tags, badges, pricing_label, rating, stars, url, category, featured)
      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)
      RETURNING *`,
     [
@@ -113,7 +113,7 @@ export async function updateCustomTool(
   const vals: unknown[] = [];
   let i = 1;
   const map: Record<string, string> = {
-    icon: "icon", name: "name", tagline: "tagline", desc: "desc",
+    icon: "icon", name: "name", tagline: "tagline", desc: "description",
     tags: "tags", badges: "badges", pricingLabel: "pricing_label",
     rating: "rating", stars: "stars", url: "url",
     category: "category", featured: "featured",

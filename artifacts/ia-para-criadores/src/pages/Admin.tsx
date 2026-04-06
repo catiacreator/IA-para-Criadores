@@ -3,6 +3,7 @@ import { useLocation } from "wouter";
 import { useAuth } from "@/hooks/useAuth";
 import { getToken, getInitials } from "@/lib/auth";
 import { TOOLS, SIDEBAR_CATEGORIES } from "@/data/tools";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -153,6 +154,7 @@ function TagInput({ tags, onChange, suggestions }: {
 export default function Admin() {
   const [, navigate] = useLocation();
   const { session, loading: authLoading, logout } = useAuth();
+  const isMobile = useIsMobile();
 
   const [activeTab, setActiveTab] = useState<ActiveTab>("users");
 
@@ -475,44 +477,52 @@ export default function Admin() {
     <div style={{ fontFamily: "'Montserrat', sans-serif", background: "var(--bg)", color: "var(--t1)", minHeight: "100vh" }}>
       <nav style={{
         background: "rgba(13,13,15,0.96)", backdropFilter: "blur(12px)",
-        borderBottom: "1px solid var(--border-clr)", padding: "0 32px",
+        borderBottom: "1px solid var(--border-clr)", padding: isMobile ? "0 14px" : "0 32px",
         height: 56, display: "flex", alignItems: "center", justifyContent: "space-between",
         position: "sticky", top: 0, zIndex: 100,
       }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-          <a href="/" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <a href="/" style={{ display: "flex", alignItems: "center", gap: 8, textDecoration: "none" }}>
             <div style={{ width: 30, height: 30, background: "var(--clr-accent)", borderRadius: 6, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 900, color: "#fff" }}>IA</div>
-            <div style={{ fontSize: 13, fontWeight: 800, color: "var(--t1)" }}>IA para <em style={{ fontStyle: "normal", color: "var(--clr-accent)" }}>Criadores</em></div>
+            {!isMobile && <div style={{ fontSize: 13, fontWeight: 800, color: "var(--t1)" }}>IA para <em style={{ fontStyle: "normal", color: "var(--clr-accent)" }}>Criadores</em></div>}
           </a>
           <span style={{ color: "var(--border-clr)" }}>·</span>
           <span style={{ fontSize: 11, fontWeight: 800, color: "var(--clr-accent)", letterSpacing: ".06em", textTransform: "uppercase" }}>Admin</span>
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <div style={{ width: 30, height: 30, borderRadius: "50%", background: "var(--clr-accent)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 900, color: "#fff" }}>
             {getInitials(session.name)}
           </div>
           <button onClick={() => { logout(); navigate("/"); }}
-            style={{ background: "transparent", border: "1px solid var(--border-clr)", color: "var(--t2)", padding: "6px 14px", borderRadius: 6, fontSize: 11, fontWeight: 700, letterSpacing: ".04em", textTransform: "uppercase", cursor: "pointer", fontFamily: "inherit" }}>
+            style={{ background: "transparent", border: "1px solid var(--border-clr)", color: "var(--t2)", padding: "6px 12px", borderRadius: 6, fontSize: 11, fontWeight: 700, letterSpacing: ".04em", textTransform: "uppercase", cursor: "pointer", fontFamily: "inherit" }}>
             Sair
           </button>
         </div>
       </nav>
 
       {/* Tab navigation */}
-      <div style={{ borderBottom: "1px solid var(--border-clr)", background: "rgba(13,13,15,0.7)", position: "sticky", top: 56, zIndex: 90, padding: "0 32px", display: "flex", gap: 0 }}>
+      <div style={{
+        borderBottom: "1px solid var(--border-clr)", background: "rgba(13,13,15,0.7)",
+        position: "sticky", top: 56, zIndex: 90,
+        padding: isMobile ? "0 4px" : "0 32px",
+        display: "flex", gap: 0,
+        overflowX: "auto", scrollbarWidth: "none",
+      }}>
         {([
-          { id: "users", label: `👥 Utilizadores`, badge: userCounts.pending },
-          { id: "tools", label: `🛠 Ferramentas`, badge: tools.length },
-          { id: "import", label: `📥 Import CSV` },
-          { id: "email", label: `📧 Enviar Email` },
+          { id: "users", label: isMobile ? "👥 Membros" : "👥 Utilizadores", badge: userCounts.pending },
+          { id: "tools", label: isMobile ? "🛠 Tools" : "🛠 Ferramentas", badge: tools.length },
+          { id: "import", label: isMobile ? "📥 CSV" : "📥 Import CSV" },
+          { id: "email", label: isMobile ? "📧 Email" : "📧 Enviar Email" },
         ] as { id: ActiveTab; label: string; badge?: number }[]).map((tab) => (
           <button key={tab.id} onClick={() => setActiveTab(tab.id)}
             style={{
-              padding: "14px 20px", background: "transparent",
+              padding: isMobile ? "12px 14px" : "14px 20px",
+              background: "transparent",
               border: "none", borderBottom: `2px solid ${activeTab === tab.id ? "var(--clr-accent)" : "transparent"}`,
               color: activeTab === tab.id ? "var(--clr-accent)" : "var(--t3)",
-              fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: "inherit",
-              display: "flex", alignItems: "center", gap: 7,
+              fontSize: isMobile ? 11 : 12, fontWeight: 700, cursor: "pointer", fontFamily: "inherit",
+              display: "flex", alignItems: "center", gap: 5,
+              whiteSpace: "nowrap", flexShrink: 0,
             }}>
             {tab.label}
             {tab.badge !== undefined && tab.badge > 0 && (
@@ -522,7 +532,7 @@ export default function Admin() {
         ))}
       </div>
 
-      <div style={{ maxWidth: 1000, margin: "0 auto", padding: "32px 24px" }}>
+      <div style={{ maxWidth: 1000, margin: "0 auto", padding: isMobile ? "20px 14px" : "32px 24px" }}>
 
         {/* ── USERS TAB ──────────────────────────────────────────────────────── */}
         {activeTab === "users" && (
