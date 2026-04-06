@@ -1,7 +1,12 @@
 import { useState, useMemo } from "react";
+import { useLocation } from "wouter";
 import { CATEGORIES, SIDEBAR_CATEGORIES, PRICING_FILTERS, TOOLS, CAT_PILL_MAP, getStarString, type Tool } from "@/data/tools";
+import { useAuth } from "@/hooks/useAuth";
+import { getInitials } from "@/lib/auth";
 
 export default function Home() {
+  const [, navigate] = useLocation();
+  const { session } = useAuth();
   const [activeCatPill, setActiveCatPill] = useState("all");
   const [activeSidebarCat, setActiveSidebarCat] = useState("carrosseis-slides");
   const [activePricing, setActivePricing] = useState<string | null>(null);
@@ -76,20 +81,51 @@ export default function Home() {
         top: 0,
         zIndex: 100,
       }}>
-        <a href="#" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }} data-testid="link-logo">
-          <div style={{
-            width: 30, height: 30, background: "var(--clr-accent)", borderRadius: 6,
-            display: "flex", alignItems: "center", justifyContent: "center",
-            fontSize: 11, fontWeight: 900, color: "#fff",
-          }}>IA</div>
-          <div style={{ fontSize: 13, fontWeight: 800, color: "var(--t1)" }}>
-            IA para <em style={{ fontStyle: "normal", color: "var(--clr-accent)" }}>Criadores</em>
-          </div>
-        </a>
+        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          {session ? (
+            <button
+              onClick={() => navigate("/perfil")}
+              title={`${session.name} — Ver perfil`}
+              data-testid="btn-user-avatar"
+              style={{
+                width: 34, height: 34, borderRadius: "50%",
+                background: "var(--clr-accent)",
+                border: "2px solid rgba(255,107,53,.4)",
+                display: "flex", alignItems: "center", justifyContent: "center",
+                fontSize: 12, fontWeight: 900, color: "#fff",
+                cursor: "pointer", fontFamily: "inherit",
+                flexShrink: 0, transition: "border-color .15s",
+              }}
+            >
+              {getInitials(session.name)}
+            </button>
+          ) : null}
+          <a href="#" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }} data-testid="link-logo">
+            <div style={{
+              width: 30, height: 30, background: "var(--clr-accent)", borderRadius: 6,
+              display: "flex", alignItems: "center", justifyContent: "center",
+              fontSize: 11, fontWeight: 900, color: "#fff",
+            }}>IA</div>
+            <div style={{ fontSize: 13, fontWeight: 800, color: "var(--t1)" }}>
+              IA para <em style={{ fontStyle: "normal", color: "var(--clr-accent)" }}>Criadores</em>
+            </div>
+          </a>
+        </div>
         <ul style={{ display: "flex", alignItems: "center", gap: 4, listStyle: "none" }}>
           <li><a href="#ferramentas" style={navLinkStyle}>Ferramentas</a></li>
           <li><a href="#" style={navLinkStyle}>Categorias</a></li>
           <li><a href="#" style={navLinkStyle}>Submeter</a></li>
+          {!session ? (
+            <li>
+              <button
+                onClick={() => navigate("/login")}
+                style={{ ...navLinkStyle, background: "transparent", border: "1px solid var(--border-clr)", cursor: "pointer", fontFamily: "inherit" }}
+                data-testid="btn-login"
+              >
+                Entrar
+              </button>
+            </li>
+          ) : null}
           <li>
             <a href="https://catiacreator.com" target="_blank" rel="noopener noreferrer"
               style={{ ...navLinkStyle, background: "var(--clr-accent)", color: "#fff", fontWeight: 700 }}
