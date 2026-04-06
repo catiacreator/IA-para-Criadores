@@ -9,6 +9,8 @@ import Login from "@/pages/Login";
 import Profile from "@/pages/Profile";
 import Admin from "@/pages/Admin";
 import Leaderboard from "@/pages/Leaderboard";
+import Forum from "@/pages/Forum";
+import UserProfile from "@/pages/UserProfile";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
@@ -21,6 +23,8 @@ function Router() {
       <Route path="/perfil" component={Profile} />
       <Route path="/admin" component={Admin} />
       <Route path="/leaderboard" component={Leaderboard} />
+      <Route path="/forum" component={Forum} />
+      <Route path="/u/:userId" component={UserProfile} />
       <Route component={NotFound} />
     </Switch>
   );

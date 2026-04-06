@@ -11,6 +11,7 @@ interface LeftNavProps {
 const NAV_ITEMS = [
   { href: "/", icon: "⊞", label: "Biblioteca", labelKey: "nav_library" },
   { href: "/leaderboard", icon: "🏆", label: "Leaderboard", labelKey: "nav_leaderboard" },
+  { href: "/forum", icon: "💬", label: "Comunidade", labelKey: "nav_forum" },
 ];
 
 const LINKS = [
