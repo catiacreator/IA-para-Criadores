@@ -16,7 +16,8 @@ const NAV_ITEMS = [
 
 const LINKS = [
   { href: "https://estudiocreatorbycatia.lovable.app", icon: "🏛", label: "Estúdio Creator", external: true },
-  { href: "https://gumroad.com/l/robotscriadores", icon: "📦", label: "Pack Robots Criadores", external: true },
+  { href: "https://catiacreator.store/loja", icon: "🛍", label: "Loja Cátia Creator", external: true },
+  { href: "https://www.carouselsnap.app", icon: "🎠", label: "CarouselSnap", external: true },
   { href: "https://www.instagram.com/catiacreator", icon: "📸", label: "@catiacreator", external: true },
 ];
 
