@@ -3,6 +3,7 @@ import { useLocation } from "wouter";
 import { CATEGORIES, SIDEBAR_CATEGORIES, PRICING_FILTERS, TOOLS, CAT_PILL_MAP, getStarString, type Tool } from "@/data/tools";
 import { useAuth } from "@/hooks/useAuth";
 import { getInitials } from "@/lib/auth";
+import LeftNav from "@/components/LeftNav";
 
 export default function Home() {
   const [, navigate] = useLocation();
@@ -137,7 +138,7 @@ export default function Home() {
         </div>
         <ul style={{ display: "flex", alignItems: "center", gap: 4, listStyle: "none" }}>
           <li><a href="#ferramentas" style={navLinkStyle}>Ferramentas</a></li>
-          <li><a href="#" style={navLinkStyle}>Categorias</a></li>
+          <li><a href="/leaderboard" style={navLinkStyle} onClick={(e) => { e.preventDefault(); navigate("/leaderboard"); }}>🏆 Leaderboard</a></li>
           {!session ? (
             <li>
               <button
@@ -158,6 +159,11 @@ export default function Home() {
           </li>
         </ul>
       </nav>
+
+      {/* MAIN CONTENT WITH LEFT NAV */}
+      <div style={{ display: "flex", alignItems: "flex-start" }}>
+      <LeftNav />
+      <div style={{ flex: 1, minWidth: 0 }}>
 
       {/* HERO */}
       <section style={{
@@ -554,6 +560,8 @@ export default function Home() {
           um projeto de <em style={{ fontStyle: "normal", color: "var(--clr-accent)", fontWeight: 700 }}>@catiacreator</em>
         </div>
       </footer>
+      </div>{/* end main content */}
+      </div>{/* end flex wrapper */}
     </div>
   );
 }
