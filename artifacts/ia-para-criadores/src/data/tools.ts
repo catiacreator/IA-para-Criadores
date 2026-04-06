@@ -108,22 +108,6 @@ export const TOOLS: Tool[] = [
     category: "carrosseis-slides",
   },
 
-  // ── CÁTIA CREATOR TOOLS ──────────────────────────────────────
-  {
-    id: "robots-criadores",
-    icon: "🤖",
-    name: "Robots Criadores",
-    tagline: "Agentes prontos a trabalhar por ti",
-    desc: "Pack de agentes IA criados e testados pela Cátia. Prompts e workflows prontos para o teu negócio de criador — sem aprender a fazer prompts do zero.",
-    tags: ["Agentes", "Workflows", "Prompts", "Automação"],
-    badges: ["hot", "paid"],
-    pricingLabel: "Pack Gumroad",
-    rating: 4.9,
-    stars: 5,
-    url: "https://catiacreators.gumroad.com/l/ecxmj",
-    category: "catia-creator",
-  },
-
   // ── 01 · CARROSSÉIS & SLIDES ─────────────────────────────────
   { id: "canva-magic", icon: icon(1), name: "Canva Magic Studio", tagline: "Design de carrosséis com IA", desc: "Melhor para quem não tem base de design. Magic Write gera copy, Magic Design gera layouts. Templates de carrossel Instagram os mais completos do mercado.", tags: ["Carrosséis", "Design", "Templates"], badges: ["freemium"], pricingLabel: "€0–15/mês", rating: 4.3, stars: 4, url: "https://www.canva.com", category: "carrosseis-slides" },
   { id: "predis-ai", icon: icon(2), name: "Predis.ai", tagline: "Carrossel completo em 1 clique", desc: "Gera imagem + copy + caption + hashtags em simultâneo. Bom para volume alto. Menos controlo criativo individual.", tags: ["Carrosséis", "Copy", "Hashtags"], badges: ["freemium"], pricingLabel: "$0–49/mês", rating: 4.0, stars: 4, url: "https://predis.ai", category: "carrosseis-slides" },
@@ -385,8 +369,6 @@ export const TOOLS: Tool[] = [
   { id: "mubert", icon: icon(195), name: "Mubert", tagline: "Música generativa que se adapta ao conteúdo", desc: "Gera música que se adapta ao conteúdo dinâmicamente. Para criadores que querem música sem royalties com sensação sempre nova.", tags: ["Música", "Royalty-free", "Dinâmica"], badges: ["freemium"], rating: 4.1, stars: 4, url: "https://mubert.com", category: "voz-audio" },
   { id: "boomy", icon: icon(196), name: "Boomy", tagline: "Cria músicas originais em segundos", desc: "Geração rápida de músicas originais. Para criadores que querem sons únicos sem custo elevado e com possibilidade de distribuição nas plataformas.", tags: ["Música", "Original", "Distribuição"], badges: ["freemium"], rating: 4.0, stars: 4, url: "https://boomy.com", category: "voz-audio" },
   { id: "beatoven", icon: icon(197), name: "Beatoven", tagline: "Música por mood e género para vídeos", desc: "Gera música baseada em mood, género e duração exacta. Para sincronização precisa com vídeos sem ter de cortar ou esticar faixas.", tags: ["Música", "Mood", "Sincronização"], badges: ["freemium"], pricingLabel: "$0–17/mês", rating: 4.2, stars: 4, url: "https://www.beatoven.ai", category: "voz-audio" },
-  // --- ROBOTS CRIADORES ---
-  { id: "robots-criadores", icon: icon(198), name: "Robots Criadores", tagline: "Agentes de IA prontos a usar por @catiacreator", desc: "Pack de agentes IA criados e testados por Cátia Creator. Prompts e workflows prontos para o teu negócio de criador — sem aprender a fazer prompts do zero.", tags: ["Agentes", "Prompts", "Workflow"], badges: ["paid", "hot"], pricingLabel: "Acesso único", rating: 5.0, stars: 5, url: "https://catiacreators.gumroad.com/l/ecxmj", category: "automatizacao" },
 
   // ── 11 · AUTOMATIZAÇÃO ───────────────────────────────────────
   { id: "zapier", icon: icon(186), name: "Zapier", tagline: "Liga apps e automatiza workflows", desc: "Liga ferramentas entre si sem código. Para automatizar publicação, notificações e fluxos de trabalho.", tags: ["Automação", "Workflows", "Sem Código"], badges: ["freemium"], pricingLabel: "$0–69/mês", rating: 4.5, stars: 5, url: "https://zapier.com", category: "automatizacao" },

@@ -42,7 +42,7 @@ export default function Leaderboard() {
 
   const rankedTools = useMemo(() => {
     const all = [...customTools, ...TOOLS].filter(
-      (t) => !["estudio-creator", "robots-criadores", "carousel-snap"].includes(t.id)
+      (t) => !["estudio-creator", "carousel-snap"].includes(t.id)
     );
     const unique = Array.from(new Map(all.map((t) => [t.id, t])).values());
     return unique.sort((a, b) => toolScore(b) - toolScore(a));

@@ -23,7 +23,7 @@ export default function Home() {
       .catch(() => {});
   }, []);
 
-  const CATIA_TOOL_IDS = ["estudio-creator", "robots-criadores", "carousel-snap"];
+  const CATIA_TOOL_IDS = ["estudio-creator", "carousel-snap"];
 
   const filteredTools = useMemo(() => {
     // Special category: Ferramentas Cátia Creator
