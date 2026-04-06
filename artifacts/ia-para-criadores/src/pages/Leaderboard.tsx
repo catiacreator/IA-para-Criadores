@@ -4,6 +4,8 @@ import { TOOLS, SIDEBAR_CATEGORIES, getStarString, type Tool } from "@/data/tool
 import { useAuth } from "@/hooks/useAuth";
 import { getInitials } from "@/lib/auth";
 import LeftNav from "@/components/LeftNav";
+import LangPicker from "@/components/LangPicker";
+import { useLang } from "@/lib/i18n";
 
 type CustomTool = Tool & { createdAt?: string };
 
@@ -27,6 +29,7 @@ const MEDAL: Record<number, { emoji: string; color: string; bg: string }> = {
 export default function Leaderboard() {
   const [, navigate] = useLocation();
   const { session } = useAuth();
+  const { t } = useLang();
   const [activeCat, setActiveCat] = useState<string>("all");
   const [customTools, setCustomTools] = useState<CustomTool[]>([]);
 
@@ -82,15 +85,16 @@ export default function Leaderboard() {
           </button>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <LangPicker />
           {!session ? (
             <button onClick={() => navigate("/login")}
               style={{ padding: "6px 14px", background: "transparent", border: "1px solid var(--border-clr)", borderRadius: 6, color: "var(--t2)", fontSize: 11, fontWeight: 700, letterSpacing: ".04em", textTransform: "uppercase", cursor: "pointer", fontFamily: "inherit" }}>
-              Entrar
+              {t("nav_enter")}
             </button>
           ) : null}
           <a href="https://estudiocreatorbycatia.lovable.app" target="_blank" rel="noopener noreferrer"
             style={{ padding: "6px 14px", background: "var(--clr-accent)", borderRadius: 6, color: "#fff", fontSize: 11, fontWeight: 700, letterSpacing: ".04em", textTransform: "uppercase", textDecoration: "none" }}>
-            Estúdio Creator →
+            {t("nav_estudio")}
           </a>
         </div>
       </nav>
@@ -104,13 +108,13 @@ export default function Leaderboard() {
           {/* Header */}
           <div style={{ marginBottom: 32 }}>
             <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "rgba(255,215,0,.08)", border: "1px solid rgba(255,215,0,.2)", borderRadius: 20, padding: "4px 14px", fontSize: 11, fontWeight: 700, color: "#FFD700", letterSpacing: ".06em", textTransform: "uppercase", marginBottom: 16 }}>
-              🏆 Leaderboard
+              {t("lb_badge_label")}
             </div>
             <h1 style={{ fontSize: 32, fontWeight: 900, letterSpacing: "-.03em", color: "var(--t1)", marginBottom: 8 }}>
-              As Melhores IAs para Criadores
+              {t("lb_title")}
             </h1>
             <p style={{ fontSize: 13, color: "var(--t3)", maxWidth: 500 }}>
-              Classificadas por avaliação e popularidade. Curado por <strong style={{ color: "var(--clr-accent)" }}>@catiacreator</strong> — só o que funciona de verdade.
+              {t("lb_desc")}
             </p>
           </div>
 
@@ -127,7 +131,7 @@ export default function Leaderboard() {
                   }}>
                     <div style={{ fontSize: 28, marginBottom: 6 }}>{med.emoji}</div>
                     <div style={{ fontSize: 9, fontWeight: 800, color: med.color, letterSpacing: ".08em", textTransform: "uppercase", marginBottom: 8 }}>
-                      #{i + 1} Lugar
+                      #{i + 1} {t("lb_place")}
                     </div>
                     <div style={{ fontSize: 22, marginBottom: 6 }}>{tool.icon}</div>
                     <div style={{ fontSize: 14, fontWeight: 900, color: "var(--t1)", marginBottom: 4, lineHeight: 1.2 }}>{tool.name}</div>
@@ -145,7 +149,7 @@ export default function Leaderboard() {
                     {tool.url && (
                       <a href={tool.url} target="_blank" rel="noopener noreferrer"
                         style={{ display: "inline-block", marginTop: 12, fontSize: 10, fontWeight: 700, color: med.color, textDecoration: "none", letterSpacing: ".04em", textTransform: "uppercase" }}>
-                        Ver ferramenta ↗
+                        {t("lb_see")}
                       </a>
                     )}
                   </div>
@@ -158,7 +162,7 @@ export default function Leaderboard() {
           <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 24 }}>
             <button onClick={() => setActiveCat("all")}
               style={{ padding: "6px 14px", borderRadius: 20, background: activeCat === "all" ? "var(--clr-accent)" : "var(--bg-card)", border: `1px solid ${activeCat === "all" ? "var(--clr-accent)" : "var(--border-clr)"}`, color: activeCat === "all" ? "#fff" : "var(--t3)", fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
-              Todas ({rankedTools.length})
+              {t("lb_all")} ({rankedTools.length})
             </button>
             {SIDEBAR_CATEGORIES.filter((c) => (catCounts[c.id] ?? 0) > 0).map((cat) => (
               <button key={cat.id} onClick={() => setActiveCat(cat.id)}
@@ -238,7 +242,7 @@ export default function Leaderboard() {
                   {tool.url && (
                     <a href={tool.url} target="_blank" rel="noopener noreferrer"
                       style={{ flexShrink: 0, padding: "6px 12px", background: "transparent", border: "1px solid var(--border-clr)", borderRadius: 6, color: "var(--t3)", fontSize: 10, fontWeight: 700, textDecoration: "none", letterSpacing: ".04em", textTransform: "uppercase", whiteSpace: "nowrap" }}>
-                      Ver ↗
+                      {t("lb_see_btn")}
                     </a>
                   )}
                 </div>
@@ -248,13 +252,13 @@ export default function Leaderboard() {
 
           {displayed.length === 0 && (
             <div style={{ textAlign: "center", padding: "60px 0", color: "var(--t3)", fontSize: 13 }}>
-              Nenhuma ferramenta nesta categoria.
+              {t("empty_title")}
             </div>
           )}
 
           {/* Footer note */}
           <div style={{ marginTop: 40, padding: "20px 0", borderTop: "1px solid var(--border-clr)", fontSize: 11, color: "var(--t3)", textAlign: "center" }}>
-            Classificação baseada em avaliação + popularidade. Curado por <strong style={{ color: "var(--clr-accent)" }}>@catiacreator</strong> — {displayed.length} ferramentas.
+            {t("lb_desc")} — {displayed.length} {t("tools_count_suffix")}.
           </div>
         </main>
       </div>

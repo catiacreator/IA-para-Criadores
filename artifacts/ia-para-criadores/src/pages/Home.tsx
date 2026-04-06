@@ -4,10 +4,13 @@ import { SIDEBAR_CATEGORIES, PRICING_FILTERS, TOOLS, getStarString, type Tool } 
 import { useAuth } from "@/hooks/useAuth";
 import { getInitials } from "@/lib/auth";
 import LeftNav from "@/components/LeftNav";
+import LangPicker from "@/components/LangPicker";
+import { useLang } from "@/lib/i18n";
 
 export default function Home() {
   const [, navigate] = useLocation();
   const { session } = useAuth();
+  const { t } = useLang();
   const [activeSidebarCat, setActiveSidebarCat] = useState("carrosseis-slides");
   const [activePricing, setActivePricing] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
@@ -81,7 +84,7 @@ export default function Home() {
         letterSpacing: ".02em",
       }}>
         <span style={{ marginRight: 8 }}>⚡</span>
-        Plataforma em <strong style={{ color: "var(--clr-accent)", fontWeight: 700 }}>constante actualização</strong> — novas ferramentas adicionadas regularmente.
+        {t("announce")}
       </div>
 
       {/* NAV */}
@@ -129,19 +132,20 @@ export default function Home() {
           </a>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <LangPicker />
           {!session ? (
             <button
               onClick={() => navigate("/login")}
               style={{ padding: "6px 14px", background: "transparent", border: "1px solid var(--border-clr)", borderRadius: 6, color: "var(--t2)", fontSize: 11, fontWeight: 700, letterSpacing: ".04em", textTransform: "uppercase", cursor: "pointer", fontFamily: "inherit" }}
               data-testid="btn-login"
             >
-              Entrar
+              {t("nav_enter")}
             </button>
           ) : null}
           <a href="https://estudiocreatorbycatia.lovable.app" target="_blank" rel="noopener noreferrer"
             style={{ padding: "6px 14px", background: "var(--clr-accent)", borderRadius: 6, color: "#fff", fontSize: 11, fontWeight: 700, letterSpacing: ".04em", textTransform: "uppercase", textDecoration: "none" }}
             data-testid="link-estudio-cta">
-            Estúdio Creator →
+            {t("nav_estudio")}
           </a>
         </div>
       </nav>
@@ -171,13 +175,13 @@ export default function Home() {
           fontSize: 11, fontWeight: 700, color: "var(--clr-accent)",
           letterSpacing: ".06em", textTransform: "uppercase", marginBottom: 24,
         }}>
-          ✦ Curado por @catiacreator
+          {t("hero_badge")}
         </div>
         <h1 style={{ fontSize: 48, fontWeight: 900, color: "var(--t1)", lineHeight: 1.05, letterSpacing: "-.03em", marginBottom: 16 }}>
-          As melhores IAs<br />para <em style={{ fontStyle: "normal", color: "var(--clr-accent)" }}>criadores</em>.
+          {t("hero_title1")}<br />{t("hero_title2")}
         </h1>
         <p style={{ fontSize: 15, color: "var(--t2)", maxWidth: 480, margin: "0 auto 36px", lineHeight: 1.7 }}>
-          Sem hype. Sem listas de 500 ferramentas que nunca usaste. Só o que funciona — com contexto real de como usar.
+          {t("hero_subtitle")}
         </p>
         <form onSubmit={handleSearch} style={{
           display: "flex", maxWidth: 520, margin: "0 auto 32px",
@@ -185,7 +189,7 @@ export default function Home() {
         }}>
           <input
             type="text"
-            placeholder="pesquisa por tarefa: hooks, Reels, carrosséis..."
+            placeholder={t("search_placeholder")}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             style={{ flex: 1, padding: "13px 18px", background: "transparent", border: "none", color: "var(--t1)", fontFamily: "inherit", fontSize: 14, outline: "none" }}
@@ -196,18 +200,18 @@ export default function Home() {
             fontFamily: "inherit", fontSize: 11, fontWeight: 800, letterSpacing: ".06em", textTransform: "uppercase", cursor: "pointer",
           }}
             data-testid="button-search">
-            Pesquisar
+            {t("search_btn")}
           </button>
         </form>
         <div style={{ display: "flex", justifyContent: "center", gap: 36 }}>
           {[
-            { num: "313", lbl: "Ferramentas" },
-            { num: "16", lbl: "Categorias" },
-            { num: "100%", lbl: "Testadas" },
+            { num: "313", lblKey: "stat_tools" },
+            { num: "16", lblKey: "stat_cats" },
+            { num: "100%", lblKey: "stat_tested" },
           ].map((stat) => (
-            <div key={stat.lbl} style={{ textAlign: "center" }}>
+            <div key={stat.lblKey} style={{ textAlign: "center" }}>
               <span style={{ fontSize: 22, fontWeight: 900, color: "var(--t1)", display: "block" }}>{stat.num}</span>
-              <span style={{ fontSize: 11, fontWeight: 600, color: "var(--t3)", textTransform: "uppercase", letterSpacing: ".06em" }}>{stat.lbl}</span>
+              <span style={{ fontSize: 11, fontWeight: 600, color: "var(--t3)", textTransform: "uppercase", letterSpacing: ".06em" }}>{t(stat.lblKey)}</span>
             </div>
           ))}
         </div>
@@ -225,11 +229,10 @@ export default function Home() {
           }}>
             <div style={{ fontSize: 36, marginBottom: 16 }}>🔒</div>
             <h2 style={{ fontSize: 20, fontWeight: 900, color: "var(--t1)", marginBottom: 10, letterSpacing: "-.02em" }}>
-              Acesso reservado
+              {t("gate_title")}
             </h2>
             <p style={{ fontSize: 13, color: "var(--t2)", lineHeight: 1.65, marginBottom: 28 }}>
-              Esta biblioteca é curada e exclusiva. Cria a tua conta e aguarda aprovação para teres acesso a {" "}
-              <strong style={{ color: "var(--clr-accent)" }}>313 ferramentas de IA</strong> testadas por @catiacreator.
+              {t("gate_desc")}
             </p>
             <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
               <button
@@ -240,7 +243,7 @@ export default function Home() {
                   letterSpacing: ".04em", textTransform: "uppercase", cursor: "pointer", fontFamily: "inherit",
                 }}
               >
-                Criar conta
+                {t("gate_register")}
               </button>
               <button
                 onClick={() => navigate("/login")}
@@ -250,7 +253,7 @@ export default function Home() {
                   letterSpacing: ".04em", textTransform: "uppercase", cursor: "pointer", fontFamily: "inherit",
                 }}
               >
-                Entrar
+                {t("nav_enter")}
               </button>
             </div>
           </div>
@@ -265,11 +268,10 @@ export default function Home() {
           }}>
             <div style={{ fontSize: 36, marginBottom: 16 }}>⏳</div>
             <h2 style={{ fontSize: 20, fontWeight: 900, color: "var(--t1)", marginBottom: 10, letterSpacing: "-.02em" }}>
-              Conta pendente de aprovação
+              {t("pending_title")}
             </h2>
             <p style={{ fontSize: 13, color: "var(--t2)", lineHeight: 1.65 }}>
-              Olá <strong style={{ color: "var(--clr-accent)" }}>{session.name}</strong>! O teu pedido de acesso foi recebido.{" "}
-              A Cátia irá aprovar a tua conta em breve — receberás acesso assim que for validada.
+              {t("pending_desc").replace("{name}", session.name || "")}
             </p>
           </div>
         </div>
@@ -283,10 +285,10 @@ export default function Home() {
           }}>
             <div style={{ fontSize: 36, marginBottom: 16 }}>❌</div>
             <h2 style={{ fontSize: 20, fontWeight: 900, color: "var(--t1)", marginBottom: 10, letterSpacing: "-.02em" }}>
-              Acesso não aprovado
+              {t("rejected_title")}
             </h2>
             <p style={{ fontSize: 13, color: "var(--t2)", lineHeight: 1.65 }}>
-              O teu pedido de acesso não foi aprovado. Para mais informações, contacta @catiacreator no Instagram.
+              {t("rejected_desc")}
             </p>
           </div>
         </div>
@@ -303,7 +305,7 @@ export default function Home() {
         {/* SIDEBAR */}
         <aside style={{ position: "sticky", top: 72 }}>
           <div style={{ marginBottom: 24 }}>
-            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--t3)", marginBottom: 8 }}>Categorias</div>
+            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--t3)", marginBottom: 8 }}>{t("sidebar_cats")}</div>
             {SIDEBAR_CATEGORIES.map((cat) => {
               const isActive = activeSidebarCat === cat.id && !activePricing && !searchQuery;
               const isCatia = cat.id === "catia-creator";
@@ -344,7 +346,7 @@ export default function Home() {
           <div style={{ height: 1, background: "var(--border-clr)", margin: "16px 0" }} />
 
           <div style={{ marginBottom: 24 }}>
-            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--t3)", marginBottom: 8 }}>Preço</div>
+            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--t3)", marginBottom: 8 }}>{t("sidebar_price")}</div>
             {PRICING_FILTERS.map((pf) => (
               <a
                 key={pf.id}
@@ -453,8 +455,8 @@ export default function Home() {
             {filteredTools.length === 0 && (
               <div style={{ gridColumn: "span 2", textAlign: "center", padding: "48px 0", color: "var(--t3)" }}>
                 <div style={{ fontSize: 32, marginBottom: 12 }}>🔍</div>
-                <div style={{ fontSize: 16, fontWeight: 700, marginBottom: 8 }}>Nenhuma ferramenta encontrada</div>
-                <div style={{ fontSize: 13 }}>Tenta pesquisar com outras palavras</div>
+                <div style={{ fontSize: 16, fontWeight: 700, marginBottom: 8 }}>{t("empty_title")}</div>
+                <div style={{ fontSize: 13 }}>{t("empty_sub")}</div>
               </div>
             )}
           </div>
@@ -464,9 +466,9 @@ export default function Home() {
 
       {/* NEWSLETTER */}
       <section style={{ background: "var(--bg-card)", borderTop: "1px solid var(--border-clr)", padding: "56px 32px", textAlign: "center" }}>
-        <h2 style={{ fontSize: 28, fontWeight: 900, color: "var(--t1)", marginBottom: 10, letterSpacing: "-.02em" }}>As melhores IAs, na tua caixa.</h2>
+        <h2 style={{ fontSize: 28, fontWeight: 900, color: "var(--t1)", marginBottom: 10, letterSpacing: "-.02em" }}>{t("nl_title")}</h2>
         <p style={{ fontSize: 14, color: "var(--t2)", maxWidth: 420, margin: "0 auto 28px", lineHeight: 1.65 }}>
-          Toda a semana, uma ferramenta nova com contexto real de criador. Sem spam. Sem hype.
+          {t("nl_desc")}
         </p>
         <form onSubmit={(e) => e.preventDefault()} style={{
           display: "flex", maxWidth: 420, margin: "0 auto",
@@ -474,7 +476,7 @@ export default function Home() {
         }}>
           <input
             type="email"
-            placeholder="o teu email"
+            placeholder={t("nl_placeholder")}
             style={{ flex: 1, padding: "13px 18px", background: "transparent", border: "none", color: "var(--t1)", fontFamily: "inherit", fontSize: 14, outline: "none" }}
             data-testid="input-newsletter-email"
           />
@@ -483,7 +485,7 @@ export default function Home() {
             fontFamily: "inherit", fontSize: 11, fontWeight: 800, letterSpacing: ".06em", textTransform: "uppercase", cursor: "pointer",
           }}
             data-testid="button-newsletter-submit">
-            Quero receber
+            {t("nl_btn")}
           </button>
         </form>
       </section>
@@ -498,7 +500,7 @@ export default function Home() {
         </div>
         <div style={{ display: "flex", gap: 20 }}>
           {[
-            { label: "Categorias", href: "#" },
+            { label: t("sidebar_cats"), href: "#" },
             { label: "Estúdio Creator", href: "https://estudiocreatorbycatia.lovable.app" },
             { label: "Instagram", href: "https://www.instagram.com/catiacreator" },
           ].map(({ label, href }) => (
@@ -536,13 +538,14 @@ function BadgeEl({ type, children }: { type: string; children: React.ReactNode }
 }
 
 function ToolCard({ tool }: { tool: Tool }) {
+  const { t } = useLang();
   const badgeLabels: Record<string, string> = {
-    free: tool.pricingLabel || "Grátis",
-    paid: tool.pricingLabel || "Pago",
-    freemium: tool.pricingLabel ? tool.pricingLabel : "Freemium",
-    hot: tool.pricingLabel || "Destaque",
-    new: "Novo",
-    popular: "Popular",
+    free: tool.pricingLabel || t("badge_free"),
+    paid: tool.pricingLabel || t("badge_paid"),
+    freemium: tool.pricingLabel ? tool.pricingLabel : t("badge_freemium"),
+    hot: tool.pricingLabel || t("badge_hot"),
+    new: t("badge_new"),
+    popular: t("badge_popular"),
   };
 
   // Deduplicate: if freemium + paid (pricing label), just show freemium with label
@@ -592,7 +595,7 @@ function ToolCard({ tool }: { tool: Tool }) {
             {tool.rating}
           </div>
           <span style={{ fontSize: 10, fontWeight: 800, letterSpacing: ".05em", textTransform: "uppercase", color: "var(--clr-accent)" }}>
-            Ver ferramenta →
+            {t("card_view")}
           </span>
         </div>
       )}

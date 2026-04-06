@@ -1,5 +1,6 @@
 import { useLocation } from "wouter";
 import { SIDEBAR_CATEGORIES } from "@/data/tools";
+import { useLang } from "@/lib/i18n";
 
 interface LeftNavProps {
   activeCat?: string;
@@ -8,8 +9,8 @@ interface LeftNavProps {
 }
 
 const NAV_ITEMS = [
-  { href: "/", icon: "⊞", label: "Biblioteca" },
-  { href: "/leaderboard", icon: "🏆", label: "Leaderboard" },
+  { href: "/", icon: "⊞", label: "Biblioteca", labelKey: "nav_library" },
+  { href: "/leaderboard", icon: "🏆", label: "Leaderboard", labelKey: "nav_leaderboard" },
 ];
 
 const LINKS = [
@@ -20,6 +21,7 @@ const LINKS = [
 
 export default function LeftNav({ activeCat, onCatClick, showCats = false }: LeftNavProps) {
   const [location, navigate] = useLocation();
+  const { t } = useLang();
 
   return (
     <aside style={{
@@ -42,10 +44,11 @@ export default function LeftNav({ activeCat, onCatClick, showCats = false }: Lef
       {/* Navigation */}
       <div style={{ padding: "0 12px", marginBottom: 6 }}>
         <div style={{ fontSize: 9, fontWeight: 800, color: "var(--t3)", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: 8, paddingLeft: 10 }}>
-          Navegar
+          {t("nav_section")}
         </div>
         {NAV_ITEMS.map((item) => {
           const active = location === item.href || (item.href !== "/" && location.startsWith(item.href));
+          const label = item.labelKey ? t(item.labelKey) : item.label;
           return (
             <button
               key={item.href}
@@ -65,7 +68,7 @@ export default function LeftNav({ activeCat, onCatClick, showCats = false }: Lef
               }}
             >
               <span style={{ fontSize: 15, width: 20, textAlign: "center", flexShrink: 0 }}>{item.icon}</span>
-              {item.label}
+              {label}
               {active && (
                 <span style={{ marginLeft: "auto", width: 4, height: 4, borderRadius: "50%", background: "var(--clr-accent)", flexShrink: 0 }} />
               )}
@@ -114,7 +117,7 @@ export default function LeftNav({ activeCat, onCatClick, showCats = false }: Lef
       {/* External links */}
       <div style={{ padding: "0 12px", marginBottom: 6 }}>
         <div style={{ fontSize: 9, fontWeight: 800, color: "var(--t3)", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: 8, paddingLeft: 10 }}>
-          Links
+          {t("links_section")}
         </div>
         {LINKS.map((link) => (
           <a
@@ -144,15 +147,15 @@ export default function LeftNav({ activeCat, onCatClick, showCats = false }: Lef
       {/* Bottom stats */}
       <div style={{ marginTop: "auto", padding: "16px 22px 0" }}>
         <div style={{ fontSize: 9, fontWeight: 800, color: "var(--t3)", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: 10 }}>
-          Plataforma
+          {t("platform_section")}
         </div>
         {[
-          { label: "Ferramentas", value: "313+" },
-          { label: "Categorias", value: "16" },
-          { label: "Curado por", value: "@catiacreator" },
+          { labelKey: "platform_tools", value: "313+" },
+          { labelKey: "platform_cats", value: "16" },
+          { labelKey: "platform_curated", value: "@catiacreator" },
         ].map((stat) => (
-          <div key={stat.label} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
-            <span style={{ fontSize: 10, color: "var(--t3)" }}>{stat.label}</span>
+          <div key={stat.labelKey} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
+            <span style={{ fontSize: 10, color: "var(--t3)" }}>{t(stat.labelKey)}</span>
             <span style={{ fontSize: 10, fontWeight: 700, color: "var(--clr-accent)" }}>{stat.value}</span>
           </div>
         ))}

@@ -46,5 +46,10 @@ See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and pa
   - Category and pricing filter interactivity
 - **Font**: Montserrat
 - **Color palette**: Dark theme (`#0d0d0f` bg), orange accent (`#ff6b35`), amber (`#ffb347`)
-- **Data**: Static tool data in `src/data/tools.ts`
-- **Pages**: `src/pages/Home.tsx`
+- **Data**: Static tool data in `src/data/tools.ts`; custom admin tools in `artifacts/api-server/data/custom-tools.json`
+- **Pages**: `src/pages/Home.tsx`, `src/pages/Leaderboard.tsx`, `src/pages/Login.tsx`, `src/pages/Admin.tsx`, `src/pages/Profile.tsx`
+- **i18n**: 5-language support (pt-PT 🇵🇹, pt-BR 🇧🇷, es 🇪🇸, en 🇬🇧, fr 🇫🇷) via `src/lib/i18n.tsx` (LangProvider + useLang hook). LangPicker dropdown in both navbars. Persisted in `localStorage("iapc_lang")`.
+- **Auth**: Token `iapc_token`, session `iapc_session`. Admin: `catiacreator@gmail.com`. `useAuth` hook exposes `{ session, loading, refresh, logout }`.
+- **Library access**: Gated by user registration + admin approval (status: pending/approved/rejected).
+- **Admin**: CRUD tools at `/api/admin/tools`, user management at `/api/admin/users`, email broadcast at `/api/admin/broadcast`.
+- **Navigation**: Sidebar-only category navigation. No horizontal pill bar (removed). "Ferramentas Cátia Creator" category at top (amber styling).
