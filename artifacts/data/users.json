@@ -8,9 +8,16 @@
       "status": "approved",
       "isAdmin": true,
       "createdAt": "2026-04-06T11:31:56.664Z"
+    },
+    {
+      "id": "7c82966b-181f-4497-99fe-b17ee26c0022",
+      "name": "Catia Teste",
+      "email": "catiasmgon@gmail.com",
+      "passwordHash": "0161e651d0f62eedd93bafa75c29e5bcba55df915f3a8439d922f8ffdb92b8e1",
+      "status": "pending",
+      "isAdmin": false,
+      "createdAt": "2026-04-06T11:40:21.542Z"
     }
   ],
-  "sessions": {
-    "c54cc75b-619d-4e30-876f-7389cf95be31": "784220a9-0557-4db9-8f9c-ef0aec70f663"
-  }
+  "sessions": {}
 }

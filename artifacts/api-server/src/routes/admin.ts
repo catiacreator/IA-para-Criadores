@@ -5,6 +5,12 @@ import {
   updateUserStatus,
   deleteUser,
 } from "../lib/usersDb.js";
+import {
+  getAllCustomTools,
+  createCustomTool,
+  deleteCustomTool,
+  updateCustomTool,
+} from "../lib/customToolsDb.js";
 
 const router = Router();
 
@@ -21,6 +27,8 @@ function getAdminUser(req: Request, res: Response) {
   }
   return user;
 }
+
+// ── User management ──────────────────────────────────────────────────────────
 
 router.get("/users", (req: Request, res: Response) => {
   if (!getAdminUser(req, res)) return;
@@ -58,6 +66,120 @@ router.delete("/users/:id", (req: Request, res: Response) => {
   const ok = deleteUser(req.params.id);
   if (!ok) { res.status(404).json({ error: "Utilizador não encontrado." }); return; }
   res.json({ ok: true });
+});
+
+// ── Custom tools management ───────────────────────────────────────────────────
+
+router.get("/tools", (req: Request, res: Response) => {
+  if (!getAdminUser(req, res)) return;
+  res.json({ tools: getAllCustomTools() });
+});
+
+router.post("/tools", (req: Request, res: Response) => {
+  if (!getAdminUser(req, res)) return;
+  const { name, url, tagline, desc, tags, badges, pricingLabel, rating, stars, category, featured } = req.body;
+  if (!name || !tagline || !desc || !category) {
+    res.status(400).json({ error: "Campos obrigatórios em falta: name, tagline, desc, category." });
+    return;
+  }
+  const tool = createCustomTool({
+    name,
+    url: url || "",
+    tagline,
+    desc,
+    tags: Array.isArray(tags) ? tags : [],
+    badges: Array.isArray(badges) ? badges : ["freemium"],
+    pricingLabel: pricingLabel || undefined,
+    rating: rating ? Number(rating) : undefined,
+    stars: stars ? Number(stars) : undefined,
+    category,
+    featured: Boolean(featured),
+  });
+  res.json({ ok: true, tool });
+});
+
+router.put("/tools/:id", (req: Request, res: Response) => {
+  if (!getAdminUser(req, res)) return;
+  const { name, url, tagline, desc, tags, badges, pricingLabel, rating, stars, category, featured } = req.body;
+  const ok = updateCustomTool(req.params.id, {
+    name,
+    url,
+    tagline,
+    desc,
+    tags: Array.isArray(tags) ? tags : undefined,
+    badges: Array.isArray(badges) ? badges : undefined,
+    pricingLabel: pricingLabel || undefined,
+    rating: rating !== undefined ? Number(rating) : undefined,
+    stars: stars !== undefined ? Number(stars) : undefined,
+    category,
+    featured: featured !== undefined ? Boolean(featured) : undefined,
+  });
+  if (!ok) { res.status(404).json({ error: "Ferramenta não encontrada." }); return; }
+  res.json({ ok: true });
+});
+
+router.delete("/tools/:id", (req: Request, res: Response) => {
+  if (!getAdminUser(req, res)) return;
+  const ok = deleteCustomTool(req.params.id);
+  if (!ok) { res.status(404).json({ error: "Ferramenta não encontrada." }); return; }
+  res.json({ ok: true });
+});
+
+// ── Email broadcast ───────────────────────────────────────────────────────────
+
+router.post("/broadcast", async (req: Request, res: Response) => {
+  if (!getAdminUser(req, res)) return;
+
+  const apiKey = process.env["RESEND_API_KEY"];
+  if (!apiKey) {
+    res.status(503).json({ error: "RESEND_API_KEY não configurado. Configura o secret para enviar emails." });
+    return;
+  }
+
+  const { subject, html, text } = req.body;
+  if (!subject || (!html && !text)) {
+    res.status(400).json({ error: "subject e html/text são obrigatórios." });
+    return;
+  }
+
+  const users = getAllUsers().filter((u) => u.status === "approved" && !u.isAdmin);
+  if (users.length === 0) {
+    res.json({ ok: true, sent: 0, message: "Nenhum utilizador aprovado para enviar." });
+    return;
+  }
+
+  const FROM = process.env["BROADCAST_FROM_EMAIL"] || "IA para Criadores <noreply@resend.dev>";
+
+  let sent = 0;
+  const errors: string[] = [];
+
+  for (const user of users) {
+    try {
+      const response = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: FROM,
+          to: [user.email],
+          subject,
+          html: html || `<p>${text}</p>`,
+        }),
+      });
+      if (response.ok) {
+        sent++;
+      } else {
+        const err = await response.json() as { message?: string };
+        errors.push(`${user.email}: ${err.message ?? "erro desconhecido"}`);
+      }
+    } catch (e: unknown) {
+      errors.push(`${user.email}: ${e instanceof Error ? e.message : "erro de rede"}`);
+    }
+  }
+
+  res.json({ ok: true, sent, total: users.length, errors: errors.length > 0 ? errors : undefined });
 });
 
 export default router;

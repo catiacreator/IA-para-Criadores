@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useLocation } from "wouter";
 import { CATEGORIES, SIDEBAR_CATEGORIES, PRICING_FILTERS, TOOLS, CAT_PILL_MAP, getStarString, type Tool } from "@/data/tools";
 import { useAuth } from "@/hooks/useAuth";
@@ -11,9 +11,17 @@ export default function Home() {
   const [activeSidebarCat, setActiveSidebarCat] = useState("carrosseis-slides");
   const [activePricing, setActivePricing] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
+  const [customTools, setCustomTools] = useState<Tool[]>([]);
+
+  useEffect(() => {
+    fetch("/api/tools")
+      .then((r) => r.json())
+      .then((data) => { if (Array.isArray(data.tools)) setCustomTools(data.tools); })
+      .catch(() => {});
+  }, []);
 
   const filteredTools = useMemo(() => {
-    let tools = [...TOOLS];
+    let tools = [...customTools, ...TOOLS];
 
     if (searchQuery.trim()) {
       const norm = (s: string) =>
@@ -42,7 +50,7 @@ export default function Home() {
     }
 
     return tools;
-  }, [activeCatPill, activeSidebarCat, activePricing, searchQuery]);
+  }, [activeCatPill, activeSidebarCat, activePricing, searchQuery, customTools]);
 
   const featuredTool = activeCatPill === "all" && !searchQuery && !activePricing
     ? filteredTools.find((t) => t.featured)
