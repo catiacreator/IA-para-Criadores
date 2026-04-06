@@ -36,7 +36,7 @@ export const CATEGORIES: Category[] = [
   { id: "voz-audio", label: "Voz & Áudio", count: 15 },
   { id: "automatizacao", label: "Automatização", count: 20 },
   { id: "thumbnails", label: "Thumbnails", count: 10 },
-  { id: "tendencias", label: "Tendências", count: 10 },
+  { id: "tendencias", label: "Tendências", count: 11 },
   { id: "monetizacao", label: "Monetização", count: 15 },
   { id: "diversas", label: "Diversas", count: 10 },
 ];
@@ -54,13 +54,13 @@ export const SIDEBAR_CATEGORIES: Category[] = [
   { id: "voz-audio", label: "Voz & Áudio", count: 15 },
   { id: "automatizacao", label: "Automatização", count: 20 },
   { id: "thumbnails", label: "Thumbnails & Visuals", count: 10 },
-  { id: "pesquisa-tendencias", label: "Pesquisa & Tendências", count: 10 },
+  { id: "pesquisa-tendencias", label: "Pesquisa & Tendências", count: 11 },
   { id: "monetizacao", label: "Monetização", count: 15 },
   { id: "diversas", label: "Diversas", count: 10 },
 ];
 
 export const PRICING_FILTERS = [
-  { id: "free", label: "Gratuitas", count: 28 },
+  { id: "free", label: "Gratuitas", count: 29 },
   { id: "freemium", label: "Freemium", count: 141 },
   { id: "paid", label: "Pagas", count: 81 },
 ];
@@ -354,6 +354,7 @@ export const TOOLS: Tool[] = [
   { id: "sprinklr-insights", icon: icon(223), name: "Sprinklr Insights", tagline: "Insights de audiência em tempo real", desc: "Análise de sentimento e tendências da tua audiência. Para criadores com audiência grande.", tags: ["Insights", "Sentiment", "Audiência"], badges: ["paid"], rating: 4.1, stars: 4, url: "https://www.sprinklr.com", category: "pesquisa-tendencias" },
   { id: "awario", icon: icon(224), name: "Awario", tagline: "Monitorização de menções e tendências", desc: "Alternativa ao Mention mais acessível. Monitoriza menções da marca e tópicos relevantes.", tags: ["Menções", "Monitorização", "Acessível"], badges: ["paid"], pricingLabel: "$24/mês", rating: 4.0, stars: 4, url: "https://awario.com", category: "pesquisa-tendencias" },
   { id: "crayon", icon: icon(225), name: "Crayon", tagline: "Inteligência competitiva com IA", desc: "Para criadores com produto digital. Monitoriza o que os concorrentes fazem em tempo real.", tags: ["Competitivo", "Produto", "Tempo Real"], badges: ["paid"], rating: 4.0, stars: 4, url: "https://www.crayon.co", category: "pesquisa-tendencias" },
+  { id: "notebooklm", icon: "◎", name: "NotebookLM", tagline: "Cria conteúdo a partir de qualquer fonte com IA", desc: "Cola vídeos do YouTube, PDFs, artigos ou notas — o NotebookLM lê tudo e transforma em resumos, podcasts de áudio gerado por IA, e respostas exactas com fontes citadas. Ideal para criar carrosséis, newsletters e ideias de conteúdo a partir de vídeos longos sem os ver do início ao fim.", tags: ["YouTube", "Pesquisa", "Podcast", "Resumos", "Fontes"], badges: ["free"], pricingLabel: "Grátis", rating: 4.8, stars: 5, url: "https://notebooklm.google.com", category: "pesquisa-tendencias" },
 
   // ── 14 · MONETIZAÇÃO ─────────────────────────────────────────
   { id: "gumroad", icon: icon(226), name: "Gumroad", tagline: "Venda de produtos digitais sem mensalidade", desc: "Para lançar ebooks, templates e cursos. Interface simples, sem custo fixo. Melhor para começar.", tags: ["Produtos Digitais", "Ebooks", "Cursos"], badges: ["free"], pricingLabel: "Grátis + 10%", rating: 4.4, stars: 4, url: "https://gumroad.com", category: "monetizacao" },

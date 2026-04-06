@@ -150,7 +150,7 @@ export default function Home() {
         </form>
         <div style={{ display: "flex", justifyContent: "center", gap: 36 }}>
           {[
-            { num: "250", lbl: "Ferramentas" },
+            { num: "251", lbl: "Ferramentas" },
             { num: "15", lbl: "Categorias" },
             { num: "100%", lbl: "Testadas" },
           ].map((stat) => (
