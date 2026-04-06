@@ -67,6 +67,20 @@ export default function Home() {
 
   return (
     <div style={{ fontFamily: "'Montserrat', sans-serif", background: "var(--bg)", color: "var(--t1)", minHeight: "100vh", fontSize: 14 }}>
+      {/* ANNOUNCEMENT BANNER */}
+      <div style={{
+        background: "linear-gradient(90deg, #1a1008 0%, #1f1200 50%, #1a1008 100%)",
+        borderBottom: "1px solid rgba(255,107,53,.2)",
+        textAlign: "center",
+        padding: "8px 16px",
+        fontSize: 12,
+        color: "var(--t2)",
+        letterSpacing: ".02em",
+      }}>
+        <span style={{ marginRight: 8 }}>⚡</span>
+        Plataforma em <strong style={{ color: "var(--clr-accent)", fontWeight: 700 }}>constante actualização</strong> — novas ferramentas adicionadas regularmente.
+      </div>
+
       {/* NAV */}
       <nav style={{
         background: "rgba(13,13,15,0.96)",
