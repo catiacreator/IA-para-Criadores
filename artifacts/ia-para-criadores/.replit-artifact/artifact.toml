@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "IA para Criadores"
+version = "1.0.0"
+id = "artifacts/ia-para-criadores"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23125
+
+[services.development]
+run = "pnpm --filter @workspace/ia-para-criadores run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/ia-para-criadores", "run", "build" ]
+publicDir = "artifacts/ia-para-criadores/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23125"
+BASE_PATH = "/"

@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-border: var(--primary-border);
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-secondary-border: var(--secondary-border);
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-muted-border: var(--muted-border);
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-accent-border: var(--accent-border);
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-destructive-border: var(--destructive-border);
+
+  --font-sans: var(--app-font-sans);
+  --font-serif: var(--app-font-serif);
+  --font-mono: var(--app-font-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --button-outline: rgba(0,0,0,.10);
+  --badge-outline: rgba(0,0,0,.05);
+  --opaque-button-border-intensity: -8;
+  --elevate-1: rgba(0,0,0,.03);
+  --elevate-2: rgba(0,0,0,.08);
+
+  /* Dark background theme matching design */
+  --background: 240 7% 7%;
+  --foreground: 250 20% 95%;
+  --border: 240 10% 17%;
+  --card: 240 7% 10%;
+  --card-foreground: 250 20% 95%;
+  --card-border: 240 10% 17%;
+  --sidebar: 240 7% 10%;
+  --sidebar-foreground: 250 20% 95%;
+  --sidebar-border: 240 10% 17%;
+  --sidebar-primary: 18 100% 60%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 240 10% 17%;
+  --sidebar-accent-foreground: 250 20% 95%;
+  --sidebar-ring: 18 100% 60%;
+  --popover: 240 7% 10%;
+  --popover-foreground: 250 20% 95%;
+  --popover-border: 240 10% 17%;
+  --primary: 18 100% 60%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 240 10% 17%;
+  --secondary-foreground: 250 20% 95%;
+  --muted: 240 10% 17%;
+  --muted-foreground: 245 10% 55%;
+  --accent: 18 100% 60%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --input: 240 10% 20%;
+  --ring: 18 100% 60%;
+
+  --app-font-sans: 'Montserrat', sans-serif;
+  --app-font-serif: Georgia, serif;
+  --app-font-mono: Menlo, monospace;
+  --radius: .5rem;
+
+  --primary-border: hsl(var(--primary));
+  --secondary-border: hsl(var(--secondary));
+  --muted-border: hsl(var(--muted));
+  --accent-border: hsl(var(--accent));
+  --destructive-border: hsl(var(--destructive));
+  --sidebar-primary-border: hsl(var(--sidebar-primary));
+  --sidebar-accent-border: hsl(var(--sidebar-accent));
+}
+
+/* Design system CSS variables from original design */
+:root {
+  --bg:        #0d0d0f;
+  --bg-card:   #16161a;
+  --bg-hover:  #1e1e24;
+  --bg-input:  #1a1a20;
+  --border-clr:    #2a2a32;
+  --border-h:  #3a3a46;
+  --t1:        #f0eff4;
+  --t2:        #9d9bac;
+  --t3:        #5e5d6e;
+  --clr-accent:    #ff6b35;
+  --accent-d:  #3d1f10;
+  --accent2:   #ffb347;
+  --tag-bg:    #1f1f27;
+  --tag-t:     #8a8999;
+  --green:     #2ecc71;
+  --green-bg:  #0d2b1e;
+  --purple:    #9b59b6;
+  --purple-bg: #1e0d2b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: var(--bg);
+  color: var(--t1);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+@layer utilities {
+  input[type="search"]::-webkit-search-cancel-button {
+    @apply hidden;
+  }
+}

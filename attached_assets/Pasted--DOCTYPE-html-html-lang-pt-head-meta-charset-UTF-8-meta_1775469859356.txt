@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IA para Criadores — Ferramentas de IA para quem cria conteúdo</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #0d0d0f;
+  --bg-card:   #16161a;
+  --bg-hover:  #1e1e24;
+  --bg-input:  #1a1a20;
+  --border:    #2a2a32;
+  --border-h:  #3a3a46;
+  --t1:        #f0eff4;
+  --t2:        #9d9bac;
+  --t3:        #5e5d6e;
+  --accent:    #ff6b35;
+  --accent-d:  #3d1f10;
+  --accent2:   #ffb347;
+  --tag-bg:    #1f1f27;
+  --tag-t:     #8a8999;
+  --green:     #2ecc71;
+  --green-bg:  #0d2b1e;
+  --purple:    #9b59b6;
+  --purple-bg: #1e0d2b;
+  --font: 'Montserrat', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); background: var(--bg); color: var(--t1); font-size: 14px; line-height: 1.6; }
+
+/* NAV */
+nav {
+  background: rgba(13,13,15,0.96); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 32px; height: 56px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 100;
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-logo-mark {
+  width: 30px; height: 30px; background: var(--accent); border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 900; color: #fff;
+}
+.nav-logo-text { font-size: 13px; font-weight: 800; color: var(--t1); }
+.nav-logo-text em { font-style: normal; color: var(--accent); }
+.nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+.nav-links a {
+  font-size: 12px; font-weight: 600; color: var(--t2);
+  text-decoration: none; padding: 6px 12px; border-radius: 6px; transition: all .15s;
+}
+.nav-links a:hover { color: var(--t1); background: var(--bg-hover); }
+.nav-cta { background: var(--accent) !important; color: #fff !important; font-weight: 700 !important; }
+.nav-cta:hover { opacity: .88; background: var(--accent) !important; }
+
+/* HERO */
+.hero {
+  background: var(--bg); border-bottom: 1px solid var(--border);
+  padding: 64px 32px 52px; text-align: center; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(255,107,53,.09) 0%, transparent 70%);
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--accent-d); border: 1px solid rgba(255,107,53,.25);
+  border-radius: 20px; padding: 4px 14px;
+  font-size: 11px; font-weight: 700; color: var(--accent);
+  letter-spacing: .06em; text-transform: uppercase; margin-bottom: 24px;
+}
+.hero h1 { font-size: 48px; font-weight: 900; color: var(--t1); line-height: 1.05; letter-spacing: -.03em; margin-bottom: 16px; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero-sub { font-size: 15px; color: var(--t2); max-width: 480px; margin: 0 auto 36px; line-height: 1.7; }
+
+.search-wrap {
+  display: flex; max-width: 520px; margin: 0 auto 32px;
+  background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+  transition: border-color .2s;
+}
+.search-wrap:focus-within { border-color: var(--accent); }
+.search-wrap input {
+  flex: 1; padding: 13px 18px; background: transparent; border: none;
+  color: var(--t1); font-family: var(--font); font-size: 14px; outline: none;
+}
+.search-wrap input::placeholder { color: var(--t3); }
+.search-wrap button {
+  background: var(--accent); border: none; color: #fff; padding: 13px 22px;
+  font-family: var(--font); font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; transition: opacity .2s;
+}
+.search-wrap button:hover { opacity: .88; }
+
+.hero-stats { display: flex; justify-content: center; gap: 36px; }
+.hero-stat .num { font-size: 22px; font-weight: 900; color: var(--t1); display: block; }
+.hero-stat .lbl { font-size: 11px; font-weight: 600; color: var(--t3); text-transform: uppercase; letter-spacing: .06em; }
+
+/* CAT BAR */
+.cat-bar {
+  background: var(--bg-card); border-bottom: 1px solid var(--border);
+  padding: 0 32px; display: flex; overflow-x: auto; scrollbar-width: none;
+}
+.cat-bar::-webkit-scrollbar { display: none; }
+.cat-pill {
+  padding: 14px 16px; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--t3); cursor: pointer; white-space: nowrap; border-bottom: 2px solid transparent;
+  transition: all .15s; text-decoration: none; display: block;
+}
+.cat-pill:hover { color: var(--t1); }
+.cat-pill.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* LAYOUT */
+.main {
+  max-width: 1120px; margin: 0 auto; padding: 36px 32px;
+  display: grid; grid-template-columns: 200px 1fr; gap: 32px; align-items: start;
+}
+
+/* SIDEBAR */
+.sidebar { position: sticky; top: 72px; }
+.sidebar-section { margin-bottom: 24px; }
+.sidebar-title { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--t3); margin-bottom: 8px; }
+.sidebar-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 7px 10px; border-radius: 6px;
+  font-size: 12px; font-weight: 600; color: var(--t2);
+  text-decoration: none; transition: all .15s; cursor: pointer;
+}
+.sidebar-item:hover { background: var(--bg-hover); color: var(--t1); }
+.sidebar-item.active { background: var(--accent-d); color: var(--accent); }
+.sidebar-count { font-size: 10px; font-weight: 700; color: var(--t3); background: var(--tag-bg); padding: 1px 6px; border-radius: 4px; }
+.sidebar-item.active .sidebar-count { background: rgba(255,107,53,.15); color: var(--accent); }
+.sidebar-divider { height: 1px; background: var(--border); margin: 16px 0; }
+.sidebar-submit { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 14px; }
+.sidebar-submit strong { font-size: 12px; font-weight: 700; color: var(--t1); display: block; margin-bottom: 6px; }
+.sidebar-submit p { font-size: 11px; color: var(--t3); line-height: 1.5; margin-bottom: 12px; }
+.sidebar-submit a { font-size: 11px; font-weight: 800; color: var(--accent); text-decoration: none; letter-spacing: .04em; text-transform: uppercase; }
+
+/* TOOLS */
+.tools-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.tools-header h2 { font-size: 16px; font-weight: 800; color: var(--t1); }
+.tools-header .count { font-size: 12px; color: var(--t3); font-weight: 600; }
+.tools-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+/* TOOL CARD */
+.tool-card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 18px;
+  transition: border-color .2s, background .2s; text-decoration: none; color: inherit; display: block; cursor: pointer;
+}
+.tool-card:hover { border-color: var(--border-h); background: var(--bg-hover); }
+
+.tc-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 12px; }
+.tc-icon { width: 38px; height: 38px; border-radius: 8px; background: var(--tag-bg); display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+.tc-badges { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+.badge { font-size: 9px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; padding: 3px 7px; border-radius: 4px; }
+.b-free     { background: var(--green-bg);           color: var(--green); }
+.b-paid     { background: #1a120a;                   color: var(--accent2); }
+.b-freemium { background: var(--purple-bg);          color: var(--purple); }
+.b-hot      { background: var(--accent);             color: #fff; }
+.b-new      { background: rgba(255,179,71,.15);      color: var(--accent2); }
+
+.tc-name    { font-size: 14px; font-weight: 800; color: var(--t1); margin-bottom: 3px; }
+.tc-tagline { font-size: 10px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; }
+.tc-desc    { font-size: 12px; color: var(--t2); line-height: 1.55; margin-bottom: 12px; }
+.tc-tags    { display: flex; gap: 5px; flex-wrap: wrap; }
+.tc-tag     { font-size: 10px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--tag-t); background: var(--tag-bg); padding: 3px 8px; border-radius: 4px; }
+
+.tc-footer  { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+.tc-rating  { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; color: var(--t1); }
+.tc-stars   { color: var(--accent2); font-size: 10px; letter-spacing: 1px; }
+.tc-link    { font-size: 10px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--accent); text-decoration: none; }
+.tc-link:hover { text-decoration: underline; }
+
+/* FEATURED */
+.tool-card.featured {
+  grid-column: span 2; border-color: rgba(255,107,53,.35);
+  background: rgba(255,107,53,.04);
+  display: grid; grid-template-columns: 1fr auto; gap: 24px;
+}
+.tool-card.featured:hover { border-color: var(--accent); background: rgba(255,107,53,.07); }
+.feat-right {
+  background: var(--accent); border-radius: 8px; padding: 20px; width: 220px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.feat-right h3 { font-size: 13px; font-weight: 800; color: #fff; margin-bottom: 8px; line-height: 1.3; }
+.feat-right p  { font-size: 11px; color: rgba(255,255,255,.75); line-height: 1.55; margin-bottom: 16px; }
+.btn-dark {
+  display: inline-block; background: rgba(0,0,0,.3); color: #fff; border: 1px solid rgba(255,255,255,.2);
+  font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+  padding: 9px 16px; border-radius: 6px; text-decoration: none; width: fit-content; transition: background .2s;
+}
+.btn-dark:hover { background: rgba(0,0,0,.5); }
+
+/* BANNER */
+.estudio-banner {
+  grid-column: span 2; background: var(--bg-card);
+  border: 1px solid rgba(255,107,53,.2); border-radius: 12px; padding: 28px 32px;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+}
+.banner-eyebrow { font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 8px; }
+.estudio-banner h3 { font-size: 20px; font-weight: 900; color: var(--t1); line-height: 1.2; margin-bottom: 6px; }
+.estudio-banner p  { font-size: 13px; color: var(--t2); }
+.btn-accent {
+  display: inline-block; background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
+  padding: 13px 24px; border-radius: 8px; text-decoration: none; white-space: nowrap; flex-shrink: 0; transition: opacity .2s;
+}
+.btn-accent:hover { opacity: .88; }
+
+/* SECTION DIVIDER */
+.sec-div { grid-column: span 2; display: flex; align-items: center; gap: 14px; margin: 4px 0; }
+.sec-div-line { flex: 1; height: 1px; background: var(--border); }
+.sec-div-lbl { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--t3); }
+
+/* NEWSLETTER */
+.newsletter { background: var(--bg-card); border-top: 1px solid var(--border); padding: 56px 32px; text-align: center; }
+.newsletter h2 { font-size: 28px; font-weight: 900; color: var(--t1); margin-bottom: 10px; letter-spacing: -.02em; }
+.newsletter p  { font-size: 14px; color: var(--t2); max-width: 420px; margin: 0 auto 28px; line-height: 1.65; }
+.nl-form {
+  display: flex; max-width: 420px; margin: 0 auto;
+  background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; transition: border-color .2s;
+}
+.nl-form:focus-within { border-color: var(--accent); }
+.nl-form input { flex: 1; padding: 13px 18px; background: transparent; border: none; color: var(--t1); font-family: var(--font); font-size: 14px; outline: none; }
+.nl-form input::placeholder { color: var(--t3); }
+.nl-form button { background: var(--accent); border: none; color: #fff; padding: 13px 22px; font-family: var(--font); font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; transition: opacity .2s; }
+.nl-form button:hover { opacity: .88; }
+
+/* FOOTER */
+footer {
+  background: var(--bg); border-top: 1px solid var(--border);
+  padding: 28px 32px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+}
+.footer-logo { font-size: 13px; font-weight: 800; color: var(--t3); }
+.footer-logo em { font-style: normal; color: var(--accent); }
+.footer-links { display: flex; gap: 20px; }
+.footer-links a { font-size: 11px; font-weight: 600; color: var(--t3); text-decoration: none; text-transform: uppercase; letter-spacing: .05em; transition: color .15s; }
+.footer-links a:hover { color: var(--t1); }
+.footer-by { font-size: 11px; color: var(--t3); }
+.footer-by em { font-style: normal; color: var(--accent); font-weight: 700; }
+
+@media(max-width:800px){
+  .main { grid-template-columns: 1fr; padding: 24px 16px; }
+  .sidebar { position: static; }
+  .tools-grid { grid-template-columns: 1fr; }
+  .tool-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
+  .feat-right { width: 100%; }
+  .estudio-banner { flex-direction: column; }
+  .hero h1 { font-size: 32px; }
+  nav, .hero, .cat-bar, .newsletter, footer { padding-left: 16px; padding-right: 16px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">IA</div>
+    <div class="nav-logo-text">IA para <em>Criadores</em></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#ferramentas">Ferramentas</a></li>
+    <li><a href="#">Categorias</a></li>
+    <li><a href="#">Submeter</a></li>
+    <li><a href="https://catiacreator.com" class="nav-cta">Estúdio Creator →</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-eyebrow">✦ Curado por @catiacreator</div>
+  <h1>As melhores IAs<br>para <em>criadores</em>.</h1>
+  <p class="hero-sub">Sem hype. Sem listas de 500 ferramentas que nunca usaste. Só o que funciona — com contexto real de como usar.</p>
+  <div class="search-wrap">
+    <input type="text" placeholder="pesquisa por tarefa: hooks, Reels, carrosséis...">
+    <button>Pesquisar</button>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><span class="num">187</span><span class="lbl">Ferramentas</span></div>
+    <div class="hero-stat"><span class="num">12</span><span class="lbl">Categorias</span></div>
+    <div class="hero-stat"><span class="num">100%</span><span class="lbl">Testadas</span></div>
+  </div>
+</section>
+
+<div class="cat-bar">
+  <a href="#" class="cat-pill active">Todos</a>
+  <a href="#" class="cat-pill">Carrosséis</a>
+  <a href="#" class="cat-pill">Captions</a>
+  <a href="#" class="cat-pill">Hooks</a>
+  <a href="#" class="cat-pill">Reels & Vídeo</a>
+  <a href="#" class="cat-pill">Imagens</a>
+  <a href="#" class="cat-pill">Agendamento</a>
+  <a href="#" class="cat-pill">Analytics</a>
+  <a href="#" class="cat-pill">Newsletter</a>
+  <a href="#" class="cat-pill">Automatizar</a>
+  <a href="#" class="cat-pill">Voz & Áudio</a>
+</div>
+
+<div class="main" id="ferramentas">
+
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-title">Categorias</div>
+      <a href="#" class="sidebar-item active">Carrosséis & Slides <span class="sidebar-count">23</span></a>
+      <a href="#" class="sidebar-item">Captions & Copy <span class="sidebar-count">18</span></a>
+      <a href="#" class="sidebar-item">Hooks & Abertura <span class="sidebar-count">11</span></a>
+      <a href="#" class="sidebar-item">Reels & Vídeo <span class="sidebar-count">31</span></a>
+      <a href="#" class="sidebar-item">Imagens & Design <span class="sidebar-count">27</span></a>
+      <a href="#" class="sidebar-item">Agendamento <span class="sidebar-count">14</span></a>
+      <a href="#" class="sidebar-item">Analytics <span class="sidebar-count">16</span></a>
+      <a href="#" class="sidebar-item">Newsletter <span class="sidebar-count">12</span></a>
+      <a href="#" class="sidebar-item">Automatizar DMs <span class="sidebar-count">9</span></a>
+      <a href="#" class="sidebar-item">Voz & Áudio <span class="sidebar-count">15</span></a>
+      <a href="#" class="sidebar-item">Pesquisa & Trends <span class="sidebar-count">11</span></a>
+    </div>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">Preço</div>
+      <a href="#" class="sidebar-item">Gratuitas <span class="sidebar-count">54</span></a>
+      <a href="#" class="sidebar-item">Freemium <span class="sidebar-count">89</span></a>
+      <a href="#" class="sidebar-item">Pagas <span class="sidebar-count">44</span></a>
+    </div>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-submit">
+      <strong>Nova ferramenta?</strong>
+      <p>Submete — se passar na curadoria, listamos aqui.</p>
+      <a href="#">Submeter →</a>
+    </div>
+  </aside>
+
+  <div>
+    <div class="tools-header">
+      <h2>Carrosséis & Slides</h2>
+      <span class="count">23 ferramentas</span>
+    </div>
+
+    <div class="tools-grid">
+
+      <div class="tool-card featured">
+        <div>
+          <div class="tc-top">
+            <div class="tc-icon">🏛</div>
+            <div class="tc-badges"><span class="badge b-hot">Destaque</span><span class="badge b-paid">€90/ano</span></div>
+          </div>
+          <div class="tc-name">Estúdio Creator by Cátia</div>
+          <div class="tc-tagline">A camada de estratégia por cima de tudo</div>
+          <div class="tc-desc">Não é mais uma ferramenta. É o sistema completo — 8 agentes de IA especializados para criadores, comunidade activa, e a estratégia que nenhuma ferramenta te dá sozinha.</div>
+          <div class="tc-tags">
+            <span class="tc-tag">Carrosséis</span><span class="tc-tag">Captions</span>
+            <span class="tc-tag">Hooks</span><span class="tc-tag">Estratégia</span><span class="tc-tag">Comunidade</span>
+          </div>
+        </div>
+        <div class="feat-right">
+          <h3>Porque o Estúdio é diferente</h3>
+          <p>As ferramentas abaixo fazem tarefas. O Estúdio dá-te o sistema — a estratégia e o contexto para realmente crescer.</p>
+          <a href="https://catiacreator.com" class="btn-dark">Entrar no Estúdio →</a>
+        </div>
+      </div>
+
+      <a href="#" class="tool-card">
+        <div class="tc-top">
+          <div class="tc-icon">✦</div>
+          <div class="tc-badges"><span class="badge b-freemium">Freemium</span></div>
+        </div>
+        <div class="tc-name">Canva Magic Studio</div>
+        <div class="tc-tagline">Design de carrosséis</div>
+        <div class="tc-desc">Gera slides com IA a partir de texto. Os templates de carrossel para Instagram são os mais completos — bom ponto de partida para quem não tem base de design.</div>
+        <div class="tc-tags"><span class="tc-tag">Carrosséis</span><span class="tc-tag">Design</span><span class="tc-tag">Templates</span></div>
+        <div class="tc-footer">
+          <div class="tc-rating"><span class="tc-stars">★★★★☆</span> 4.1</div>
+          <a href="#" class="tc-link">Ver ferramenta →</a>
+        </div>
+      </a>
+
+      <a href="#" class="tool-card">
+        <div class="tc-top">
+          <div class="tc-icon">◈</div>
+          <div class="tc-badges"><span class="badge b-paid">Pago</span><span class="badge b-new">Novo</span></div>
+        </div>
+        <div class="tc-name">Carousel Snap</div>
+        <div class="tc-tagline">Carrosséis com IA em minutos</div>
+        <div class="tc-desc">Escreves o tema, a IA gera slides com copy e design integrado. Especialmente desenvolvido para o formato vertical do Instagram.</div>
+        <div class="tc-tags"><span class="tc-tag">Carrosséis</span><span class="tc-tag">Copy</span><span class="tc-tag">Instagram</span></div>
+        <div class="tc-footer">
+          <div class="tc-rating"><span class="tc-stars">★★★★★</span> 4.8</div>
+          <a href="#" class="tc-link">Ver ferramenta →</a>
+        </div>
+      </a>
+
+      <a href="#" class="tool-card">
+        <div class="tc-top">
+          <div class="tc-icon">⬡</div>
+          <div class="tc-badges"><span class="badge b-free">Grátis</span></div>
+        </div>
+        <div class="tc-name">Claude (Anthropic)</div>
+        <div class="tc-tagline">Escrever copy e estrutura</div>
+        <div class="tc-desc">O melhor para escrever os textos dos slides com voz própria. Com o prompt certo gera carrosséis completos em segundos, mantendo o teu tom.</div>
+        <div class="tc-tags"><span class="tc-tag">Copy</span><span class="tc-tag">Estrutura</span><span class="tc-tag">Prompts</span></div>
+        <div class="tc-footer">
+          <div class="tc-rating"><span class="tc-stars">★★★★★</span> 4.9</div>
+          <a href="#" class="tc-link">Ver ferramenta →</a>
+        </div>
+      </a>
+
+      <a href="#" class="tool-card">
+        <div class="tc-top">
+          <div class="tc-icon">▣</div>
+          <div class="tc-badges"><span class="badge b-freemium">Freemium</span></div>
+        </div>
+        <div class="tc-name">Gamma</div>
+        <div class="tc-tagline">Apresentações e carrosséis</div>
+        <div class="tc-desc">Cria decks visuais com IA a partir de um prompt. Boa opção para slides com mais conteúdo educativo e menos design pesado.</div>
+        <div class="tc-tags"><span class="tc-tag">Slides</span><span class="tc-tag">Apresentações</span><span class="tc-tag">Educação</span></div>
+        <div class="tc-footer">
+          <div class="tc-rating"><span class="tc-stars">★★★★☆</span> 4.2</div>
+          <a href="#" class="tc-link">Ver ferramenta →</a>
+        </div>
+      </a>
+
+      <a href="#" class="tool-card">
+        <div class="tc-top">
+          <div class="tc-icon">◎</div>
+          <div class="tc-badges"><span class="badge b-freemium">Freemium</span></div>
+        </div>
+        <div class="tc-name">Adobe Express</div>
+        <div class="tc-tagline">Design profissional simplificado</div>
+        <div class="tc-desc">Templates de qualidade profissional com IA generativa integrada. Mais controlo visual para quem quer personalização a fundo.</div>
+        <div class="tc-tags"><span class="tc-tag">Design</span><span class="tc-tag">Templates</span><span class="tc-tag">IA Generativa</span></div>
+        <div class="tc-footer">
+          <div class="tc-rating"><span class="tc-stars">★★★★☆</span> 3.9</div>
+          <a href="#" class="tc-link">Ver ferramenta →</a>
+        </div>
+      </a>
+
+      <div class="estudio-banner">
+        <div>
+          <span class="banner-eyebrow">Estúdio Creator by Cátia</span>
+          <h3>As ferramentas fazem tarefas.<br>A estratégia és tu.</h3>
+          <p>8 agentes de IA + comunidade + mentoria. O sistema que faz as ferramentas acima realmente funcionarem.</p>
+        </div>
+        <a href="https://catiacreator.com" class="btn-accent">Entrar por €90/ano →</a>
+      </div>
+
+      <div class="sec-div">
+        <div class="sec-div-line"></div>
+        <div class="sec-div-lbl">Captions & Copy</div>
+        <div class="sec-div-line"></div>
+      </div>
+
+      <a href="#" class="tool-card">
+        <div class="tc-top">
+          <div class="tc-icon">✐</div>
+          <div class="tc-badges"><span class="badge b-freemium">Freemium</span></div>
+        </div>
+        <div class="tc-name">Copy.ai</div>
+        <div class="tc-tagline">Captions e copy rápido</div>
+        <div class="tc-desc">Especializado em copy de marketing. Gera captions para Instagram com vários ângulos — útil quando ficas sem ideias ou queres testar abordagens diferentes.</div>
+        <div class="tc-tags"><span class="tc-tag">Captions</span><span class="tc-tag">Copy</span><span class="tc-tag">Hooks</span></div>
+        <div class="tc-footer">
+          <div class="tc-rating"><span class="tc-stars">★★★★☆</span> 3.8</div>
+          <a href="#" class="tc-link">Ver ferramenta →</a>
+        </div>
+      </a>
+
+      <a href="#" class="tool-card">
+        <div class="tc-top">
+          <div class="tc-icon">↻</div>
+          <div class="tc-badges"><span class="badge b-freemium">Freemium</span><span class="badge b-hot">Popular</span></div>
+        </div>
+        <div class="tc-name">Lately AI</div>
+        <div class="tc-tagline">Repropósito de conteúdo</div>
+        <div class="tc-desc">Transforma conteúdo longo em posts e captions para Instagram. Óptimo para multiplicar o alcance do que já tens feito sem esforço extra.</div>
+        <div class="tc-tags"><span class="tc-tag">Repropósito</span><span class="tc-tag">Captions</span><span class="tc-tag">Automação</span></div>
+        <div class="tc-footer">
+          <div class="tc-rating"><span class="tc-stars">★★★★☆</span> 4.0</div>
+          <a href="#" class="tc-link">Ver ferramenta →</a>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</div>
+
+<section class="newsletter">
+  <h2>As melhores IAs, na tua caixa.</h2>
+  <p>Toda a semana, uma ferramenta nova com contexto real de criador. Sem spam. Sem hype.</p>
+  <div class="nl-form">
+    <input type="email" placeholder="o teu email">
+    <button>Quero receber</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">IA para <em>Criadores</em></div>
+  <div class="footer-links">
+    <a href="#">Submeter ferramenta</a>
+    <a href="#">Categorias</a>
+    <a href="https://catiacreator.com">Estúdio Creator</a>
+    <a href="#">Instagram</a>
+  </div>
+  <div class="footer-by">um projeto de <em>@catiacreator</em></div>
+</footer>
+
+<script>
+document.querySelectorAll('.cat-pill').forEach(p => {
+  p.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelectorAll('.cat-pill').forEach(x => x.classList.remove('active'));
+    p.classList.add('active');
+  });
+});
+document.querySelectorAll('.sidebar-item').forEach(i => {
+  i.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelectorAll('.sidebar-item').forEach(x => x.classList.remove('active'));
+    i.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
