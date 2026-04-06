@@ -1,30 +1,32 @@
 import { Router, type Request, type Response } from "express";
 import multer from "multer";
-import { join, dirname, extname } from "path";
-import { fileURLToPath } from "url";
-import { existsSync, mkdirSync } from "fs";
 import crypto from "crypto";
+import { Storage } from "@google-cloud/storage";
 import { findUserByToken, findUserById } from "../lib/usersDb.js";
 import {
   createPost, getPosts, getPostById, getPostsByUser, deletePost,
   toggleLike, doRepost, createComment, getComments, deleteComment,
   getProfile, upsertProfile, getCommentCount, searchPosts,
+  type ForumComment,
 } from "../lib/forumDb.js";
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const UPLOADS_DIR = join(__dirname, "../../data/uploads");
-if (!existsSync(UPLOADS_DIR)) mkdirSync(UPLOADS_DIR, { recursive: true });
+// Object Storage (GCS)
+const GCS_BUCKET = process.env["DEFAULT_OBJECT_STORAGE_BUCKET_ID"];
+let gcsBucket: import("@google-cloud/storage").Bucket | null = null;
+try {
+  if (GCS_BUCKET) gcsBucket = new Storage().bucket(GCS_BUCKET);
+} catch { /* no-op */ }
 
-const storage = multer.diskStorage({
-  destination: (_req, _file, cb) => cb(null, UPLOADS_DIR),
-  filename: (_req, file, cb) => {
-    const ext = extname(file.originalname).toLowerCase();
-    cb(null, `${crypto.randomUUID()}${ext}`);
-  },
-});
+async function uploadToGCS(buffer: Buffer, filename: string, mimetype: string): Promise<string> {
+  if (!gcsBucket || !GCS_BUCKET) throw new Error("GCS not configured");
+  const file = gcsBucket.file(`uploads/${filename}`);
+  await file.save(buffer, { contentType: mimetype, resumable: false });
+  await file.makePublic();
+  return `https://storage.googleapis.com/${GCS_BUCKET}/uploads/${filename}`;
+}
 
 const upload = multer({
-  storage,
+  storage: multer.memoryStorage(),
   limits: { fileSize: 100 * 1024 * 1024 },
   fileFilter: (_req, file, cb) => {
     const allowed = ["image/jpeg", "image/png", "image/gif", "image/webp", "video/mp4", "video/webm", "video/quicktime"];
@@ -49,21 +51,30 @@ async function requireAuth(req: Request, res: Response) {
   return user;
 }
 
-async function enrichPost(post: ReturnType<typeof getPostById> & object) {
-  const profile = getProfile((post as any).userId);
-  const user = await findUserById((post as any).userId);
+function pid(v: string | string[]): string {
+  return Array.isArray(v) ? v[0] : v;
+}
+
+async function enrichPost(post: NonNullable<Awaited<ReturnType<typeof getPostById>>>) {
+  const [profile, user, commentCount] = await Promise.all([
+    getProfile(post.userId),
+    findUserById(post.userId),
+    getCommentCount(post.id),
+  ]);
   return {
     ...post,
     userName: user?.name ?? "Utilizador",
     userDisplayName: profile?.displayName || user?.name || "Utilizador",
     userPhotoUrl: profile?.photoUrl ?? "",
-    commentCount: getCommentCount((post as any).id),
+    commentCount,
   };
 }
 
-async function enrichComment(c: { userId: string; [k: string]: unknown }) {
-  const profile = getProfile(c.userId);
-  const user = await findUserById(c.userId);
+async function enrichComment(c: ForumComment) {
+  const [profile, user] = await Promise.all([
+    getProfile(c.userId),
+    findUserById(c.userId),
+  ]);
   return {
     ...c,
     userName: user?.name ?? "Utilizador",
@@ -72,47 +83,50 @@ async function enrichComment(c: { userId: string; [k: string]: unknown }) {
   };
 }
 
-// Upload media file
+// Upload media → GCS
 router.post("/upload", upload.single("file"), async (req: Request, res: Response) => {
   const user = await requireAuth(req, res);
   if (!user) return;
   if (!req.file) { res.status(400).json({ error: "Nenhum ficheiro enviado." }); return; }
-  const url = `/api/uploads/${req.file.filename}`;
-  const isVideo = req.file.mimetype.startsWith("video/");
-  res.json({ url, isVideo });
+  try {
+    const ext = req.file.originalname.split(".").pop()?.toLowerCase() || "bin";
+    const filename = `${crypto.randomUUID()}.${ext}`;
+    const url = await uploadToGCS(req.file.buffer, filename, req.file.mimetype);
+    res.json({ url, isVideo: req.file.mimetype.startsWith("video/") });
+  } catch (err) {
+    console.error("Upload error:", err);
+    res.status(500).json({ error: "Erro ao fazer upload do ficheiro." });
+  }
 });
 
 // Search + list posts
 router.get("/posts", async (req: Request, res: Response) => {
-  const q = (req.query.q as string || "").trim();
-  const page = Math.max(1, parseInt(req.query.page as string || "1"));
-
+  const q = (req.query["q"] as string || "").trim();
+  const page = Math.max(1, parseInt(req.query["page"] as string || "1"));
   if (q) {
-    const allPosts = searchPosts(q);
+    const allPosts = await searchPosts(q);
     const enriched = await Promise.all(allPosts.map(enrichPost));
     const qLow = q.toLowerCase();
     const filtered = enriched.filter(p =>
       p.text?.toLowerCase().includes(qLow) ||
       p.userDisplayName?.toLowerCase().includes(qLow) ||
       p.userName?.toLowerCase().includes(qLow) ||
-      (p as any).tags?.some((t: string) => t.includes(qLow)) ||
-      (p as any).toolTags?.some((tid: string) => tid.toLowerCase().includes(qLow))
+      p.tags?.some((t: string) => t.includes(qLow)) ||
+      p.toolTags?.some((tid: string) => tid.toLowerCase().includes(qLow))
     );
     res.json({ posts: filtered, total: filtered.length, page: 1, query: q });
   } else {
-    const { posts, total } = getPosts(page);
+    const { posts, total } = await getPosts(page);
     const enriched = await Promise.all(posts.map(enrichPost));
     res.json({ posts: enriched, total, page });
   }
 });
 
 router.get("/posts/:id", async (req: Request, res: Response) => {
-  const post = getPostById(req.params.id);
+  const post = await getPostById(pid(req.params["id"]));
   if (!post) { res.status(404).json({ error: "Post não encontrado." }); return; }
-  const [enrichedPost, comments] = await Promise.all([
-    enrichPost(post),
-    Promise.all(getComments(post.id).map(enrichComment)),
-  ]);
+  const [enrichedPost, rawComments] = await Promise.all([enrichPost(post), getComments(post.id)]);
+  const comments = await Promise.all(rawComments.map(enrichComment));
   res.json({ post: enrichedPost, comments });
 });
 
@@ -121,14 +135,14 @@ router.post("/posts", async (req: Request, res: Response) => {
   if (!user) return;
   const { text, imageUrl, videoUrl, toolTags, tags } = req.body ?? {};
   if (!text?.trim()) { res.status(400).json({ error: "O texto é obrigatório." }); return; }
-  const post = createPost(user.id, { text, imageUrl, videoUrl, toolTags, tags });
+  const post = await createPost(user.id, { text, imageUrl, videoUrl, toolTags, tags });
   res.json({ post: await enrichPost(post) });
 });
 
 router.delete("/posts/:id", async (req: Request, res: Response) => {
   const user = await requireAuth(req, res);
   if (!user) return;
-  const ok = deletePost(req.params.id, user.id, user.isAdmin);
+  const ok = await deletePost(pid(req.params["id"]), user.id, user.isAdmin);
   if (!ok) { res.status(404).json({ error: "Post não encontrado." }); return; }
   res.json({ ok: true });
 });
@@ -136,20 +150,21 @@ router.delete("/posts/:id", async (req: Request, res: Response) => {
 router.post("/posts/:id/like", async (req: Request, res: Response) => {
   const user = await requireAuth(req, res);
   if (!user) return;
-  const result = toggleLike(req.params.id, user.id);
+  const result = await toggleLike(pid(req.params["id"]), user.id);
   res.json(result);
 });
 
 router.post("/posts/:id/repost", async (req: Request, res: Response) => {
   const user = await requireAuth(req, res);
   if (!user) return;
-  const repost = doRepost(req.params.id, user.id);
+  const repost = await doRepost(pid(req.params["id"]), user.id);
   if (!repost) { res.status(404).json({ error: "Post não encontrado." }); return; }
   res.json({ post: await enrichPost(repost) });
 });
 
 router.get("/posts/:id/comments", async (req: Request, res: Response) => {
-  const comments = await Promise.all(getComments(req.params.id).map(enrichComment));
+  const rawComments = await getComments(pid(req.params["id"]));
+  const comments = await Promise.all(rawComments.map(enrichComment));
   res.json({ comments });
 });
 
@@ -158,20 +173,20 @@ router.post("/posts/:id/comments", async (req: Request, res: Response) => {
   if (!user) return;
   const { text } = req.body ?? {};
   if (!text?.trim()) { res.status(400).json({ error: "Comentário vazio." }); return; }
-  const comment = createComment(req.params.id, user.id, text);
-  res.json({ comment: await enrichComment({ ...comment, userId: user.id }) });
+  const comment = await createComment(pid(req.params["id"]), user.id, text);
+  res.json({ comment: await enrichComment(comment) });
 });
 
 router.delete("/comments/:id", async (req: Request, res: Response) => {
   const user = await requireAuth(req, res);
   if (!user) return;
-  const ok = deleteComment(req.params.id, user.id, user.isAdmin);
+  const ok = await deleteComment(pid(req.params["id"]), user.id, user.isAdmin);
   if (!ok) { res.status(404).json({ error: "Comentário não encontrado." }); return; }
   res.json({ ok: true });
 });
 
 router.get("/user/:userId/posts", async (req: Request, res: Response) => {
-  const posts = getPostsByUser(req.params.userId);
+  const posts = await getPostsByUser(pid(req.params["userId"]));
   const enriched = await Promise.all(posts.map(enrichPost));
   res.json({ posts: enriched });
 });
@@ -179,7 +194,7 @@ router.get("/user/:userId/posts", async (req: Request, res: Response) => {
 router.get("/profile/me", async (req: Request, res: Response) => {
   const user = await getUser(req);
   if (!user) { res.status(401).json({ error: "Sem autenticação." }); return; }
-  const profile = getProfile(user.id);
+  const profile = await getProfile(user.id);
   res.json({
     profile: {
       userId: user.id, userName: user.name,
@@ -194,14 +209,14 @@ router.put("/profile/me", async (req: Request, res: Response) => {
   const user = await getUser(req);
   if (!user) { res.status(401).json({ error: "Sem autenticação." }); return; }
   const { displayName, bio, photoUrl, top3Tools } = req.body ?? {};
-  const profile = upsertProfile(user.id, { displayName, bio, photoUrl, top3Tools });
+  const profile = await upsertProfile(user.id, { displayName, bio, photoUrl, top3Tools });
   res.json({ profile });
 });
 
 router.get("/profile/:userId", async (req: Request, res: Response) => {
-  const user = await findUserById(req.params.userId);
+  const user = await findUserById(pid(req.params["userId"]));
   if (!user) { res.status(404).json({ error: "Utilizador não encontrado." }); return; }
-  const profile = getProfile(user.id);
+  const profile = await getProfile(user.id);
   res.json({
     profile: {
       userId: user.id, userName: user.name,
