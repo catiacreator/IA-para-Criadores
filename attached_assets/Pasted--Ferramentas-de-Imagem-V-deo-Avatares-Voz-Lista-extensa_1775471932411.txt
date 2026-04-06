@@ -1,0 +1,229 @@
+# Ferramentas de Imagem, Vídeo, Avatares & Voz
+## Lista extensa para criadores de conteúdo
+### iapara criadores.pt — Versão 1.0 · Abril 2026
+
+---
+
+## 01 · GERAÇÃO DE IMAGEM (30 ferramentas)
+
+| # | Nome | URL | Preço | Especialidade | Para criadores |
+|---|------|-----|-------|---------------|----------------|
+| 1 | Midjourney | https://www.midjourney.com | $8–60/mês | Arte e estética cinematográfica | O rei da qualidade artística. V8 com resolução 2K nativa. Para capas de carrosséis e visuais de marca que precisam de impacto visual máximo. |
+| 2 | DALL·E 3 / GPT Image 1.5 | https://chatgpt.com | Grátis / $20/mês | Seguimento de prompt preciso | Integrado no ChatGPT. Melhor para instruções complexas e composições específicas. Edição multi-turno em conversa. |
+| 3 | Flux (Black Forest Labs) | https://blackforestlabs.ai | Freemium / API | Fotorrealismo de topo | O modelo mais fotorrealista disponível. Texturas de pele, iluminação e detalhes sem igual. Disponível via fal.ai e Replicate. |
+| 4 | Stable Diffusion 3.5 | https://stability.ai | Grátis (open source) | Personalização total | Open source. Corre localmente sem custo. Para criadores técnicos que querem controlo total e treino de modelos personalizados. |
+| 5 | Adobe Firefly | https://firefly.adobe.com | Freemium | Segurança comercial | Treinado com dados licenciados — seguro para uso comercial sem preocupações legais. Integra com Photoshop e Illustrator. |
+| 6 | Ideogram 3.0 | https://ideogram.ai | Freemium ($0–20/mês) | Texto legível em imagens | O melhor para imagens com texto integrado: logos, posters, banners, capas. O único que não destrói as letras. |
+| 7 | Recraft V4 | https://www.recraft.ai | Freemium ($0–10/mês) | Vectores e brand consistency | Exporta SVG vectorial real. Para logos, ícones e assets de marca que precisam de escalar. Cria conjuntos de imagens com estilo coerente. |
+| 8 | Leonardo.ai | https://leonardo.ai | Freemium (150 gerações/dia) | Consistência de personagem | Melhor para manter o mesmo personagem em múltiplas cenas. Para criadores com mascote ou personagem de marca. |
+| 9 | Reve Image | https://reve.art | Freemium | Aderência ao prompt | Surgiu em 2025 e subiu ao topo dos rankings. Interpreta prompts complexos com precisão rara. Excelente edição. |
+| 10 | Imagen 4 (Google) | https://labs.google | Freemium (via AI Studio) | Realismo e edição multi-turno | Modelo do Google. Edição conversacional — "torna a luz mais quente", "remove o elemento do fundo". |
+| 11 | Playground AI | https://playground.ai | Freemium (500/dia grátis) | Volume e variações rápidas | 500 gerações gratuitas por dia. Para criadores que testam muitas variações de visual antes de escolher. |
+| 12 | Krea | https://www.krea.ai | Freemium | Geração em tempo real | Gera imagens enquanto escreves o prompt. Iteração ultra-rápida. Para criadores que querem explorar visualmente. |
+| 13 | DreamStudio (Stability) | https://dreamstudio.ai | Pay-per-use | Interface simples para SD | Interface acessível para Stable Diffusion sem instalação técnica. Bom ponto de entrada. |
+| 14 | Freepik AI | https://www.freepik.com/ai | Freemium | Imagens para uso comercial | Integrado na biblioteca do Freepik. Para criadores que já usam a plataforma. Assets seguros comercialmente. |
+| 15 | Getimg.ai | https://getimg.ai | Freemium ($0–36/mês) | Suite completa de geração | Acesso a múltiplos modelos numa interface. Texto-para-imagem, edição, inpainting e expansão de imagem. |
+| 16 | Nightcafe | https://nightcafe.studio | Freemium | Comunidade e estilos artísticos | Grande comunidade criativa. Múltiplos modelos disponíveis. Para explorar estilos artísticos diferentes. |
+| 17 | Canva Text-to-Image | https://www.canva.com | Freemium (50 créditos/mês) | Integrado no workflow de design | Dentro do Canva. Para quem quer gerar imagem e usá-la imediatamente num design sem sair da plataforma. |
+| 18 | Bing Image Creator | https://www.bing.com/images/create | Grátis | Grátis e sem limite | Powered by DALL·E. Completamente grátis. Para gerações casuais e testes rápidos. |
+| 19 | Adobe Express AI | https://www.adobe.com/express | Freemium | Workflow editorial | Geração de imagem dentro do workflow de criação de posts. Para quem usa Adobe Express para carrosséis. |
+| 20 | Picsart AI | https://picsart.com | Freemium | Mobile-first | App mobile com geração de imagem por IA. Para criadores que trabalham no telemóvel. |
+| 21 | Fotor AI | https://www.fotor.com | Freemium | Edição e geração combinadas | Combina geração com edição fotográfica. Para melhorar e criar imagens de produto. |
+| 22 | StarryAI | https://www.starryai.com | Freemium | Arte estilizada | Foco em arte e ilustração com estilos específicos. Para criadores com estética artística definida. |
+| 23 | Craiyon | https://www.craiyon.com | Grátis | Geração gratuita básica | Completamente grátis. Qualidade mais básica mas boa para ideação e brainstorming visual rápido. |
+| 24 | Clipdrop | https://clipdrop.co | Freemium | Suite de edição com IA | Remove fundo, melhora iluminação, faz upscale e realoca objectos. Toolkit completo de edição com IA. |
+| 25 | Remove.bg | https://www.remove.bg | Freemium | Remoção de fundo | A ferramenta de referência para remover fundos. Um clique, resultado imediato. Essencial para produto. |
+| 26 | Photoroom | https://www.photoroom.com | Freemium ($0–9.99/mês) | Fotos de produto profissionais | Remove fundo e coloca produto em cenários profissionais. Muito usado por criadores de e-commerce. |
+| 27 | Magnific AI | https://magnific.ai | Pago ($39/mês) | Upscaling com adição de detalhe | Não só aumenta resolução — adiciona detalhes reais. Para upscalar imagens de produto e thumbnails. |
+| 28 | Topaz Gigapixel | https://www.topazlabs.com | Pago ($79 one-time) | Upscaling de alta qualidade | Software desktop de referência para upscaling. Para criadores com necessidade de qualidade de impressão. |
+| 29 | Vectorizer.ai | https://vectorizer.ai | Pago | Converte para vectores | Transforma qualquer imagem em SVG vectorial limpo. Para logos e assets de marca que precisam de escalar. |
+| 30 | Cleanup.pictures | https://cleanup.pictures | Freemium | Remove objectos de fotos | Apaga elementos indesejados de fotografias com IA. Limpa imagens de produto e cenas. |
+
+---
+
+## 02 · AVATARES & TALKING HEAD (20 ferramentas)
+
+| # | Nome | URL | Preço | Especialidade | Para criadores |
+|---|------|-----|-------|---------------|----------------|
+| 31 | HeyGen | https://www.heygen.com | Freemium ($0–89/mês) | Avatares expressivos e UGC-style | O mais versátil. 700+ avatares, lip-sync de qualidade, tradução de vídeo. Para canais faceless e conteúdo multilíngua. Integra Kling, Veo e ElevenLabs internamente. |
+| 32 | Synthesia | https://www.synthesia.io | Pago ($29/mês) | Vídeos corporativos e e-learning | 230+ avatares, 140+ línguas. Melhor para conteúdo estruturado tipo formação. Mais controlado e menos expressivo que o HeyGen. |
+| 33 | D-ID | https://www.d-id.com | Freemium ($0–36/mês) | Velocidade e automação | Text-to-avatar muito rápido. Anima fotos e cria agentes conversacionais. Bom para quem quer escala. |
+| 34 | Hedra | https://www.hedra.com | Freemium ($0–8+/mês) | Lip-sync a partir de uma foto | O melhor lip-sync a partir de uma única foto. Para criar vídeos de avatar a custo mínimo. |
+| 35 | Colossyan | https://www.colossyan.com | Pago ($19/mês) | E-learning e treino com avatares | 200+ avatares, SCORM para LMS, múltiplos avatares na mesma cena. Para criadores com cursos e formações. |
+| 36 | Argil | https://www.argil.ai | Freemium | Clone de IA completo | Upload de 2 minutos de vídeo — cria clone completo. Gera script, edita automaticamente, adiciona B-roll. Para criadores que querem escalar conteúdo com a própria imagem. |
+| 37 | Creatify | https://creatify.ai | Pago ($39/mês) | UGC-style para publicidade | Focado em anúncios e marketing performance. Avatares expressivos para UGC ads. Analytics de performance integrados. |
+| 38 | AI Studios (DeepBrain) | https://www.deepbrain.io | Pago ($29/mês) | Avatares para social media | Focado em vídeos UGC-style para TikTok e Instagram. Templates de social media integrados. B-roll criativo com IA. |
+| 39 | Vozo AI | https://www.vozo.ai | Pago | Controlo criativo e lip-sync | Lip-sync preciso, clonagem de voz, dubbing com sincronização. Para criadores que precisam de controlo criativo máximo. |
+| 40 | Vidyard | https://www.vidyard.com | Freemium | Vídeos personalizados à escala | Para criadores que vendem — gera vídeos personalizados por lead. Muito usado em vendas e mentoria. |
+| 41 | Captions | https://www.captions.ai | Freemium | App mobile para criadores | App que cria clone de IA e gera vídeos directamente no telemóvel. Para criadores mobile-first. |
+| 42 | Haiper AI | https://haiper.ai | Freemium | Beginner-friendly | Interface muito simples para começar. Para criadores que nunca usaram avatares e querem experimentar. |
+| 43 | Runway Act-One | https://runwayml.com | Pago ($12–76/mês) | Captura de expressão facial | Transfer de expressão facial entre pessoas. Para animação de personagens e avatares artísticos. |
+| 44 | Kling AI (face) | https://klingai.com | Freemium ($0–37/mês) | Avatares em movimento realista | Tecnologia de reconstrução 3D. Avatares com movimento natural e emoções fluidas. Para vídeos cinematográficos com personagem. |
+| 45 | Luma Dream Machine | https://lumalabs.ai | Freemium ($0–7.90/mês) | Vídeo e avatar 3D | Cria cenas 3D com personagens. Para vídeos de alta qualidade visual com avatar. |
+| 46 | Rask AI | https://www.rask.ai | Pago ($60/mês) | Dubbing com preservação de voz | Traduz e dobra vídeos preservando a voz original. Para criadores que querem alcançar audiências em múltiplas línguas. |
+| 47 | Veed.io Avatars | https://www.veed.io | Freemium ($0–24/mês) | Editor + avatares integrados | Avatares dentro de um editor de vídeo completo. Para quem quer tudo num só lugar sem trocar de ferramenta. |
+| 48 | InVideo AI Avatar | https://invideo.io | Freemium | Avatar para scripts | Gera vídeo com avatar a partir de script. Interface simples. Para criadores que começam com conteúdo faceless. |
+| 49 | Yepic | https://www.yepic.ai | Pago ($29/mês) | Personalização de avatar | Avatares com voz clonada e personalização de vestuário e cenário. Para branded content. |
+| 50 | Fliki Avatar | https://fliki.ai | Freemium ($0–28/mês) | Texto para avatar rápido | Cola texto — gera vídeo com avatar e voz natural em minutos. Para vídeos educativos rápidos. |
+
+---
+
+## 03 · GERAÇÃO DE VÍDEO (TEXTO/IMAGEM PARA VÍDEO) (25 ferramentas)
+
+| # | Nome | URL | Preço | Especialidade | Para criadores |
+|---|------|-----|-------|---------------|----------------|
+| 51 | Kling AI 3.0 | https://klingai.com | Freemium ($0–37/mês) | Melhor qualidade texto-para-vídeo | O modelo de referência em 2026. Framework multimodal unificado. Movimento natural, física realista, clips até 15s. Para vídeos cinematográficos de produto e marca. |
+| 52 | Runway Gen-4 | https://runwayml.com | Pago ($12–76/mês) | Controlo criativo avançado | Referência para filmmakers e artistas. Efeitos visuais avançados, câmara controlada, até 10s. Para criadores que querem controlo total. |
+| 53 | Google Veo 3.1 | https://labs.google | Freemium (via Google AI Pro $19.99/mês) | Fidelidade ao prompt | A geração de vídeo mais fiel ao prompt. Até 8s, qualidade cinematográfica, geração de áudio integrada. |
+| 54 | Pika 2.0 | https://pika.art | Freemium ($0–8–10/mês) | Animação e efeitos criiativos | Anima imagens, texto para vídeo, efeitos especiais criativos. Para criadores que querem visuais únicos. |
+| 55 | Luma Dream Machine | https://lumalabs.ai | Freemium ($0–7.90/mês) | Qualidade a preço baixo | Excelente qualidade a preço de entrada muito baixo. Para criadores que querem experimentar vídeo com IA. |
+| 56 | Hailuo AI | https://hailuoai.com | Freemium | Templates personalizáveis | Templates de vídeo para marketing e social. Consistente e rápido. Para criadores com necessidade de volume. |
+| 57 | Sora (OpenAI) | https://openai.com/sora | Via ChatGPT Plus | Referência histórica | Atenção: está a encerrar em Abril 2026 para consumidores. API continua até Setembro 2026. |
+| 58 | Zebracat | https://www.zebracat.ai | Freemium | Script para vídeo completo | Cola script — gera vídeo com visuais, voz e legendas. Workflow completo para criadores de conteúdo educativo. |
+| 59 | InVideo AI | https://invideo.io | Freemium ($0–30/mês) | Vídeo longo com narrador | Suporta vídeos até vários minutos. Para criadores de YouTube e conteúdo educativo longo. |
+| 60 | Pictory | https://pictory.ai | Pago ($23–119/mês) | Blog para vídeo | Transforma artigos e posts em vídeo automaticamente. Para criadores com blog ou Substack que querem repropósito. |
+| 61 | Synthesia Video | https://www.synthesia.io | Pago ($29/mês) | Vídeo corporativo | Textos em vídeo com avatar. Para criadores de cursos e formações profissionais. |
+| 62 | Fliki | https://fliki.ai | Freemium ($0–28/mês) | Texto para vídeo com voz natural | Cola texto — vídeo com voz natural e visuais automáticos. Muito rápido para conteúdo informativo. |
+| 63 | HeyGen Video | https://www.heygen.com | Freemium ($0–89/mês) | Vídeo com avatar e tradução | URL, PDF ou PPT → vídeo com avatar. Tradução automática com lip-sync. Para criadores que querem alcance global. |
+| 64 | Typeframes | https://typeframes.com | Pago ($19/mês) | Vídeos de produto em segundos | Gera vídeos curtos de produto ou app a partir de texto. Interface muito simples. Para lançamentos de produto. |
+| 65 | Munch | https://www.munch.app | Freemium ($0–96/mês) | Clips virais de vídeo longo | IA identifica e extrai os momentos mais virais de vídeos longos. Para criadores com podcasts ou lives. |
+| 66 | Vidyo.ai | https://vidyo.ai | Freemium ($0–49/mês) | Repropósito multi-plataforma | Corta vídeos para todas as plataformas automaticamente. Legendas e emojis incluídos. |
+| 67 | Opus Clip | https://www.opus.pro | Freemium ($0–79/mês) | Clips virais automáticos | O melhor para transformar vídeos longos em clips curtos virais. Score de viralidade por clip. |
+| 68 | Wave.video | https://wave.video | Freemium ($0–49/mês) | Podcast para clips | Especializado em cortar podcasts e webinars em clips para social. Para repropósito de conteúdo de áudio. |
+| 69 | Kaiber | https://kaiber.ai | Freemium ($0–30/mês) | Vídeo artístico generativo | Transforma imagens e músicas em vídeos animados com estilo artístico. Para conteúdo visualmente único. |
+| 70 | Revid AI | https://revid.ai | Freemium | Short-form viral rápido | Optimizado para criar conteúdo viral curto rapidamente. Para criadores de TikTok e Reels. |
+| 71 | AirMusic | https://airmusic.ai | Freemium | Música para música-vídeo | Upload de música — IA gera vídeo com storyboard sincronizado ao ritmo. Para criadores musicais. |
+| 72 | PixelMotion | https://pixelmotion.ai | Freemium ($0–29/mês) | Produto para vídeo | Transforma fotos de produto em vídeos para Instagram e TikTok. 22+ modelos de vídeo IA. |
+| 73 | TextToVideo.Bot | https://texttovideo.bot | Pago ($9/mês) | Texto para vídeo simples | Converte texto curto em vídeo com visuais e música. Interface muito simples. Para começar. |
+| 74 | Instavid AI | https://instavidai.app | Pago ($12/mês) | Shorts virais rápidos | Cria shorts para Instagram e TikTok com IA. Rápido e simples. Para volume de conteúdo. |
+| 75 | Haiper | https://haiper.ai | Freemium | Beginner-friendly | Interface mais simples do mercado para texto-para-vídeo. Para criadores a começar com IA de vídeo. |
+
+---
+
+## 04 · EDIÇÃO DE VÍDEO COM IA (15 ferramentas)
+
+| # | Nome | URL | Preço | Especialidade | Para criadores |
+|---|------|-----|-------|---------------|----------------|
+| 76 | CapCut | https://www.capcut.com | Grátis | Edição completa para criadores | O mais usado por criadores. Legendas automáticas, templates de Reels, efeitos de tendência. Grátis e muito potente. Disponível em mobile e desktop. |
+| 77 | Descript | https://www.descript.com | Freemium ($0–24/mês) | Edição por texto | Editas a transcrição e o vídeo edita-se sozinho. Remove filler words automaticamente. Inclui voz clonada para substituir palavras sem regravar. Revolucionário. |
+| 78 | Veed.io | https://www.veed.io | Freemium ($0–24/mês) | Legendas e multi-modelos | Legendas de alta qualidade, acesso a múltiplos modelos de geração. Editor browser-based simples. |
+| 79 | InShot | https://inshot.com | Freemium ($0–4.99/mês) | Editor mobile popular | App mobile de referência para editar Reels no telemóvel. Muito simples e completo. |
+| 80 | Adobe Premiere Rush | https://www.adobe.com/rush | Freemium | Mobile e desktop simplificado | Versão simplificada do Premiere. Para criadores que querem qualidade Adobe sem complexidade. |
+| 81 | Submagic | https://www.submagic.co | Freemium ($0–20/mês) | Legendas e hooks para vídeo curto | Legendas animadas e hooks optimizados para Reels. Específico para formato curto. |
+| 82 | Runway Editor | https://runwayml.com | Pago ($12–76/mês) | Efeitos visuais avançados | Remoção de fundo em vídeo, efeitos visuais com IA, rotoscoping automático. Para criadores com produção elevada. |
+| 83 | Wondershare Filmora | https://filmora.wondershare.com | Pago ($49.99/ano) | Editor completo com IA | Editor completo com ferramentas de IA para criadores. Alternativa acessível ao Premiere. |
+| 84 | DaVinci Resolve | https://www.blackmagicdesign.com/products/davinciresolve | Grátis / Pago | Edição profissional | O editor profissional mais completo do mercado. Versão gratuita muito capaz. Para criadores que querem qualidade de broadcast. |
+| 85 | Captions App | https://www.captions.ai | Freemium | App de criação mobile completa | App mobile com IA para gravar, editar e legendar Reels. Para criadores mobile-first. |
+| 86 | Munch Editor | https://www.munch.app | Freemium | Repropósito automático | Identifica clips virais e adapta-os para múltiplas plataformas automaticamente. |
+| 87 | Wisecut | https://www.wisecut.video | Freemium ($0–77/mês) | Edição automática com áudio | Remove silêncios, corta automaticamente e sincroniza com música. Para podcasters que editam vídeo. |
+| 88 | ClipChamp | https://clipchamp.com | Grátis (Microsoft) | Editor gratuito integrado no Windows | Editor da Microsoft integrado no Windows 11. Para criadores que querem edição básica sem instalar nada. |
+| 89 | Opus Clip Editor | https://www.opus.pro | Freemium | Clips virais com edição integrada | Gera e edita clips no mesmo lugar. Score de viralidade por momento. |
+| 90 | Clipping Magic | https://clippingmagic.com | Pago ($3.99/mês) | Remoção de fundo precisa | Remoção de fundo muito precisa para vídeos e imagens complexas. |
+
+---
+
+## 05 · VOZ & CLONAGEM (25 ferramentas)
+
+| # | Nome | URL | Preço | Especialidade | Para criadores |
+|---|------|-----|-------|---------------|----------------|
+| 91 | ElevenLabs | https://elevenlabs.io | Freemium ($0–22/mês+) | Melhor qualidade em inglês | Benchmark de qualidade para inglês. 5000+ vozes em 70+ línguas. Clonagem profissional ultra-realista. Usado por podcasters, YouTubers e criadores faceless de topo. |
+| 92 | Resemble AI | https://www.resemble.ai | Pago (contacto) | Clonagem com API e privacidade | Melhor para developers e quem quer integrar voz num produto. API robusta, watermarking ético, localização. |
+| 93 | Fish Audio | https://fish.audio | Freemium | Controlo emocional e multilingua | Sistema de emotion tags. Clonagem multilingue com preservação de identidade de voz. Melhor alternativa ao ElevenLabs para conteúdo não-inglês. |
+| 94 | Murf AI | https://murf.ai | Freemium ($0–26/mês) | Voiceover profissional + vídeo | Suite profissional: voiceovers, sincronização com vídeo, colaboração em equipa. Para criadores de cursos e e-learning. |
+| 95 | Cartesia | https://cartesia.ai | Pago ($29/mês) | Latência ultra-baixa | Preferido 36/50 vezes sobre o ElevenLabs em comparações de qualidade. Latência sub-90ms. Para aplicações em tempo real. |
+| 96 | Play.ht | Descontinuado | — | Encerrado em Dez 2025 | ⚠️ Adquirido pela Meta em Julho 2025 e encerrado permanentemente em Dezembro 2025. Não usar. |
+| 97 | Descript Overdub | https://www.descript.com | Pago ($24/mês) | Substituição de palavras com a tua voz | Clona a tua voz e permite substituir palavras no vídeo sem regravar. Integrado no editor de vídeo. |
+| 98 | Speechify | https://speechify.com | Freemium ($0–139/ano) | Ouve documentos com a tua voz | Para ouvir artigos e documentos na tua própria voz clonada. Mais acessibilidade do que produção. |
+| 99 | WellSaid Labs | https://wellsaidlabs.com | Pago ($49/mês) | Vozes de marca para empresas | Vozes profissionais de alta qualidade para marcas. Colaboração em equipa. SOC 2 certificado. |
+| 100 | Lovo AI | https://lovo.ai | Freemium | Vozes emocionais para storytelling | Excelente para conteúdo narrativo e gaming. Captura emoções e nuances. Para criadores de histórias e podcasts ficcionais. |
+| 101 | Replica Studios | https://replicastudios.com | Freemium ($0–40/mês) | Vozes para gaming e entretenimento | Especializado em vozes para jogos, animação e entretenimento. Ampla gama de personagens. |
+| 102 | Kokoro TTS | https://kokorotts.com | Grátis (open source) | Open source de alta qualidade | Modelo open source com qualidade surpreendente. Para criadores técnicos que querem controlo total sem custos. |
+| 103 | Rime AI | https://rime.ai | Pago | Vozes hiper-naturalistas | Foco em naturalidade e prosódia. Para narrações de audiobooks e documentários. |
+| 104 | Voicify | https://www.voicify.com | Freemium | Vozes de artistas (licenciadas) | Vozes de artistas musicais com licença. Para criadores de conteúdo musical e covers. |
+| 105 | Adobe Podcast Enhance | https://podcast.adobe.com | Grátis | Melhora qualidade de áudio | Remove ruído de fundo e melhora qualidade de gravações. Completamente gratuito. Essencial para podcasters. |
+| 106 | Krisp | https://krisp.ai | Freemium ($0–8/mês) | Cancelamento de ruído em tempo real | Elimina ruído durante gravações ao vivo. Para criadores que gravam em ambientes não controlados. |
+| 107 | Cleanvoice | https://cleanvoice.ai | Pago ($10/mês) | Remove hesitações automaticamente | Limpa "ehs", "ums" e pausas. Para podcasters e criadores de vídeo que querem edição mínima. |
+| 108 | Auphonic | https://auphonic.com | Freemium ($0–18/mês) | Masterização automática | Normaliza e melhora qualidade de áudio automaticamente. Para podcasts e voiceovers. |
+| 109 | Suno | https://suno.ai | Freemium ($0–8/mês) | Música gerada com letra e melodia | Cria músicas completas a partir de um texto. Para jingles, intros e music-branding de criadores. |
+| 110 | Udio | https://www.udio.com | Freemium | Música de produção profissional | Alternativa ao Suno com qualidade de produção mais elevada. Para criadores com necessidade de música custom. |
+| 111 | Soundraw | https://soundraw.io | Pago ($16.99/mês) | Música royalty-free personalizada | Cria música sem direitos de autor ajustada ao mood e duração do vídeo. Para fundo de Reels e YouTube. |
+| 112 | Mubert | https://mubert.com | Freemium | Música generativa em tempo real | Gera música que se adapta ao conteúdo. Para criadores que querem música dinâmica sem royalties. |
+| 113 | Boomy | https://boomy.com | Freemium | Cria músicas em segundos | Geração rápida de músicas originais. Para criadores que querem sons únicos sem custo elevado. |
+| 114 | Beatoven | https://www.beatoven.ai | Freemium ($0–17/mês) | Música por mood e género | Gera música baseada em mood, género e duração. Para sincronização precisa com vídeos. |
+| 115 | Podcastle | https://podcastle.ai | Freemium ($0–23.99/mês) | Suite completa de podcast | Gravação, edição, transcrição e distribuição de podcast com IA. Para criadores que querem lançar podcast. |
+
+---
+
+## 06 · INFLUENCIADORES VIRTUAIS & PERSONAGENS IA (15 ferramentas)
+
+| # | Nome | URL | Preço | Especialidade | Para criadores |
+|---|------|-----|-------|---------------|----------------|
+| 116 | HeyGen Custom Avatar | https://www.heygen.com | Pago ($89/mês) | Avatar do próprio criador | Cria avatar realista a partir de vídeo do criador. Para escalar produção de conteúdo sem gravar continuamente. |
+| 117 | Argil Clone | https://www.argil.ai | Freemium | Clone completo com script e edição | 2 minutos de vídeo → clone. Gera script, edita, adiciona B-roll. Workflow completo sem câmara. |
+| 118 | Synthesia Custom | https://www.synthesia.io | Pago ($29/mês+) | Avatar empresarial | Cria avatar corporativo em 1–5 dias úteis. Para criadores de conteúdo educativo e formação. |
+| 119 | Captions AI Clone | https://www.captions.ai | Freemium | Clone mobile directo | Regista vídeo no telemóvel — app cria clone e gera conteúdo. Para criadores mobile-first. |
+| 120 | Leonardo Character | https://leonardo.ai | Freemium | Personagem consistente em imagem | Mantém consistência de personagem em múltiplas imagens estáticas. Para mascotes e personagens de marca. |
+| 121 | Scenario | https://www.scenario.com | Pago ($50/mês) | Assets de jogos e personagens | Treina modelos com assets próprios. Para criadores de conteúdo gaming e personagens estilizados. |
+| 122 | Viggle | https://viggle.ai | Freemium | Anima personagens com movimento | Cola imagem de personagem e prompt de movimento — anima o personagem de forma realista. |
+| 123 | Kling Character | https://klingai.com | Freemium | Personagem consistente em vídeo | Tecnologia de reconstrução 3D mantém consistência de personagem entre cenas de vídeo. |
+| 124 | Wonder Dynamics | https://wonderdynamics.com | Pago (contacto) | VFX com personagem CG em vídeo real | Insere personagem CG animado em footage real automaticamente. Para criadores com produção avançada. |
+| 125 | Reface | https://hey.reface.ai | Freemium | Face swap em vídeo e imagem | App de face swap. Para conteúdo criativo e viral. |
+| 126 | DeepFaceLab | https://github.com/iperov/DeepFaceLab | Grátis (open source) | Face swap avançado | Software open source para face swap de alta qualidade. Para criadores técnicos. |
+| 127 | Neural Love | https://neural.love | Pago ($15/mês) | Upscale e criação de personagem | Upscaling de rostos e criação de personagens com IA. Para melhorar qualidade de avatares gerados. |
+| 128 | This Person Does Not Exist | https://thispersondoesnotexist.com | Grátis | Rosto de pessoa inexistente | Gera rostos fotorrealistas de pessoas que não existem. Para criadores que precisam de faces para mockups. |
+| 129 | Generated Photos | https://generated.photos | Freemium | Banco de rostos gerados por IA | Biblioteca de rostos gerados por IA para uso comercial. Para criadores de conteúdo e publicidade. |
+| 130 | V-JEPA / Animated Drawings | https://sketch.metademolab.com | Grátis (Meta) | Anima desenhos simples | Ferramenta gratuita da Meta que anima desenhos feitos à mão. Para conteúdo criativo e educativo. |
+
+---
+
+## 07 · PLATAFORMAS AGREGADORAS (VÁRIOS MODELOS) (10 ferramentas)
+
+| # | Nome | URL | Preço | Modelos incluídos | Para criadores |
+|---|------|-----|-------|------------------|----------------|
+| 131 | Fal.ai | https://fal.ai | Pay-per-use | Flux, Recraft, Kling, Runway, 600+ | Para developers e criadores técnicos. Acesso a 600+ modelos de imagem e vídeo via API. 30–50% mais barato que outros. |
+| 132 | Replicate | https://replicate.com | Pay-per-use | Flux, SD, Midjourney-like, 200+ | Alternativa ao Fal.ai com melhor documentação. Para criadores que querem acesso a modelos específicos via API. |
+| 133 | Leonardo AI Hub | https://leonardo.ai | Freemium | SD, Flux, modelos próprios | Combina geração de imagem com múltiplos modelos numa interface amigável. 150 gerações gratuitas/dia. |
+| 134 | Getimg.ai | https://getimg.ai | Freemium ($0–36/mês) | Flux, SD, DALL·E, edição | Suite completa com acesso a múltiplos modelos. Inpainting, outpainting e edição incluídos. |
+| 135 | Poe (Quora) | https://poe.com | Freemium | Claude, GPT, Flux, vídeo, 100+ | Acesso a dezenas de modelos de texto e imagem numa interface. Para criadores que querem experimentar múltiplos modelos. |
+| 136 | Galaxy.ai | https://galaxy.ai | Pago (subscrição) | 2000+ ferramentas, texto, imagem, vídeo | Plataforma que agrega 2000+ ferramentas IA. Para criadores que querem máxima variedade com uma subscrição. |
+| 137 | Perchance AI | https://perchance.org | Grátis | Geração de imagem grátis | Geração de imagem completamente gratuita e sem limites. Qualidade básica mas sem custos. |
+| 138 | Tensor.art | https://tensor.art | Freemium | SD, modelos community | Grande biblioteca de modelos da comunidade Stable Diffusion. Para criadores que querem estilos específicos. |
+| 139 | Civitai | https://civitai.com | Grátis (modelos) | Modelos SD da comunidade | Maior repositório de modelos Stable Diffusion. Para criadores técnicos que treinam e partilham modelos. |
+| 140 | Mage.space | https://www.mage.space | Freemium | SD XL, Flux, modelos open | Interface simples para múltiplos modelos open source. Para criadores que querem explorar sem compromisso. |
+
+---
+
+## RESUMO RÁPIDO — QUAL FERRAMENTA USAR PARA CADA TAREFA
+
+| Objetivo | Melhor escolha | Alternativa gratuita |
+|-----------|---------------|----------------------|
+| Imagem artística de alta qualidade | Midjourney V8 | Bing Image Creator |
+| Imagem fotorrealista | Flux (via fal.ai) | Stable Diffusion 3.5 |
+| Texto legível em imagem | Ideogram 3.0 | GPT Image 1.5 |
+| Logos e vectores | Recraft V4 | Vectorizer.ai |
+| Consistência de personagem | Leonardo.ai | Kling Character |
+| Avatar de si próprio | Argil / HeyGen | Captions App |
+| Vídeo texto-para-vídeo | Kling AI 3.0 | Pika 2.0 |
+| Avatar profissional | HeyGen | Hedra (foto única) |
+| Formação / e-learning | Synthesia | Colossyan (trial) |
+| Voz clonada de qualidade | ElevenLabs | Fish Audio |
+| Dubbing multilíngua | Rask AI | HeyGen Translation |
+| Edição de vídeo no telemóvel | CapCut | InShot |
+| Edição de vídeo por texto | Descript | —  |
+| Múltiplos modelos num só lugar | Fal.ai | Leonardo.ai (free) |
+| Música para vídeos | Soundraw | Suno (freemium) |
+
+---
+
+## NOTAS DE CURADORIA
+
+**Ferramentas a evitar ou verificar antes de usar:**
+- Play.ht — encerrado permanentemente em Dezembro 2025 (adquirido pela Meta)
+- Sora consumer — a encerrar em Abril 2026 (API continua até Setembro)
+- Qualquer ferramenta de "clone" ou "deepfake" sem consentimento claro
+
+**Tendências a acompanhar em 2026:**
+- Geração de vídeo longo (acima de 30s) com qualidade cinematográfica
+- Avatares interactivos em tempo real para lives e DMs automáticos
+- Clonagem de voz multilingue com preservação de identidade
+- Modelos multimodais unificados (texto + imagem + vídeo + áudio num só modelo)

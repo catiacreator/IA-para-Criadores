@@ -23,17 +23,18 @@ export interface Category {
 }
 
 export const CATEGORIES: Category[] = [
-  { id: "all", label: "Todos", count: 250 },
+  { id: "all", label: "Todos", count: 301 },
   { id: "carrosseis", label: "Carrosséis", count: 22 },
   { id: "captions", label: "Captions & Copy", count: 22 },
   { id: "hooks", label: "Hooks & Ideias", count: 18 },
-  { id: "reels", label: "Reels & Vídeo", count: 28 },
-  { id: "imagens", label: "Imagens", count: 22 },
+  { id: "reels", label: "Reels & Vídeo", count: 38 },
+  { id: "avatares", label: "Avatares & Clone", count: 15 },
+  { id: "imagens", label: "Imagens", count: 35 },
   { id: "agendamento", label: "Agendamento", count: 15 },
   { id: "analytics", label: "Analytics", count: 18 },
   { id: "hashtags", label: "Hashtags & SEO", count: 10 },
   { id: "newsletter", label: "Newsletter", count: 15 },
-  { id: "voz-audio", label: "Voz & Áudio", count: 15 },
+  { id: "voz-audio", label: "Voz & Áudio", count: 27 },
   { id: "automatizacao", label: "Automatização", count: 20 },
   { id: "thumbnails", label: "Thumbnails", count: 10 },
   { id: "tendencias", label: "Tendências", count: 11 },
@@ -45,13 +46,14 @@ export const SIDEBAR_CATEGORIES: Category[] = [
   { id: "carrosseis-slides", label: "Carrosséis & Slides", count: 22 },
   { id: "captions-copy", label: "Captions & Copy", count: 22 },
   { id: "hooks-abertura", label: "Hooks & Ideias", count: 18 },
-  { id: "reels-video", label: "Reels & Vídeo", count: 28 },
-  { id: "imagens-design", label: "Imagens & Design", count: 22 },
+  { id: "reels-video", label: "Reels & Vídeo", count: 38 },
+  { id: "avatares-clone", label: "Avatares & Clone", count: 15 },
+  { id: "imagens-design", label: "Imagens & Design", count: 35 },
   { id: "agendamento", label: "Agendamento", count: 15 },
   { id: "analytics", label: "Analytics & Crescimento", count: 18 },
   { id: "hashtags-seo", label: "Hashtags & SEO", count: 10 },
   { id: "newsletter", label: "Newsletter & Email", count: 15 },
-  { id: "voz-audio", label: "Voz & Áudio", count: 15 },
+  { id: "voz-audio", label: "Voz & Áudio", count: 27 },
   { id: "automatizacao", label: "Automatização", count: 20 },
   { id: "thumbnails", label: "Thumbnails & Visuals", count: 10 },
   { id: "pesquisa-tendencias", label: "Pesquisa & Tendências", count: 11 },
@@ -60,9 +62,9 @@ export const SIDEBAR_CATEGORIES: Category[] = [
 ];
 
 export const PRICING_FILTERS = [
-  { id: "free", label: "Gratuitas", count: 29 },
-  { id: "freemium", label: "Freemium", count: 141 },
-  { id: "paid", label: "Pagas", count: 81 },
+  { id: "free", label: "Gratuitas", count: 33 },
+  { id: "freemium", label: "Freemium", count: 165 },
+  { id: "paid", label: "Pagas", count: 103 },
 ];
 
 export const CAT_PILL_MAP: Record<string, string> = {
@@ -70,6 +72,7 @@ export const CAT_PILL_MAP: Record<string, string> = {
   captions: "captions-copy",
   hooks: "hooks-abertura",
   reels: "reels-video",
+  avatares: "avatares-clone",
   imagens: "imagens-design",
   agendamento: "agendamento",
   analytics: "analytics",
