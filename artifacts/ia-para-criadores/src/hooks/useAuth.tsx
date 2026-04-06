@@ -10,22 +10,26 @@ import { getSession, clearSession, refreshSession, type Session } from "@/lib/au
 
 interface AuthContextValue {
   session: Session | null;
+  loading: boolean;
   refresh: () => Promise<void>;
   logout: () => void;
 }
 
 const AuthContext = createContext<AuthContextValue>({
   session: null,
+  loading: true,
   refresh: async () => {},
   logout: () => {},
 });
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(() => getSession());
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     refreshSession().then((user) => {
-      if (user) setSession(user);
+      setSession(user);
+      setLoading(false);
     });
   }, []);
 
@@ -40,7 +44,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <AuthContext.Provider value={{ session, refresh, logout }}>
+    <AuthContext.Provider value={{ session, loading, refresh, logout }}>
       {children}
     </AuthContext.Provider>
   );

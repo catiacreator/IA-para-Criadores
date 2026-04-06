@@ -30,8 +30,8 @@ export default function Login() {
           ? await register(name, email, password)
           : await login(email, password);
       if (result.ok) {
-        refresh();
-        navigate("/");
+        await refresh();
+        navigate(result.user?.isAdmin ? "/admin" : "/");
       } else {
         setError(result.error || "Erro desconhecido.");
       }

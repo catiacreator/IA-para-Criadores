@@ -152,7 +152,7 @@ function TagInput({ tags, onChange, suggestions }: {
 
 export default function Admin() {
   const [, navigate] = useLocation();
-  const { session, logout } = useAuth();
+  const { session, loading: authLoading, logout } = useAuth();
 
   const [activeTab, setActiveTab] = useState<ActiveTab>("users");
 
@@ -190,9 +190,10 @@ export default function Admin() {
   }, []);
 
   useEffect(() => {
+    if (authLoading) return;
     if (!session) { navigate("/login"); return; }
     if (!session.isAdmin) { navigate("/"); return; }
-  }, [session, navigate]);
+  }, [session, authLoading, navigate]);
 
   const token = () => getToken();
 
@@ -370,7 +371,7 @@ export default function Admin() {
 
   const approvedUserCount = useMemo(() => users.filter((u) => u.status === "approved" && !u.isAdmin).length, [users]);
 
-  if (!session?.isAdmin) return null;
+  if (authLoading || !session?.isAdmin) return null;
 
   // ── Nav ──────────────────────────────────────────────────────────────────────
   return (
