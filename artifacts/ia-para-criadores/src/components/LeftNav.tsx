@@ -29,123 +29,137 @@ export default function LeftNav({ activeCat, onCatClick, showCats = false }: Lef
       flexShrink: 0,
       position: "sticky",
       top: 56,
-      maxHeight: "calc(100vh - 56px)",
-      overflowY: "auto",
-      overflowX: "hidden",
+      height: "calc(100vh - 56px)",
       borderRight: "1px solid var(--border-clr)",
       background: "var(--bg)",
-      padding: "20px 0 40px",
-      scrollbarWidth: "none",
       display: "flex",
       flexDirection: "column",
-      gap: 0,
     }}>
 
-      {/* Navigation */}
-      <div style={{ padding: "0 12px", marginBottom: 6 }}>
-        <div style={{ fontSize: 9, fontWeight: 800, color: "var(--t3)", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: 8, paddingLeft: 10 }}>
-          {t("nav_section")}
-        </div>
-        {NAV_ITEMS.map((item) => {
-          const active = location === item.href || (item.href !== "/" && location.startsWith(item.href));
-          const label = item.labelKey ? t(item.labelKey) : item.label;
-          return (
-            <button
-              key={item.href}
-              onClick={() => navigate(item.href)}
-              style={{
-                display: "flex", alignItems: "center", gap: 10,
-                width: "100%", padding: "9px 10px",
-                background: active ? "rgba(255,107,53,.1)" : "transparent",
-                border: "none",
-                borderRadius: 8,
-                color: active ? "var(--clr-accent)" : "var(--t2)",
-                fontSize: 12, fontWeight: active ? 800 : 600,
-                cursor: "pointer", fontFamily: "inherit",
-                textAlign: "left",
-                transition: "all .12s",
-                marginBottom: 2,
-              }}
-            >
-              <span style={{ fontSize: 15, width: 20, textAlign: "center", flexShrink: 0 }}>{item.icon}</span>
-              {label}
-              {active && (
-                <span style={{ marginLeft: "auto", width: 4, height: 4, borderRadius: "50%", background: "var(--clr-accent)", flexShrink: 0 }} />
-              )}
-            </button>
-          );
-        })}
-      </div>
+      {/* Scrollable content area */}
+      <div style={{
+        flex: 1,
+        overflowY: "auto",
+        overflowX: "hidden",
+        scrollbarWidth: "none",
+        padding: "20px 0 8px",
+        display: "flex",
+        flexDirection: "column",
+        gap: 0,
+      }}>
 
-      <div style={{ margin: "10px 16px", borderTop: "1px solid var(--border-clr)" }} />
-
-      {/* Category filter (only on home) */}
-      {showCats && (
+        {/* Navigation */}
         <div style={{ padding: "0 12px", marginBottom: 6 }}>
           <div style={{ fontSize: 9, fontWeight: 800, color: "var(--t3)", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: 8, paddingLeft: 10 }}>
-            Categorias
+            {t("nav_section")}
           </div>
-          {SIDEBAR_CATEGORIES.map((cat) => {
-            const active = activeCat === cat.id;
+          {NAV_ITEMS.map((item) => {
+            const active = location === item.href || (item.href !== "/" && location.startsWith(item.href));
+            const label = item.labelKey ? t(item.labelKey) : item.label;
             return (
               <button
-                key={cat.id}
-                onClick={() => onCatClick?.(cat.id)}
+                key={item.href}
+                onClick={() => navigate(item.href)}
                 style={{
-                  display: "flex", alignItems: "center", justifyContent: "space-between",
-                  width: "100%", padding: "7px 10px",
+                  display: "flex", alignItems: "center", gap: 10,
+                  width: "100%", padding: "9px 10px",
                   background: active ? "rgba(255,107,53,.1)" : "transparent",
-                  border: "none", borderRadius: 7,
-                  color: active ? "var(--clr-accent)" : "var(--t3)",
-                  fontSize: 11, fontWeight: active ? 700 : 500,
+                  border: "none",
+                  borderRadius: 8,
+                  color: active ? "var(--clr-accent)" : "var(--t2)",
+                  fontSize: 12, fontWeight: active ? 800 : 600,
                   cursor: "pointer", fontFamily: "inherit",
-                  textAlign: "left", transition: "all .12s",
-                  marginBottom: 1,
+                  textAlign: "left",
+                  transition: "all .12s",
+                  marginBottom: 2,
                 }}
               >
-                <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{cat.label}</span>
-                <span style={{ fontSize: 9, color: active ? "var(--clr-accent)" : "var(--t3)", fontWeight: 600, flexShrink: 0, marginLeft: 4 }}>
-                  {cat.count}
-                </span>
+                <span style={{ fontSize: 15, width: 20, textAlign: "center", flexShrink: 0 }}>{item.icon}</span>
+                {label}
+                {active && (
+                  <span style={{ marginLeft: "auto", width: 4, height: 4, borderRadius: "50%", background: "var(--clr-accent)", flexShrink: 0 }} />
+                )}
               </button>
             );
           })}
-          <div style={{ margin: "10px 4px", borderTop: "1px solid var(--border-clr)" }} />
         </div>
-      )}
 
-      {/* External links */}
-      <div style={{ padding: "0 12px", marginBottom: 6 }}>
-        <div style={{ fontSize: 9, fontWeight: 800, color: "var(--t3)", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: 8, paddingLeft: 10 }}>
-          {t("links_section")}
+        <div style={{ margin: "10px 16px", borderTop: "1px solid var(--border-clr)" }} />
+
+        {/* Category filter (only on home) */}
+        {showCats && (
+          <div style={{ padding: "0 12px", marginBottom: 6 }}>
+            <div style={{ fontSize: 9, fontWeight: 800, color: "var(--t3)", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: 8, paddingLeft: 10 }}>
+              Categorias
+            </div>
+            {SIDEBAR_CATEGORIES.map((cat) => {
+              const active = activeCat === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  onClick={() => onCatClick?.(cat.id)}
+                  style={{
+                    display: "flex", alignItems: "center", justifyContent: "space-between",
+                    width: "100%", padding: "7px 10px",
+                    background: active ? "rgba(255,107,53,.1)" : "transparent",
+                    border: "none", borderRadius: 7,
+                    color: active ? "var(--clr-accent)" : "var(--t3)",
+                    fontSize: 11, fontWeight: active ? 700 : 500,
+                    cursor: "pointer", fontFamily: "inherit",
+                    textAlign: "left", transition: "all .12s",
+                    marginBottom: 1,
+                  }}
+                >
+                  <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{cat.label}</span>
+                  <span style={{ fontSize: 9, color: active ? "var(--clr-accent)" : "var(--t3)", fontWeight: 600, flexShrink: 0, marginLeft: 4 }}>
+                    {cat.count}
+                  </span>
+                </button>
+              );
+            })}
+            <div style={{ margin: "10px 4px", borderTop: "1px solid var(--border-clr)" }} />
+          </div>
+        )}
+
+        {/* External links */}
+        <div style={{ padding: "0 12px", marginBottom: 6 }}>
+          <div style={{ fontSize: 9, fontWeight: 800, color: "var(--t3)", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: 8, paddingLeft: 10 }}>
+            {t("links_section")}
+          </div>
+          {LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              target={link.external ? "_blank" : undefined}
+              rel={link.external ? "noopener noreferrer" : undefined}
+              style={{
+                display: "flex", alignItems: "center", gap: 10,
+                width: "100%", padding: "8px 10px",
+                color: "var(--t3)",
+                fontSize: 11, fontWeight: 600,
+                textDecoration: "none", borderRadius: 7,
+                transition: "color .12s",
+                marginBottom: 2,
+              }}
+              onMouseEnter={(e) => (e.currentTarget.style.color = "var(--t2)")}
+              onMouseLeave={(e) => (e.currentTarget.style.color = "var(--t3)")}
+            >
+              <span style={{ fontSize: 13, width: 20, textAlign: "center", flexShrink: 0 }}>{link.icon}</span>
+              <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{link.label}</span>
+              {link.external && <span style={{ marginLeft: "auto", fontSize: 9, opacity: 0.4, flexShrink: 0 }}>↗</span>}
+            </a>
+          ))}
         </div>
-        {LINKS.map((link) => (
-          <a
-            key={link.href}
-            href={link.href}
-            target={link.external ? "_blank" : undefined}
-            rel={link.external ? "noopener noreferrer" : undefined}
-            style={{
-              display: "flex", alignItems: "center", gap: 10,
-              width: "100%", padding: "8px 10px",
-              color: "var(--t3)",
-              fontSize: 11, fontWeight: 600,
-              textDecoration: "none", borderRadius: 7,
-              transition: "color .12s",
-              marginBottom: 2,
-            }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = "var(--t2)")}
-            onMouseLeave={(e) => (e.currentTarget.style.color = "var(--t3)")}
-          >
-            <span style={{ fontSize: 13, width: 20, textAlign: "center", flexShrink: 0 }}>{link.icon}</span>
-            <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{link.label}</span>
-            {link.external && <span style={{ marginLeft: "auto", fontSize: 9, opacity: 0.4, flexShrink: 0 }}>↗</span>}
-          </a>
-        ))}
+
       </div>
 
-      {/* Bottom stats */}
-      <div style={{ marginTop: "auto", padding: "16px 22px 0" }}>
+      {/* Fixed bottom — Platform stats always visible */}
+      <div style={{
+        flexShrink: 0,
+        borderTop: "1px solid var(--border-clr)",
+        background: "var(--bg)",
+        padding: "14px 22px 18px",
+      }}>
         <div style={{ fontSize: 9, fontWeight: 800, color: "var(--t3)", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: 10 }}>
           {t("platform_section")}
         </div>
@@ -160,6 +174,7 @@ export default function LeftNav({ activeCat, onCatClick, showCats = false }: Lef
           </div>
         ))}
       </div>
+
     </aside>
   );
 }
