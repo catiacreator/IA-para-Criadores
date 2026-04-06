@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { CATEGORIES, SIDEBAR_CATEGORIES, PRICING_FILTERS, TOOLS, getStarString, type Tool } from "@/data/tools";
+import { CATEGORIES, SIDEBAR_CATEGORIES, PRICING_FILTERS, TOOLS, CAT_PILL_MAP, getStarString, type Tool } from "@/data/tools";
 
 export default function Home() {
   const [activeCatPill, setActiveCatPill] = useState("all");
@@ -26,36 +26,35 @@ export default function Home() {
     }
 
     if (activeCatPill !== "all") {
-      const catMap: Record<string, string[]> = {
-        carrosseis: ["carrosseis-slides"],
-        captions: ["captions-copy"],
-        hooks: ["hooks-abertura"],
-        reels: ["reels-video"],
-        imagens: ["imagens-design"],
-        agendamento: ["agendamento"],
-        analytics: ["analytics"],
-        newsletter: ["newsletter"],
-        automatizar: ["automatizar-dms"],
-        "voz-audio": ["voz-audio"],
-      };
-      const cats = catMap[activeCatPill] || [];
-      if (cats.length > 0) {
-        tools = tools.filter((t) => cats.includes(t.category));
+      const sidebarCatId = CAT_PILL_MAP[activeCatPill];
+      if (sidebarCatId) {
+        tools = tools.filter((t) => t.category === sidebarCatId);
       }
-    } else if (activeSidebarCat) {
+    } else if (activeSidebarCat && !searchQuery && !activePricing) {
       tools = tools.filter((t) => t.category === activeSidebarCat);
     }
 
     return tools;
   }, [activeCatPill, activeSidebarCat, activePricing, searchQuery]);
 
-  const featuredTool = filteredTools.find((t) => t.featured);
-  const regularTools = filteredTools.filter((t) => !t.featured);
+  const featuredTool = activeCatPill === "all" && !searchQuery && !activePricing
+    ? filteredTools.find((t) => t.featured)
+    : null;
+  const regularTools = filteredTools.filter((t) => !t.featured || featuredTool === null);
 
   const currentCatLabel =
-    SIDEBAR_CATEGORIES.find((c) => c.id === activeSidebarCat)?.label ||
-    CATEGORIES.find((c) => c.id === activeCatPill)?.label ||
-    "Todos";
+    searchQuery ? `Resultados para "${searchQuery}"`
+    : activeCatPill !== "all" ? CATEGORIES.find((c) => c.id === activeCatPill)?.label || "Todos"
+    : activePricing ? PRICING_FILTERS.find((p) => p.id === activePricing)?.label || "Todos"
+    : SIDEBAR_CATEGORIES.find((c) => c.id === activeSidebarCat)?.label || "Todos";
+
+  function handlePillClick(catId: string) {
+    setActiveCatPill(catId);
+    if (catId !== "all") {
+      const sidebarId = CAT_PILL_MAP[catId];
+      if (sidebarId) setActiveSidebarCat(sidebarId);
+    }
+  }
 
   function handleSearch(e: React.FormEvent) {
     e.preventDefault();
@@ -151,8 +150,8 @@ export default function Home() {
         </form>
         <div style={{ display: "flex", justifyContent: "center", gap: 36 }}>
           {[
-            { num: "187", lbl: "Ferramentas" },
-            { num: "12", lbl: "Categorias" },
+            { num: "250", lbl: "Ferramentas" },
+            { num: "15", lbl: "Categorias" },
             { num: "100%", lbl: "Testadas" },
           ].map((stat) => (
             <div key={stat.lbl} style={{ textAlign: "center" }}>
@@ -173,7 +172,7 @@ export default function Home() {
           <a
             key={cat.id}
             href="#ferramentas"
-            onClick={(e) => { e.preventDefault(); setActiveCatPill(cat.id); if (cat.id !== "all") { setActiveSidebarCat(cat.id === "carrosseis" ? "carrosseis-slides" : cat.id === "captions" ? "captions-copy" : cat.id === "hooks" ? "hooks-abertura" : cat.id === "reels" ? "reels-video" : cat.id === "imagens" ? "imagens-design" : cat.id === "voz-audio" ? "voz-audio" : cat.id === "automatizar" ? "automatizar-dms" : cat.id); } }}
+            onClick={(e) => { e.preventDefault(); handlePillClick(cat.id); }}
             data-testid={`cat-pill-${cat.id}`}
             style={{
               padding: "14px 16px",
@@ -212,15 +211,15 @@ export default function Home() {
             {SIDEBAR_CATEGORIES.map((cat) => (
               <a
                 key={cat.id}
-                href="#"
-                onClick={(e) => { e.preventDefault(); setActiveSidebarCat(cat.id); setActiveCatPill("all"); }}
+                href="#ferramentas"
+                onClick={(e) => { e.preventDefault(); setActiveSidebarCat(cat.id); setActiveCatPill("all"); setActivePricing(null); setSearchQuery(""); }}
                 data-testid={`sidebar-cat-${cat.id}`}
                 style={{
                   display: "flex", alignItems: "center", justifyContent: "space-between",
                   padding: "7px 10px", borderRadius: 6,
                   fontSize: 12, fontWeight: 600,
-                  color: activeSidebarCat === cat.id ? "var(--clr-accent)" : "var(--t2)",
-                  background: activeSidebarCat === cat.id ? "var(--accent-d)" : "transparent",
+                  color: activeSidebarCat === cat.id && activeCatPill === "all" && !activePricing && !searchQuery ? "var(--clr-accent)" : "var(--t2)",
+                  background: activeSidebarCat === cat.id && activeCatPill === "all" && !activePricing && !searchQuery ? "var(--accent-d)" : "transparent",
                   textDecoration: "none",
                   transition: "all .15s",
                   cursor: "pointer",
@@ -230,8 +229,8 @@ export default function Home() {
                 <span>{cat.label}</span>
                 <span style={{
                   fontSize: 10, fontWeight: 700,
-                  color: activeSidebarCat === cat.id ? "var(--clr-accent)" : "var(--t3)",
-                  background: activeSidebarCat === cat.id ? "rgba(255,107,53,.15)" : "var(--tag-bg)",
+                  color: activeSidebarCat === cat.id && activeCatPill === "all" && !activePricing && !searchQuery ? "var(--clr-accent)" : "var(--t3)",
+                  background: activeSidebarCat === cat.id && activeCatPill === "all" && !activePricing && !searchQuery ? "rgba(255,107,53,.15)" : "var(--tag-bg)",
                   padding: "1px 6px", borderRadius: 4,
                 }}>
                   {cat.count}
@@ -247,8 +246,8 @@ export default function Home() {
             {PRICING_FILTERS.map((pf) => (
               <a
                 key={pf.id}
-                href="#"
-                onClick={(e) => { e.preventDefault(); setActivePricing(activePricing === pf.id ? null : pf.id); }}
+                href="#ferramentas"
+                onClick={(e) => { e.preventDefault(); setActivePricing(activePricing === pf.id ? null : pf.id); setActiveCatPill("all"); setSearchQuery(""); }}
                 data-testid={`sidebar-pricing-${pf.id}`}
                 style={{
                   display: "flex", alignItems: "center", justifyContent: "space-between",
@@ -352,10 +351,10 @@ export default function Home() {
 
             {/* REGULAR TOOL CARDS */}
             {regularTools.map((tool, idx) => {
-              if (idx === 5 && !searchQuery && !activePricing) {
+              const showBanner = idx === 5 && !searchQuery && !activePricing && regularTools.length > 6;
+              if (showBanner) {
                 return [
                   <EstudioBanner key="banner" />,
-                  <SectionDivider key="divider" label="Captions & Copy" />,
                   <ToolCard key={tool.id} tool={tool} />,
                 ];
               }
@@ -450,6 +449,23 @@ function BadgeEl({ type, children }: { type: string; children: React.ReactNode }
 }
 
 function ToolCard({ tool }: { tool: Tool }) {
+  const badgeLabels: Record<string, string> = {
+    free: tool.pricingLabel || "Grátis",
+    paid: tool.pricingLabel || "Pago",
+    freemium: tool.pricingLabel ? tool.pricingLabel : "Freemium",
+    hot: tool.pricingLabel || "Destaque",
+    new: "Novo",
+    popular: "Popular",
+  };
+
+  // Deduplicate: if freemium + paid (pricing label), just show freemium with label
+  const badgesToShow = tool.badges.filter((b, i, arr) => {
+    if (b === "hot" && arr.includes("paid")) return true;
+    if (b === "hot" && arr.includes("freemium")) return true;
+    if (b === "paid" && arr.includes("hot")) return false;
+    return true;
+  });
+
   return (
     <a
       href={tool.url || "#"}
@@ -467,17 +483,9 @@ function ToolCard({ tool }: { tool: Tool }) {
           {tool.icon}
         </div>
         <div style={{ display: "flex", gap: 5, flexWrap: "wrap" as const, justifyContent: "flex-end" }}>
-          {tool.badges.map((b) => {
-            const labels: Record<string, string> = {
-              free: "Grátis",
-              paid: tool.pricingLabel || "Pago",
-              freemium: "Freemium",
-              hot: tool.pricingLabel || "Destaque",
-              new: "Novo",
-              popular: "Popular",
-            };
-            return <BadgeEl key={b} type={b}>{labels[b] || b}</BadgeEl>;
-          })}
+          {badgesToShow.map((b) => (
+            <BadgeEl key={b} type={b}>{badgeLabels[b]}</BadgeEl>
+          ))}
         </div>
       </div>
       <div style={{ fontSize: 14, fontWeight: 800, color: "var(--t1)", marginBottom: 3 }}>{tool.name}</div>
@@ -496,7 +504,7 @@ function ToolCard({ tool }: { tool: Tool }) {
             </span>
             {tool.rating}
           </div>
-          <span style={{ fontSize: 10, fontWeight: 800, letterSpacing: ".05em", textTransform: "uppercase", color: "var(--clr-accent)", textDecoration: "none" }}>
+          <span style={{ fontSize: 10, fontWeight: 800, letterSpacing: ".05em", textTransform: "uppercase", color: "var(--clr-accent)" }}>
             Ver ferramenta →
           </span>
         </div>
@@ -536,16 +544,6 @@ function EstudioBanner() {
       >
         Entrar por €90/ano →
       </a>
-    </div>
-  );
-}
-
-function SectionDivider({ label }: { label: string }) {
-  return (
-    <div style={{ gridColumn: "span 2", display: "flex", alignItems: "center", gap: 14, margin: "4px 0" }}>
-      <div style={{ flex: 1, height: 1, background: "var(--border-clr)" }} />
-      <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--t3)" }}>{label}</div>
-      <div style={{ flex: 1, height: 1, background: "var(--border-clr)" }} />
     </div>
   );
 }

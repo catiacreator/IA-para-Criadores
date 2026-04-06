@@ -1,0 +1,379 @@
+# 250 Ferramentas de IA para Criadores
+## iapara criadores.pt — Base de dados completa
+### Versão 1.0 — Abril 2026
+
+---
+
+## 01 · CARROSSÉIS & SLIDES (22 ferramentas)
+
+| # | Nome | URL | Preço | Tagline | Contexto de criador |
+|---|------|-----|-------|---------|---------------------|
+| 1 | Canva Magic Studio | https://www.canva.com | Freemium (€0–15/mês) | Design de carrosséis com IA | Melhor para quem não tem base de design. Magic Write gera copy, Magic Design gera layouts. Templates de carrossel Instagram os mais completos do mercado. |
+| 2 | Predis.ai | https://predis.ai | Freemium ($0–49/mês) | Carrossel completo em 1 clique | Gera imagem + copy + caption + hashtags em simultâneo. Bom para volume alto. Menos controlo criativo individual. |
+| 3 | aiCarousels | https://www.aicarousels.com | Grátis | Criador de carrosséis sem registo | Grátis, sem registo. Converte texto, PDF, YouTube e website em carrossel. Melhor ferramenta gratuita da categoria. |
+| 4 | VDraw | https://vdraw.ai | Freemium | De qualquer conteúdo a carrossel em 30s | Cola um artigo ou vídeo YouTube — a IA extrai os pontos-chave e gera os slides com design. Poupança brutal de tempo no repropósito. |
+| 5 | Gamma | https://gamma.app | Freemium | Apresentações e carrosséis com IA | Bom para conteúdo educativo com mais texto. Design mais limpo e menos template. Exporta para PDF e PowerPoint. |
+| 6 | Carousel Snap | https://carouselsnap.app | Pago ($19.90/mês) | Carrosséis Instagram com IA em minutos | Desenvolvido especificamente para formato vertical Instagram. Copy + design integrados. |
+| 7 | Adobe Express | https://www.adobe.com/express | Freemium | Design profissional com IA generativa | Mais controlo visual que o Canva. Bom para sair dos templates genéricos. Integra com Photoshop. |
+| 8 | Simplified | https://simplified.com | Freemium | Escrita, design e vídeo numa plataforma | Gera ideias, copy e design de carrosséis. Útil se queres tudo num só lugar sem trocar de ferramenta. |
+| 9 | Postwise | https://postwise.ai | Pago ($29/mês) | Posts virais com IA treinada em viral | Treinado em posts virais reais. Bom ponto de partida para estrutura de carrosséis e captions. |
+| 10 | Lumen5 | https://lumen5.com | Freemium ($0–149/mês) | Transforma texto em slides e vídeo | Cola um artigo ou URL — converte automaticamente em slides ou vídeo. Bom para repropósito de blog posts. |
+| 11 | Slidebean | https://slidebean.com | Freemium | Apresentações com design automático | A IA organiza o conteúdo e aplica design profissional. Bom para decks e apresentações de produto. |
+| 12 | Beautiful.ai | https://www.beautiful.ai | Pago ($12/mês) | Slides que se formatam sozinhos | Os slides adaptam o layout automaticamente enquanto escreves. Menos trabalho de design manual. |
+| 13 | Designify | https://www.designify.com | Freemium | Remove fundo e melhora imagens com IA | Ideal para preparar imagens de produto para carrosséis. Remove fundos e aplica melhorias automáticas. |
+| 14 | Deckrobot | https://deckrobot.com | Freemium | Formata apresentações PowerPoint com IA | Mete conteúdo — a IA formata e torna visualmente consistente. Bom para quem cria carrosséis em PPT. |
+| 15 | MagicSlides | https://www.magicslides.app | Freemium | Gera slides a partir de texto ou URL | Rápido para criar estrutura de carrossel com texto. Exporta para Google Slides e PPT. |
+| 16 | SlidesAI | https://www.slidesai.io | Freemium | Slides Google com IA em segundos | Plugin directo para Google Slides. Cola texto, escolhe tema, gera slides. |
+| 17 | Tome | https://tome.app | Freemium | Narrativas visuais com IA | Cria apresentações com narrativa visual. Design mais editorial. Bom para storytelling de marca. |
+| 18 | Decktopus | https://www.decktopus.com | Freemium ($0–14.99/mês) | Apresentações inteligentes em minutos | Gera estrutura de apresentação completa a partir de tópico. Inclui sugestões de copy por slide. |
+| 19 | Piktochart | https://piktochart.com | Freemium | Infografias e apresentações com IA | Muito bom para carrosséis com dados, listas e infográficos. Templates verticais Instagram incluídos. |
+| 20 | Visme | https://www.visme.co | Freemium ($0–29/mês) | Design de conteúdo visual profissional | Alternativa ao Canva com mais funcionalidades de dados e gráficos. Bom para carrosséis informativos. |
+| 21 | Genially | https://genially.com | Freemium | Conteúdo visual interactivo com IA | Cria carrosséis interactivos. Mais para web do que Instagram, mas útil para Substack e newsletters. |
+| 22 | Kroma | https://kroma.ai | Pago | Gerador de paletas e sistemas de design | Define paleta e tipografia — a IA mantém consistência visual em todos os slides. Para criadores com brand kit. |
+
+---
+
+## 02 · CAPTIONS & COPY (22 ferramentas)
+
+| # | Nome | URL | Preço | Tagline | Contexto de criador |
+|---|------|-----|-------|---------|---------------------|
+| 23 | Claude | https://claude.ai | Grátis / $20/mês | Escreve copy com a tua voz | O melhor para manter voz própria. Com o prompt certo gera captions completas com hook, corpo e CTA. O cérebro continua a ser teu. |
+| 24 | ChatGPT | https://chatgpt.com | Grátis / $20/mês | Gerador de copy versátil | Mais genérico que o Claude mas útil para brainstorming de ângulos e variações de copy. |
+| 25 | Copy.ai | https://www.copy.ai | Freemium | Captions e copy de marketing rápido | Especializado em copy de marketing. Gera múltiplos ângulos para o mesmo tema. Bom quando ficas sem ideias. |
+| 26 | Flick | https://www.flick.social | Pago ($14–68/mês) | Captions e hashtags para Instagram | Ferramenta específica Instagram. Combina geração de copy com pesquisa de hashtags e analytics. |
+| 27 | Jasper | https://www.jasper.ai | Pago ($39/mês) | IA de copy para marketing | Potente mas caro. Faz sentido para volume alto e equipa. Templates de copy por plataforma. |
+| 28 | Writesonic | https://writesonic.com | Freemium ($0–16/mês) | Copy com SEO integrado | Bom para captions que também funcionam fora do Instagram — blog, email, LinkedIn. |
+| 29 | Lately AI | https://www.lately.ai | Pago | Repropósito de conteúdo longo | Transforma podcasts, artigos e vídeos em captions e posts curtos. Aprende o teu estilo. |
+| 30 | Hypotenuse AI | https://www.hypotenuse.ai | Pago ($29/mês) | Copy de produto e conteúdo em escala | Bom para criadores que vendem produtos — gera descrições, captions e textos de produto. |
+| 31 | Anyword | https://anyword.com | Pago ($39/mês) | Copy com score de performance | Prevê qual versão de copy vai performar melhor antes de publicares. Útil para testar hooks. |
+| 32 | Rytr | https://rytr.me | Freemium ($0–9/mês) | Gerador de copy acessível | Opção económica. Boa relação qualidade-preço para captions simples e variações de texto. |
+| 33 | Peppertype | https://www.peppertype.ai | Freemium | Copy criativo por tipo de conteúdo | Organiza outputs por tipo de conteúdo: Instagram post, bio, hashtags, CTA. Interface limpa. |
+| 34 | Wordtune | https://www.wordtune.com | Freemium ($0–14.99/mês) | Reescreve e melhora o teu texto | Para quem já escreve mas quer melhorar clareza, ritmo e impacto. Alternativa ao Grammarly. |
+| 35 | ViralPulseAI | https://www.viralpulseai.com | Pago ($30/mês) | Posts automáticos com Reels e Carrosséis | Premium analisa a tua niche e gera posts automaticamente com imagens. Útil para volume. |
+| 36 | ContentsPilot | https://www.contentspilot.com | Pago | Gestão social para profissionais ocupados | Record vídeo curto — a IA transforma em posts, captions e carrosséis prontos. |
+| 37 | Ocoya | https://www.ocoya.com | Pago ($19–199/mês) | Cria, agenda e publica com IA | Gera copy + agenda + publica em simultâneo. Tudo num só lugar para automação total. |
+| 38 | PostGuard | https://postguard.io | Freemium | Automatização com foco em privacidade | Interface limpa. Automatiza posts com atenção a dados e privacidade. Review positivas de interface. |
+| 39 | Typefully | https://typefully.com | Freemium ($0–19/mês) | Escreve e agenda posts de qualidade | Originalmente para Twitter/X mas adapta-se bem a outros formatos. Bom para escrever em batch. |
+| 40 | Beehiiv AI | https://www.beehiiv.com | Freemium | IA para newsletters e posts | Plataforma de newsletter com IA integrada para escrever e optimizar conteúdo. |
+| 41 | InstaText | https://instatext.io | Freemium ($0–11.99/mês) | Escreve como nativo com IA | Melhora gramática, fluência e estilo do texto. Bom para criadores que escrevem em inglês. |
+| 42 | Cohesive | https://cohesive.so | Freemium | Editor de copy com IA em tempo real | Edita e gera copy com IA directamente no editor. Interface tipo Notion com IA integrada. |
+| 43 | Inkforall | https://inkforall.com | Freemium ($0–49/mês) | Copy otimizado para SEO e social | Combina geração de copy com análise de SEO. Bom para criadores com blog ou Substack. |
+| 44 | GrowthBar | https://www.growthbarseo.com | Pago ($48/mês) | Copy e SEO para criadores de conteúdo | Escrita de copy com dados de SEO integrados. Bom para quem quer tráfego orgânico além do Instagram. |
+
+---
+
+## 03 · HOOKS & IDEIAS DE CONTEÚDO (18 ferramentas)
+
+| # | Nome | URL | Preço | Tagline | Contexto de criador |
+|---|------|-----|-------|---------|---------------------|
+| 45 | Argil | https://www.argil.ai | Freemium | Hooks treinados em conteúdo viral | Analisa o que funcionou em conteúdo similar e sugere hooks. Distingue hook falado (Reel) de hook escrito (carrossel). |
+| 46 | Hypefury | https://hypefury.com | Pago ($19/mês) | Hooks virais para social media | Base de dados de aberturas que performam. Bom para testar ângulos antes de publicar. |
+| 47 | ContentStudio | https://contentstudio.io | Freemium ($0–49/mês) | Gestão e geração de conteúdo social | Biblioteca de hooks + geração de copy + calendário editorial. Bom para planear em batch. |
+| 48 | Taplio | https://taplio.com | Pago ($39/mês) | Crescimento LinkedIn com IA | Focado em LinkedIn mas os hooks e frameworks aplicam-se ao Instagram. Grande biblioteca de aberturas virais. |
+| 49 | Farol | https://farol.ai | Freemium | Tendências antes de explodirem | Identifica tópicos em crescimento antes de ficarem saturados. Para planear conteúdo com antecedência. |
+| 50 | Exploding Topics | https://explodingtopics.com | Freemium ($0–99/mês) | Tendências emergentes com dados | Ferramenta de referência para identificar temas a crescer. Dados semanais por categoria/nicho. |
+| 51 | SparkToro | https://sparktoro.com | Freemium ($0–299/mês) | Onde está a tua audiência e o que lê | Pesquisa de audiência — descobre o que o teu público consome, segue e lê. Para conteúdo muito relevante. |
+| 52 | AnswerThePublic | https://answerthepublic.com | Freemium ($0–99/mês) | O que as pessoas pesquisam sobre o teu tema | Visualiza todas as perguntas que as pessoas fazem sobre um tema. Fonte inesgotável de ideias de conteúdo. |
+| 53 | BuzzSumo | https://buzzsumo.com | Pago ($119/mês) | Conteúdo mais partilhado por tema | Mostra qual conteúdo performa melhor em cada nicho. Para análise de concorrentes e tendências. |
+| 54 | Perplexity | https://www.perplexity.ai | Grátis / $20/mês | Pesquisa com IA em tempo real | Ideal para pesquisar temas com fontes actuais. Melhor que o Google para briefing de conteúdo. |
+| 55 | Ideaflip | https://ideaflip.com | Pago ($10/mês) | Brainstorming visual com IA | Organiza ideias de conteúdo em modo visual. Bom para sessões de planeamento de conteúdo mensal. |
+| 56 | Marketeze | https://marketeze.io | Freemium | Sistema viral de conteúdo completo | V2.0 com suite de criação: hooks, email openers, YouTube intros. Focado em conteúdo que performa. |
+| 57 | Infinite Creator | https://infinite.tools | Pago ($89/mês) | Calendário de conteúdo automático com IA | Gera automaticamente ideias e conteúdo para o calendário. Para criadores que querem automação máxima. |
+| 58 | Lately | https://www.lately.ai | Pago | IA aprende o teu estilo e domina o social | Aprende a tua voz e gera conteúdo no teu estilo. Útil após algumas semanas de treino. |
+| 59 | Semrush | https://www.semrush.com | Pago ($119/mês) | Pesquisa de keywords e tendências | Referência para descobrir o que as pessoas pesquisam. Para criadores com estratégia de SEO. |
+| 60 | TrendHunter AI | https://www.trendhunter.com | Freemium | Tendências de consumo e cultura | Identifica macro-tendências culturais. Para criadores que querem estar à frente do mercado. |
+| 61 | Hubspot Content Ideas | https://www.hubspot.com/blog-topic-generator | Grátis | Gerador de ideias de blog e posts | Ferramenta gratuita simples. Cola um tema e gera ideias de posts. Bom para começar. |
+| 62 | Rytr Idea Generator | https://rytr.me | Freemium | Ideias de conteúdo por nicho | Dentro do Rytr: gera ideias de conteúdo específicas para o teu nicho em segundos. |
+
+---
+
+## 04 · REELS & VÍDEO CURTO (28 ferramentas)
+
+| # | Nome | URL | Preço | Tagline | Contexto de criador |
+|---|------|-----|-------|---------|---------------------|
+| 63 | CapCut | https://www.capcut.com | Grátis | Editor de vídeo com IA para criadores | O mais usado por criadores. Legendas automáticas, templates de Reels, efeitos de tendência. Grátis e muito potente. |
+| 64 | Opus Clip | https://www.opus.pro | Freemium ($0–79/mês) | Transforma vídeos longos em clips virais | Cola vídeo longo — IA identifica os melhores momentos e corta em Reels com captions automáticas. |
+| 65 | Descript | https://www.descript.com | Freemium ($0–24/mês) | Edita vídeo como se fosse texto | Editas a transcrição e o vídeo edita-se sozinho. Remove filler words automaticamente. Revolucionário. |
+| 66 | Zebracat | https://www.zebracat.ai | Freemium | Texto para vídeo em minutos | Cola script ou blog post — gera vídeo com visuais, voz e legendas. Bom para Reels sem cara. |
+| 67 | InVideo | https://invideo.io | Freemium ($0–30/mês) | Editor de vídeo com IA para social | Templates de Reels, editor com IA. App móvel para editar no telemóvel. |
+| 68 | MakeShorts | https://makeshorts.io | Freemium | Clipping automático de vídeos longos | Converte vídeos longos em shorts com legendas automáticas e captions para post. |
+| 69 | Wave.video | https://wave.video | Freemium ($0–49/mês) | Repropósito de podcasts em clips | Especializado em cortar conteúdo longo. Ideal para criadores que também fazem podcast. |
+| 70 | Veed.io | https://www.veed.io | Freemium ($0–24/mês) | Editor de vídeo com legendas automáticas | Legendas automáticas de alta qualidade customizáveis. Bom para Reels acessíveis e sem som. |
+| 71 | HeyGen | https://www.heygen.com | Freemium ($0–89/mês) | Vídeos com avatar de IA | Cria vídeos com avatar realista sem câmara. Útil para Reels faceless ou conteúdo de produto. |
+| 72 | Runway ML | https://runwayml.com | Freemium ($0–35/mês) | Geração e edição de vídeo com IA | Efeitos visuais avançados com IA. Para criadores que querem elevar a qualidade visual dos Reels. |
+| 73 | Submagic | https://www.submagic.co | Freemium ($0–20/mês) | Legendas e hooks para vídeo curto | Gera legendas animadas e hooks para vídeo. Específico para formato curto. Muito bom em mobile. |
+| 74 | Pictory | https://pictory.ai | Pago ($23–119/mês) | Transforma texto em vídeos curtos | Cola script — gera vídeo com B-roll automático, música e legendas. Para vídeos educativos. |
+| 75 | Synthesia | https://www.synthesia.io | Pago ($29/mês) | Vídeos com apresentador de IA | Cria vídeos profissionais com avatar humanóide sem gravar. Para tutoriais e conteúdo educativo. |
+| 76 | Fliki | https://fliki.ai | Freemium ($0–28/mês) | Texto para vídeo com voz natural | Cola texto — gera vídeo com voz natural e visuais automáticos. Rápido para conteúdo informativo. |
+| 77 | Captions | https://www.captions.ai | Freemium | App de IA para criar Reels no telemóvel | App mobile com IA para gravar, editar e legendar Reels directamente no telemóvel. |
+| 78 | Kaiber | https://kaiber.ai | Freemium ($0–30/mês) | Vídeo artístico com IA generativa | Transforma imagens e músicas em vídeos animados com estilo artístico. Para conteúdo criativo único. |
+| 79 | Pika | https://pika.art | Freemium | Animação de imagens com IA | Anima imagens estáticas. Bom para dar vida a mockups e imagens de carrosséis em vídeo. |
+| 80 | Luma AI | https://lumalabs.ai | Freemium | Vídeos 3D e cinematic com IA | Transforma fotos e vídeos em cenas 3D imersivas. Para criadores que querem qualidade cinematográfica. |
+| 81 | Typeframes | https://typeframes.com | Pago ($19/mês) | Vídeos a partir de texto em segundos | Gera vídeos curtos de produto ou conteúdo a partir de texto. Interface muito simples. |
+| 82 | Helix | https://www.helix.ai | Freemium | Edição de vídeo com comandos de texto | Diz em texto o que queres editar — a IA aplica os cortes e efeitos. |
+| 83 | ClipFinder | https://clipfinder.ai | Freemium | Clipper automático para streamers e podcasters | Identifica os melhores momentos de streams e podcasts para transformar em clips. |
+| 84 | AirMusic | https://airmusic.ai | Freemium | Transforma músicas em música-vídeo | Upload de música — a IA gera vídeo com storyboard sincronizado. Para criadores de conteúdo musical. |
+| 85 | InShot | https://inshot.com | Freemium ($0–4.99/mês) | Editor de vídeo mobile muito popular | App mobile de referência para editar Reels no telemóvel. Simple e completo. |
+| 86 | Munch | https://www.munch.app | Freemium ($0–96/mês) | Clips virais a partir de vídeos longos | Usa IA para identificar e extrair os momentos mais virais de vídeos longos. |
+| 87 | Vidyo.ai | https://vidyo.ai | Freemium ($0–49/mês) | Repropósito de vídeo para multi-plataforma | Corta e adapta vídeos para diferentes plataformas automaticamente. Adiciona legendas e emojis. |
+| 88 | PixelMotion | https://pixelmotion.ai | Freemium ($0–29/mês) | Imagem de produto para vídeo | Transforma fotos de produto em vídeos para Instagram e TikTok. 22 modelos de vídeo IA disponíveis. |
+| 89 | TextToVideo.Bot | https://texttovideo.bot | Pago ($9/mês) | Texto para vídeo instantâneo | Converte texto curto em vídeo com visuais e música. Simples mas eficaz para conteúdo rápido. |
+| 90 | Instavid AI | https://instavidai.app | Pago ($12/mês) | Shorts virais para redes sociais com IA | Cria shorts para Instagram e TikTok com IA. Interface simples e rápida. |
+
+---
+
+## 05 · IMAGENS & DESIGN (22 ferramentas)
+
+| # | Nome | URL | Preço | Tagline | Contexto de criador |
+|---|------|-----|-------|---------|---------------------|
+| 91 | Midjourney | https://www.midjourney.com | Pago ($10–60/mês) | Imagens de alta qualidade com IA | A melhor qualidade de imagem gerada por IA. Para capas de carrosséis, thumbnails e visuais de marca. |
+| 92 | DALL·E 3 | https://chatgpt.com | Grátis / $20/mês | Imagens a partir de texto (integrado ChatGPT) | Integrado no ChatGPT Plus. Conveniente se já usas ChatGPT. Qualidade sólida para posts. |
+| 93 | Adobe Firefly | https://firefly.adobe.com | Freemium | IA generativa com segurança de copyright | Imagens geradas com assets licenciados — seguro para uso comercial. Integra com Photoshop e Express. |
+| 94 | Picsart | https://picsart.com | Freemium ($0–15/mês) | Editor com IA para criadores mobile | App mobile completa. Remove fundos, gera imagens, edita carrosséis. Para criar no telemóvel. |
+| 95 | Krea | https://www.krea.ai | Freemium | Geração de imagem em tempo real | Gera imagens enquanto escreves o prompt. Iteração muito rápida. Para criadores que testam muitos visuais. |
+| 96 | Stable Diffusion | https://stability.ai | Grátis (open source) | Geração de imagem open source | Gratuito e personalizável. Para criadores técnicos que querem controlo total sobre o output. |
+| 97 | Leonardo.ai | https://leonardo.ai | Freemium | Imagens com consistência de personagem | Mantém consistência de personagens e estilo entre imagens. Para criadores com personagem de marca. |
+| 98 | Remove.bg | https://www.remove.bg | Freemium | Remove fundos em segundos | Ferramenta simples e perfeita. Remove fundos automaticamente. Essencial para posts de produto. |
+| 99 | Cleanup.pictures | https://cleanup.pictures | Freemium | Remove objectos indesejados de fotos | Apaga elementos de fotografias com IA. Muito útil para limpar imagens de produto. |
+| 100 | Upscale.media | https://upscale.media | Freemium | Aumenta resolução de imagens com IA | Melhora qualidade de imagens de baixa resolução. Para optimizar imagens antigas para posts actuais. |
+| 101 | Photoroom | https://www.photoroom.com | Freemium ($0–9.99/mês) | Fotos de produto profissionais com IA | Remove fundo e aplica cenários profissionais. Muito usado por criadores de produto e e-commerce. |
+| 102 | ImagineArt | https://www.imagine.art | Freemium | Geração de imagem com estilos variados | Vasta biblioteca de estilos. Bom para explorar diferentes estéticas visuais para posts. |
+| 103 | Playground AI | https://playground.ai | Freemium | Editor de imagem com IA generativa | Combina geração com edição. Bom para criar e ajustar imagens para posts e carrosséis. |
+| 104 | Ideogram | https://ideogram.ai | Freemium | Imagens com texto integrado de qualidade | Especialista em imagens com texto legível. Para criar posts com texto incorporado no visual. |
+| 105 | Vectorizer.ai | https://vectorizer.ai | Pago | Converte imagens em vectores com IA | Transforma imagens raster em SVG vectorial. Para logos e elementos gráficos escaláveis. |
+| 106 | Looka | https://looka.com | Pago ($20–65) | Logotipos com IA para criadores | Cria logótipo e identidade de marca completa. Para criadores que querem profissionalizar a marca. |
+| 107 | Brandmark | https://brandmark.io | Pago ($25–65) | Identidade de marca com IA | Alternativa ao Looka. Gera logo, paleta e tipografia de marca em minutos. |
+| 108 | Khroma | https://www.khroma.co | Grátis | Paletas de cor personalizadas com IA | Aprende as tuas preferências de cor e gera paletas infinitas. Para definir ou actualizar brand kit. |
+| 109 | Coolors | https://coolors.co | Grátis / Pago | Gerador de paletas de cor | Referência para criadores que querem testar combinações de cor para o seu visual. |
+| 110 | FontJoy | https://fontjoy.com | Grátis | Combinações de tipografia com IA | Sugere combinações de fontes harmoniosas. Para criadores que querem elevar a tipografia dos posts. |
+| 111 | Clipdrop | https://clipdrop.co | Freemium | Suite de edição de imagem com IA | Conjunto de ferramentas: remove fundo, iluminação, upscale, swap. Muitas ferramentas num só lugar. |
+| 112 | BeFunky | https://www.befunky.com | Freemium | Editor de fotos e colagens online | Bom para criar colagens para carrosséis e stories. Interface simples sem curva de aprendizagem. |
+
+---
+
+## 06 · AGENDAMENTO & PUBLICAÇÃO (15 ferramentas)
+
+| # | Nome | URL | Preço | Tagline | Contexto de criador |
+|---|------|-----|-------|---------|---------------------|
+| 113 | Later | https://later.com | Freemium ($0–80/mês) | Agendamento visual para Instagram | O mais popular para Instagram. Pré-visualização do feed, agendamento de carrosséis, analytics básicos. |
+| 114 | Buffer | https://buffer.com | Freemium ($0–120/mês) | Agenda posts em 9 plataformas | Interface limpa. Bom para criadores que gerem múltiplas redes sociais em simultâneo. |
+| 115 | Metricool | https://metricool.com | Freemium ($0–22/mês) | Agenda, analisa e cresce | Muito popular em Portugal e Brasil. Combina agendamento com analytics detalhados. |
+| 116 | Planoly | https://www.planoly.com | Freemium ($0–23/mês) | Planeamento visual do feed Instagram | Focado em planeamento estético do feed. Bom para criadores com identidade visual forte. |
+| 117 | Hootsuite | https://www.hootsuite.com | Pago ($99/mês) | Gestão social profissional completa | Referência da indústria. Para criadores que querem controlo total e relatórios detalhados. |
+| 118 | Sprout Social | https://sproutsocial.com | Pago ($249/mês) | Suite de gestão social enterprise | Para agências e criadores com equipa. Analytics avançados e gestão de clientes. |
+| 119 | SocialBee | https://socialbee.com | Pago ($29–79/mês) | Agendamento inteligente por categoria | Organiza conteúdo por categorias e rotaciona automaticamente. Bom para sistema de conteúdo evergreen. |
+| 120 | PostEverywhere | https://posteverywhere.io | Pago ($19/mês) | Publica em todas as plataformas de uma vez | Agenda e publica em múltiplas plataformas simultaneamente com IA de optimização. |
+| 121 | FlowPost | https://www.flowpost.ai | Freemium ($0–29/mês) | Calendário de posts com IA | Cria e agenda posts automaticamente. Interface de calendário limpa. Bem avaliado no TAAFT. |
+| 122 | Feedhive | https://feedhive.com | Pago ($19/mês) | Agendamento com IA preditiva | Prevê qual conteúdo vai performar melhor antes de publicares. Analytics + agendamento. |
+| 123 | Publer | https://publer.io | Freemium ($0–25/mês) | Agendamento social simples e acessível | Boa relação qualidade-preço. Agendamento em múltiplas plataformas com analytics básicos. |
+| 124 | Planable | https://planable.io | Freemium ($0–33/mês) | Aprovação e colaboração de conteúdo | Perfeito para criadores com clientes ou equipa. Sistema de aprovação de posts antes de publicar. |
+| 125 | Zoho Social | https://www.zoho.com/social | Freemium ($0–40/mês) | Gestão social integrada com CRM | Para criadores que gerem comunidade e vendas. Integra com CRM e email marketing. |
+| 126 | Sked Social | https://skedsocial.com | Pago ($25/mês) | Agendamento especializado para Instagram | Focado em Instagram. Agendamento de carrosséis, Stories e Reels. Pré-visualização de feed. |
+| 127 | Digibate | https://digibate.com | Freemium | Assistente de marketing para solopreneurs | Cria, agenda e publica conteúdo. Inclui fotosshoots de produto com IA e newsletters. |
+
+---
+
+## 07 · ANALYTICS & CRESCIMENTO (18 ferramentas)
+
+| # | Nome | URL | Preço | Tagline | Contexto de criador |
+|---|------|-----|-------|---------|---------------------|
+| 128 | Iconosquare | https://www.iconosquare.com | Pago ($49/mês) | Analytics profissionais para Instagram | Analytics detalhados: melhor hora para publicar, crescimento, engagement por tipo de post. |
+| 129 | Flick Analytics | https://www.flick.social | Pago ($14/mês) | Hashtags e analytics para Instagram | Melhor ferramenta de hashtags. Analisa quais realmente trazem alcance na tua niche. |
+| 130 | Phlanx | https://phlanx.com | Freemium | Calculadora de engagement rate | Calcula engagement rate real de qualquer conta. Para análise de concorrentes e benchmarking. |
+| 131 | Social Blade | https://socialblade.com | Grátis / Pago | Estatísticas públicas de crescimento | Histórico de crescimento de qualquer conta. Para monitorizar concorrentes e tendências do nicho. |
+| 132 | HypeAuditor | https://hypeauditor.com | Freemium ($0–299/mês) | Análise de audiência e autenticidade | Detecta seguidores falsos e analisa qualidade da audiência. Essencial para parcerias e marcas. |
+| 133 | BestCreator | https://bestcreator.io | Freemium | Analytics all-in-one para Instagram | Rastreia, analisa e optimiza crescimento. Interface simples. Bem avaliado por criadores no TAAFT. |
+| 134 | Modash | https://www.modash.io | Pago ($99/mês) | Pesquisa e análise de influenciadores | Para criadores que querem analisar concorrentes ou encontrar parceiros de colaboração. |
+| 135 | Mention | https://mention.com | Freemium ($0–41/mês) | Monitoriza menções da tua marca | Acompanha o que se diz sobre ti, concorrentes e temas do teu nicho em tempo real. |
+| 136 | Brand24 | https://brand24.com | Pago ($99/mês) | Monitorização de marca em tempo real | Alternativa ao Mention. Alertas em tempo real + sentiment analysis das menções. |
+| 137 | Sprinklr | https://www.sprinklr.com | Pago (enterprise) | Gestão social enterprise com IA | Para grandes criadores ou agências. Suite completa de analytics, publicação e listening. |
+| 138 | Whatagraph | https://whatagraph.com | Pago ($119/mês) | Relatórios de social media automáticos | Cria relatórios automáticos de performance. Útil para criadores com clientes ou sponsors. |
+| 139 | Rivaliq | https://www.rivaliq.com | Pago ($239/mês) | Análise competitiva de social media | Benchmarking detalhado contra concorrentes. Para criadores que querem estratégia baseada em dados. |
+| 140 | Kolsquare | https://www.kolsquare.com | Pago (contacto) | Plataforma de influencer marketing | Para criadores que querem parceiros de marca. Base de dados de marcas e analytics de campanhas. |
+| 141 | Creator.co | https://creator.co | Freemium | Marketplace de criadores e marcas | Liga criadores a marcas para parcerias. Útil para monetizar a audiência com colaborações. |
+| 142 | Aspire | https://aspire.io | Pago (contacto) | Gestão de parcerias de influenciadores | Para criadores com parceiros de marca recorrentes. Gestão de contratos, pagamentos e métricas. |
+| 143 | Grin | https://grin.co | Pago (contacto) | Software de marketing de influenciadores | Para criadores com estratégia de parcerias activa. Gestão end-to-end de campanhas. |
+| 144 | Klear | https://klear.com | Pago (contacto) | Descoberta e analytics de influenciadores | Para criadores que querem perceber o seu valor de mercado e encontrar parcerias relevantes. |
+| 145 | Talkwalker | https://www.talkwalker.com | Pago (contacto) | Análise de social listening avançada | Monitorização de tendências e menções em escala. Para criadores com estratégia de conteúdo data-driven. |
+
+---
+
+## 08 · HASHTAGS & SEO SOCIAL (10 ferramentas)
+
+| # | Nome | URL | Preço | Tagline | Contexto de criador |
+|---|------|-----|-------|---------|---------------------|
+| 146 | Flick Hashtags | https://www.flick.social | Pago ($14/mês) | Pesquisa de hashtags com dados reais | A melhor ferramenta de hashtags para Instagram. Dados de alcance real por hashtag e niche. |
+| 147 | All Hashtag | https://www.all-hashtag.com | Grátis | Gerador de hashtags por tema | Ferramenta gratuita simples. Gera hashtags relevantes a partir de palavra-chave. |
+| 148 | Best Hashtags | https://best-hashtags.com | Grátis | Pesquisa de hashtags populares | Dados de popularidade por hashtag. Bom para pesquisa inicial antes de afinar estratégia. |
+| 149 | HashtagsForLikes | https://www.hashtagsforlikes.co | Pago ($19/mês) | Hashtags que trazem alcance real | Analisa hashtags em tempo real e sugere os de melhor performance para o teu conteúdo. |
+| 150 | Ingramer Hashtag | https://ingramer.com | Pago ($27/mês) | Suite de hashtags e crescimento Instagram | Combinação de pesquisa de hashtags com estratégia de crescimento. |
+| 151 | Later Hashtag Suggestions | https://later.com | Freemium | Sugestões de hashtags integradas | Dentro do Later: sugere hashtags relevantes ao agendar posts. Conveniente sem trocar de ferramenta. |
+| 152 | Display Purposes | https://displaypurposes.com | Grátis | Hashtags relacionadas por topic | Ferramenta gratuita e simples. Encontra hashtags relacionadas por tema. |
+| 153 | Keyword Tool | https://keywordtool.io | Freemium ($0–79/mês) | Pesquisa de keywords para Instagram | Encontra keywords que as pessoas pesquisam no Instagram. Para otimizar captions e bios. |
+| 154 | Semrush Social | https://www.semrush.com/social | Pago ($119/mês) | Analytics social com contexto SEO | Liga analytics social a dados de pesquisa orgânica. Para criadores com estratégia multi-canal. |
+| 155 | Ahrefs | https://ahrefs.com | Pago ($99/mês) | Pesquisa de keywords e backlinks | Referência de SEO. Para criadores com blog, Substack ou YouTube que querem tráfego orgânico. |
+
+---
+
+## 09 · NEWSLETTER & EMAIL (15 ferramentas)
+
+| # | Nome | URL | Preço | Tagline | Contexto de criador |
+|---|------|-----|-------|---------|---------------------|
+| 156 | Beehiiv | https://www.beehiiv.com | Freemium ($0–99/mês) | Plataforma de newsletter para criadores | A mais recomendada para criadores. Monetização integrada, analytics detalhados, IA para escrever. |
+| 157 | Substack | https://substack.com | Grátis + % de revenue | Newsletter e publicações independentes | A mais popular para criadores com audiência. Fácil de usar, comunidade integrada, sem custos fixos. |
+| 158 | ConvertKit | https://convertkit.com | Freemium ($0–25/mês) | Email marketing para criadores | Referência para criadores digitais. Automações avançadas, landing pages e monetização. |
+| 159 | Mailchimp | https://mailchimp.com | Freemium ($0–350/mês) | Email marketing com IA integrada | O mais conhecido. IA para assuntos de email, segmentação e optimização de envio. |
+| 160 | ActiveCampaign | https://www.activecampaign.com | Pago ($15/mês) | Automação de email e CRM | Para criadores com funis de venda complexos. Automações poderosas e CRM integrado. |
+| 161 | Mailerlite | https://www.mailerlite.com | Freemium ($0–18/mês) | Email marketing simples e acessível | Boa opção para começar. Interface simples, preço baixo, funcionalidades essenciais. |
+| 162 | Brevo | https://www.brevo.com | Freemium | Email, SMS e WhatsApp para criadores | Combinação de email com WhatsApp marketing. Para criadores que usam múltiplos canais. |
+| 163 | Moosend | https://moosend.com | Freemium ($0–9/mês) | Email marketing com IA preditiva | IA prevê melhor hora de envio e optimiza assuntos. Preço muito competitivo. |
+| 164 | GetResponse | https://www.getresponse.com | Freemium ($0–49/mês) | Email marketing com landing pages | Combina email com criador de landing pages e webinars. Para criadores com produtos digitais. |
+| 165 | Klaviyo | https://www.klaviyo.com | Freemium | Email marketing para e-commerce | Para criadores que vendem produtos físicos ou digitais. Analytics de comportamento muito avançados. |
+| 166 | Ghost | https://ghost.org | Pago ($9/mês) | Plataforma de publicação independente | Alternativa ao Substack com mais controlo. Para criadores que querem site + newsletter integrados. |
+| 167 | Revue | https://www.getrevue.co | Grátis | Newsletter integrada com Twitter/X | Integra directamente com X/Twitter. Para criadores com audiência forte nessa plataforma. |
+| 168 | Buttondown | https://buttondown.com | Freemium ($0–29/mês) | Newsletter minimalista para escritores | Muito simples e focado. Para criadores que querem apenas enviar newsletters sem complexidade. |
+| 169 | Sendgrid | https://sendgrid.com | Freemium | Infraestrutura de email para criadores técnicos | Para criadores com audiências grandes. Alta entregabilidade e analytics de developer. |
+| 170 | Omnisend | https://www.omnisend.com | Freemium ($0–16/mês) | Email + SMS para criadores com loja | Para criadores com produtos físicos. Combina email com SMS e push notifications. |
+
+---
+
+## 10 · VOZ & ÁUDIO (15 ferramentas)
+
+| # | Nome | URL | Preço | Tagline | Contexto de criador |
+|---|------|-----|-------|---------|---------------------|
+| 171 | ElevenLabs | https://elevenlabs.io | Freemium ($0–99/mês) | Voz sintética ultra-realista com IA | A melhor qualidade de voz gerada por IA. Cria voz própria clonada para conteúdo faceless. |
+| 172 | Murf AI | https://murf.ai | Freemium ($0–26/mês) | Voiceover profissional com IA | Voiceovers de alta qualidade em múltiplos idiomas. Para narração de vídeos e carrosséis em vídeo. |
+| 173 | Resemble AI | https://www.resemble.ai | Pago ($29/mês) | Clonagem de voz com IA | Clona a tua voz com poucos minutos de gravação. Para manter voz própria em conteúdo faceless. |
+| 174 | Descript Overdub | https://www.descript.com | Pago ($24/mês) | Substituição de palavras com a tua voz | Dentro do Descript: substitui palavras no áudio com a tua voz clonada. Edição de áudio revolucionária. |
+| 175 | Suno | https://suno.ai | Freemium ($0–8/mês) | Música gerada por IA a partir de texto | Cria músicas completas com letra e melodia a partir de um prompt. Para jingles e music-branding. |
+| 176 | Udio | https://www.udio.com | Freemium | Geração de música profissional com IA | Alternativa ao Suno. Qualidade de produção mais elevada. Para criadores com necessidade de música custom. |
+| 177 | Adobe Podcast | https://podcast.adobe.com | Grátis | Melhora qualidade de áudio com IA | Remove ruído de fundo e melhora qualidade de gravações. Completamente gratuito. Essencial. |
+| 178 | Cleanvoice | https://cleanvoice.ai | Pago ($10/mês) | Remove ruídos e hesitações do áudio | Limpa automaticamente "ehs", "ums" e ruídos. Para quem grava vídeos ou podcasts sem edição manual. |
+| 179 | Auphonic | https://auphonic.com | Freemium ($0–18/mês) | Masterização automática de áudio | Normaliza e melhora qualidade de áudio automaticamente. Para voiceovers e podcasts. |
+| 180 | Otter.ai | https://otter.ai | Freemium ($0–20/mês) | Transcrição automática de áudio | Transcreve reuniões, podcasts e vídeos. Para criar conteúdo a partir de conversas gravadas. |
+| 181 | Whisper (OpenAI) | https://openai.com/research/whisper | Grátis (open source) | Transcrição de áudio open source | Modelo gratuito de transcrição. Para criadores técnicos que querem transcrever sem custos. |
+| 182 | Krisp | https://krisp.ai | Freemium ($0–8/mês) | Elimina ruído de fundo em tempo real | Elimina ruído durante gravações ao vivo. Para criadores que gravam em ambientes não controlados. |
+| 183 | Podcastle | https://podcastle.ai | Freemium ($0–23.99/mês) | Gravação e edição de podcast com IA | Suite completa para podcast: gravação, edição, transcrição e distribuição. |
+| 184 | Buzzsprout | https://www.buzzsprout.com | Pago ($12/mês) | Hosting e distribuição de podcast | Para criadores que querem lançar podcast. Distribuição automática para todas as plataformas. |
+| 185 | Soundraw | https://soundraw.io | Pago ($16.99/mês) | Música royalty-free gerada por IA | Cria música personalizada sem direitos de autor. Para fundo de vídeos e Reels. |
+
+---
+
+## 11 · AUTOMATIZAÇÃO & PRODUTIVIDADE (20 ferramentas)
+
+| # | Nome | URL | Preço | Tagline | Contexto de criador |
+|---|------|-----|-------|---------|---------------------|
+| 186 | Zapier | https://zapier.com | Freemium ($0–69/mês) | Liga apps e automatiza workflows | Liga ferramentas entre si sem código. Para automatizar publicação, notificações e fluxos de trabalho. |
+| 187 | Make (ex-Integromat) | https://www.make.com | Freemium ($0–29/mês) | Automações visuais avançadas | Mais poderoso que o Zapier para fluxos complexos. Para criadores que querem automação avançada. |
+| 188 | Notion AI | https://www.notion.so | Freemium ($0–16/mês) | Workspace com IA integrada | Planeia conteúdo, escreve briefs e organiza calendário editorial com IA integrada. |
+| 189 | Airtable | https://airtable.com | Freemium ($0–20/mês) | Base de dados flexível para criadores | Para organizar catálogo de conteúdo, tracking de posts e gestão de produtos digitais. |
+| 190 | Trello AI | https://trello.com | Freemium | Kanban para gestão de conteúdo | Board visual para organizar pipeline de conteúdo. Com IA para sugestões de prioridades. |
+| 191 | ClickUp AI | https://clickup.com | Freemium ($0–7/mês) | Gestão de projectos com IA | Para criadores com equipa. Combina gestão de tarefas com IA para escrever e organizar. |
+| 192 | Perplexity | https://www.perplexity.ai | Grátis / $20/mês | Pesquisa com IA e fontes actuais | Ideal para briefing de conteúdo com fontes verificadas. Melhor que o Google para investigação rápida. |
+| 193 | Fabric | https://fabric.so | Freemium | Workspace auto-organizado com IA | Guarda e organiza automaticamente links, documentos e notas. Para criadores que acumulam referências. |
+| 194 | Mem AI | https://mem.ai | Pago ($14.99/mês) | Notas com IA que se organizam sozinhas | As notas organizam-se e conectam-se automaticamente. Para criadores com muitas ideias e referências. |
+| 195 | Reflect | https://reflect.app | Pago ($10/mês) | Notas conectadas com IA | Notas que se ligam automaticamente por tema. Para criadores que escrevem muito e querem encontrar tudo. |
+| 196 | Lex | https://lex.page | Freemium | Editor de escrita com IA integrada | Editor de texto com IA para desbloquear bloqueios criativos. Para escrever artigos e posts longos. |
+| 197 | Taskade | https://www.taskade.com | Freemium ($0–19/mês) | Gestão de tarefas com IA generativa | Combina to-dos com IA. Para planear semana de conteúdo e gerir deliverables. |
+| 198 | Reclaim AI | https://reclaim.ai | Freemium | Calendário com IA para produtividade | Agenda automaticamente blocos de trabalho focado. Para criadores que perdem tempo a planear o dia. |
+| 199 | Motion | https://www.usemotion.com | Pago ($19/mês) | Calendário e tarefas geridos por IA | Combina calendário com gestão de tarefas. Reorganiza automaticamente quando surgem imprevistos. |
+| 200 | Ifttt | https://ifttt.com | Freemium | Automações simples entre apps | Mais simples que o Zapier. Para automações básicas: publicar em múltiplos lugares quando posts saem. |
+| 201 | Phantombuster | https://phantombuster.com | Pago ($56/mês) | Automação de redes sociais com código | Para criadores técnicos. Automatiza extracção de dados e acções no Instagram e LinkedIn. |
+| 202 | Manychat | https://manychat.com | Freemium ($0–15/mês) | Automação de DMs no Instagram | Automatiza respostas no Instagram DM. Para captura de leads e distribuição de freebie por keyword. |
+| 203 | MobileMonkey | https://mobilemonkey.com | Pago ($39/mês) | Chatbot e automação para Instagram | Automação de comentários e DMs. Para criadores com muito engagement que não conseguem responder a tudo. |
+| 204 | Tidio | https://www.tidio.com | Freemium ($0–29/mês) | Chatbot de IA para site e loja | Para criadores com site ou loja. Chatbot que responde a perguntas de clientes automaticamente. |
+| 205 | Gumroad | https://gumroad.com | Grátis + 10% | Venda de produtos digitais simples | Para lançar ebooks, templates e cursos. Interface simples, sem mensalidade fixa. |
+
+---
+
+## 12 · THUMBNAILS & VISUALS DE DESTAQUE (10 ferramentas)
+
+| # | Nome | URL | Preço | Tagline | Contexto de criador |
+|---|------|-----|-------|---------|---------------------|
+| 206 | Canva Thumbnail Maker | https://www.canva.com | Freemium | Thumbnails profissionais com templates | Dentro do Canva: templates optimizados para YouTube, podcast e carrosséis. A mais completa. |
+| 207 | Thumbnail AI | https://thumbnail.ai | Freemium | Gera thumbnails que geram cliques | IA gera thumbnails testados para CTR máximo. Para criadores de YouTube e podcast. |
+| 208 | Pikimov | https://pikimov.com | Freemium | Editor de thumbnails com IA | Cria thumbnails com efeitos e texto optimizado. Interface focada só em thumbnails. |
+| 209 | Snappa | https://snappa.com | Freemium ($0–15/mês) | Gráficos sociais rápidos com templates | Templates para todas as plataformas. Mais simples que o Canva, mais rápido para gráficos básicos. |
+| 210 | Crello (VistaCreate) | https://create.vista.com | Freemium | Design de social media com animações | Alternativa ao Canva com foco em animações. Para stories e posts animados. |
+| 211 | Stencil | https://getstencil.com | Pago ($9/mês) | Imagens sociais em segundos | Muito rápido para criar imagens para posts. Boa biblioteca de stock photos integrada. |
+| 212 | Adobe Spark | https://www.adobe.com/express | Freemium | Gráficos, vídeo e web para social | Parte do Adobe Express. Templates para stories, posts e animações. |
+| 213 | Pablo by Buffer | https://pablo.buffer.com | Grátis | Imagens para posts em segundos | Ferramenta gratuita do Buffer. Adiciona texto a imagens rapidamente para posts rápidos. |
+| 214 | Fotor | https://www.fotor.com | Freemium ($0–8.99/mês) | Editor de fotos e design online | Editor completo com templates de social media e ferramentas de IA para melhorar fotos. |
+| 215 | PicMonkey | https://www.picmonkey.com | Pago ($7.99/mês) | Editor de fotos e design para criadores | Edição de fotos + templates de design. Bom para quem quer melhorar fotos de produto e perfil. |
+
+---
+
+## 13 · PESQUISA DE TENDÊNCIAS & INTELIGÊNCIA (10 ferramentas)
+
+| # | Nome | URL | Preço | Tagline | Contexto de criador |
+|---|------|-----|-------|---------|---------------------|
+| 216 | Google Trends | https://trends.google.com | Grátis | Tendências de pesquisa em tempo real | Ferramenta gratuita do Google. Mostra o que está a crescer em pesquisas. Para conteúdo oportuno. |
+| 217 | Exploding Topics | https://explodingtopics.com | Freemium | Tendências emergentes antes da curva | Identifica tópicos em crescimento 3-6 meses antes de ficarem saturados. Para planear com antecedência. |
+| 218 | Farol | https://farol.ai | Freemium | Tendências antes de explodirem | Ferramenta portuguesa de identificação de tendências. Muito usada por criadores do mercado ibérico. |
+| 219 | Glimpse | https://meetglimpse.com | Pago ($49/mês) | Dados de tendências a partir do Google | Extensão de Chrome que adiciona dados de tendência directamente nos resultados do Google. |
+| 220 | Treendly | https://treendly.com | Freemium ($0–59/mês) | Análise de tendências por nicho | Filtra tendências por nicho, localização e plataforma. Para criadores com nicho específico. |
+| 221 | BuzzSumo | https://buzzsumo.com | Pago ($119/mês) | Conteúdo mais partilhado por tema | Mostra qual conteúdo performa melhor por tema e plataforma. Para análise de concorrentes. |
+| 222 | Brandwatch | https://www.brandwatch.com | Pago (contacto) | Inteligência de mercado com IA | Social listening avançado. Para criadores com estratégia de conteúdo baseada em dados reais. |
+| 223 | Sprinklr Insights | https://www.sprinklr.com | Pago (contacto) | Insights de audiência em tempo real | Análise de sentimento e tendências da tua audiência. Para criadores com audiência grande. |
+| 224 | Awario | https://awario.com | Pago ($24/mês) | Monitorização de menções e tendências | Alternativa ao Mention mais acessível. Monitoriza menções da marca e tópicos relevantes. |
+| 225 | Crayon | https://www.crayon.co | Pago (contacto) | Inteligência competitiva com IA | Para criadores com produto digital. Monitoriza o que os concorrentes fazem em tempo real. |
+
+---
+
+## 14 · MONETIZAÇÃO & PRODUTOS DIGITAIS (15 ferramentas)
+
+| # | Nome | URL | Preço | Tagline | Contexto de criador |
+|---|------|-----|-------|---------|---------------------|
+| 226 | Gumroad | https://gumroad.com | Grátis + 10% | Venda de produtos digitais sem mensalidade | Para lançar ebooks, templates e cursos. Interface simples, sem custo fixo. Melhor para começar. |
+| 227 | Hotmart | https://www.hotmart.com | Grátis + % | Plataforma de infoprodutos para PT/BR | A mais popular em Portugal e Brasil para cursos e mentoria. Checkout, afiliados e analytics integrados. |
+| 228 | Paddle | https://www.paddle.com | % de revenue | Pagamentos globais para produtos digitais | Recomendado para criadores EU que vendem para o mundo. Gere IVA e compliance automaticamente. |
+| 229 | Teachable | https://teachable.com | Freemium ($0–119/mês) | Plataforma de cursos online | Para criar e vender cursos. Interface simples, checkout integrado, comunidade básica. |
+| 230 | Kajabi | https://kajabi.com | Pago ($149/mês) | Suite completa para criadores digitais | Combina cursos, newsletter, comunidade e checkout. Para criadores com produto digital maduro. |
+| 231 | Podia | https://www.podia.com | Freemium ($0–33/mês) | Vende cursos, downloads e comunidade | Mais acessível que o Kajabi. Para criadores a começar a monetizar com produtos digitais. |
+| 232 | Stan Store | https://www.stanstore.com | Pago ($29/mês) | Loja de link-in-bio para criadores | Link-in-bio com loja integrada. Vende templates, ebooks e consultas directamente do perfil. |
+| 233 | Whop | https://whop.com | % de revenue | Marketplace de comunidades e produtos | Para criar e monetizar comunidades pagas. Muito popular nos EUA entre criadores de conteúdo. |
+| 234 | Patreon | https://www.patreon.com | % de revenue | Subscrições de fãs para criadores | Para monetizar com subscrições mensais de fãs. Conteúdo exclusivo, tiers e comunidade. |
+| 235 | Ko-fi | https://ko-fi.com | Grátis + % | Suporte de fãs e vendas simples | Para receber donativos e vender produtos simples. Zero mensalidade. Ótimo para começar. |
+| 236 | Buy Me a Coffee | https://www.buymeacoffee.com | % de revenue | Suporte directo de audiência | Alternativa ao Ko-fi. Para receber suporte financeiro directo dos seguidores. |
+| 237 | Lemon Squeezy | https://www.lemonsqueezy.com | % de revenue | Venda de software e produtos digitais | Para criadores técnicos que vendem ferramentas, templates ou plugins. Merchant of Record integrado. |
+| 238 | Fourthwall | https://fourthwall.com | % de revenue | Merch e produtos para criadores | Cria loja de merchandising sem stock. Para criadores que querem vender produtos físicos com a sua marca. |
+| 239 | Spring (Teespring) | https://www.spri.ng | Grátis + % | Merch print-on-demand para criadores | Cria e vende t-shirts, canecas e outros produtos com o teu design. Sem stock nem investimento. |
+| 240 | Printful | https://www.printful.com | Grátis + custo de produção | Print-on-demand com qualidade | Integra com loja própria. Melhor qualidade de produto do que o Spring. Para marca premium. |
+
+---
+
+## 15 · FERRAMENTAS DIVERSAS PARA CRIADORES (10 ferramentas)
+
+| # | Nome | URL | Preço | Tagline | Contexto de criador |
+|---|------|-----|-------|---------|---------------------|
+| 241 | Linktree | https://linktr.ee | Freemium ($0–24/mês) | Link-in-bio clássico e completo | O mais popular para link-in-bio. Simples de configurar, analytics básicos, integrações múltiplas. |
+| 242 | Beacons | https://beacons.ai | Freemium ($0–10/mês) | Link-in-bio com loja e analytics | Link-in-bio com loja integrada, monetização e analytics detalhados. Para criadores que vendem. |
+| 243 | Milkshake | https://milkshake.app | Grátis | Website mobile para criadores no telemóvel | Cria mini-site no telemóvel em minutos. Para criadores que não querem complexidade de website. |
+| 244 | Carrd | https://carrd.co | Freemium ($0–9/mês) | Landing pages simples e elegantes | Cria landing pages bonitas em minutos. Para criar páginas de produto, captura de leads ou bio. |
+| 245 | Framer | https://www.framer.com | Freemium ($0–30/mês) | Sites profissionais com IA | Cria sites profissionais com IA. Para criadores que querem presença web além do Instagram. |
+| 246 | Webflow | https://webflow.com | Freemium ($0–39/mês) | Sites profissionais sem código | Para criadores com necessidade de site mais complexo. Muito mais flexível que o Squarespace. |
+| 247 | Typeform | https://www.typeform.com | Freemium ($0–50/mês) | Formulários e questionários com IA | Para criar formulários de lead, pesquisas de audiência e questionários de mentoria. |
+| 248 | Tally | https://tally.so | Freemium | Formulários gratuitos com estilo | Alternativa gratuita ao Typeform. Para captura de leads e questionários simples. |
+| 249 | Calendly | https://calendly.com | Freemium ($0–16/mês) | Agendamento automático de chamadas | Para marcar calls de mentoria, consultas e collaborações. Sem ir e vir de emails. |
+| 250 | Loom | https://www.loom.com | Freemium ($0–15/mês) | Vídeos assíncronos rápidos | Grava ecrã + cara em segundos. Para tutoriais, feedback a clientes e onboarding de mentoria. |
+
+---
+
+## NOTAS FINAIS
+
+**Total: 250 ferramentas em 15 categorias**
+
+**Critérios de inclusão:**
+- Ferramenta activa e verificável
+- Relevante para criadores de conteúdo Instagram/social
+- Tem versão gratuita OU preço justificado pelo valor entregue
+
+**Ferramentas a NÃO listar:**
+- Ferramentas de crescimento artificial (compra de seguidores, bots)
+- Ferramentas sem reviews reais verificáveis
+- Ferramentas descontinuadas
+
+**Próximas actualizações sugeridas:**
+- Adicionar rating de utilizadores reais por ferramenta
+- Adicionar campo "alternativa gratuita a:" para cada ferramenta paga
+- Criar secção de ferramentas específicas para mercado PT/BR
