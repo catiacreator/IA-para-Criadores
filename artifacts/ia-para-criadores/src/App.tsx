@@ -12,6 +12,7 @@ import Admin from "@/pages/Admin";
 import Leaderboard from "@/pages/Leaderboard";
 import Forum from "@/pages/Forum";
 import UserProfile from "@/pages/UserProfile";
+import MagicLogin from "@/pages/MagicLogin";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
@@ -49,6 +50,7 @@ function Router() {
       <Route path="/admin" component={Admin} />
       <Route path="/leaderboard" component={() => <ProtectedRoute component={Leaderboard} />} />
       <Route path="/forum" component={() => <ProtectedRoute component={Forum} />} />
+      <Route path="/magic" component={MagicLogin} />
       <Route path="/u/:userId" component={UserProfile} />
       <Route component={NotFound} />
     </Switch>

@@ -50,7 +50,7 @@ const BADGE_OPTIONS = [
   { id: "new", label: "✨ Novo" },
   { id: "popular", label: "🌟 Popular" },
 ];
-type ActiveTab = "users" | "tools" | "email";
+type ActiveTab = "users" | "tools" | "email" | "import";
 type FilterStatus = "all" | "pending" | "approved" | "rejected";
 
 // ── Tag Input Component ───────────────────────────────────────────────────────
@@ -181,6 +181,20 @@ export default function Admin() {
   const [emailSending, setEmailSending] = useState(false);
   const [emailResult, setEmailResult] = useState<{ sent: number; total: number; errors?: string[] } | null>(null);
   const [emailError, setEmailError] = useState("");
+
+  // Import state
+  const [importParsed, setImportParsed] = useState<{ email: string; name: string }[]>([]);
+  const [importSendEmails, setImportSendEmails] = useState(true);
+  const [importLoading, setImportLoading] = useState(false);
+  const [importResult, setImportResult] = useState<{
+    imported: number;
+    emailsSent?: number;
+    emailsSkipped?: boolean;
+    reason?: string;
+    results?: { email: string; name: string; alreadyExisted: boolean; magicToken: string }[];
+    emailErrors?: string[];
+  } | null>(null);
+  const [importError, setImportError] = useState("");
 
   // Tag suggestions from static tools
   const tagSuggestions = useMemo(() => {
@@ -326,6 +340,47 @@ export default function Admin() {
     } finally { setConfirmDeleteTool(null); }
   }
 
+  // ── CSV import ──────────────────────────────────────────────────────────────
+  function handleCsvFile(file: File) {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const text = e.target?.result as string;
+      const lines = text.split("\n").filter(l => l.trim());
+      if (lines.length < 2) { setImportError("CSV sem dados."); return; }
+      const parsed: { email: string; name: string }[] = [];
+      for (let i = 1; i < lines.length; i++) {
+        const cols = lines[i].split(",");
+        const email = (cols[4] ?? "").trim().replace(/"/g, "").toLowerCase();
+        const firstName = (cols[2] ?? "").trim().replace(/"/g, "");
+        const lastName = (cols[3] ?? "").trim().replace(/"/g, "");
+        const name = [firstName, lastName].filter(Boolean).join(" ") || email.split("@")[0] || "Utilizador";
+        if (email && email.includes("@")) parsed.push({ email, name });
+      }
+      setImportParsed(parsed);
+      setImportResult(null);
+      setImportError("");
+    };
+    reader.readAsText(file);
+  }
+
+  async function handleImport() {
+    if (!importParsed.length) { setImportError("Carrega um CSV primeiro."); return; }
+    setImportLoading(true);
+    setImportError("");
+    setImportResult(null);
+    try {
+      const appUrl = `${window.location.protocol}//${window.location.host}`;
+      const res = await fetch("/api/admin/import-users", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token()}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ users: importParsed, sendEmails: importSendEmails, appUrl }),
+      });
+      const d = await res.json();
+      if (!res.ok) { setImportError(d.error || "Erro no import."); }
+      else { setImportResult(d); await loadUsers(); }
+    } finally { setImportLoading(false); }
+  }
+
   // ── Email broadcast ─────────────────────────────────────────────────────────
   async function handleBroadcast() {
     if (!emailSubject.trim() || !emailBody.trim()) {
@@ -406,6 +461,7 @@ export default function Admin() {
         {([
           { id: "users", label: `👥 Utilizadores`, badge: userCounts.pending },
           { id: "tools", label: `🛠 Ferramentas`, badge: tools.length },
+          { id: "import", label: `📥 Import CSV` },
           { id: "email", label: `📧 Enviar Email` },
         ] as { id: ActiveTab; label: string; badge?: number }[]).map((tab) => (
           <button key={tab.id} onClick={() => setActiveTab(tab.id)}
@@ -634,6 +690,153 @@ export default function Admin() {
                     ))}
                   </tbody>
                 </table>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* ── IMPORT TAB ─────────────────────────────────────────────────────── */}
+        {activeTab === "import" && (
+          <div style={{ maxWidth: 720 }}>
+            <div style={{ marginBottom: 28 }}>
+              <h1 style={{ fontSize: 20, fontWeight: 900, letterSpacing: "-.02em", marginBottom: 4 }}>Import membros por CSV</h1>
+              <p style={{ fontSize: 13, color: "var(--t3)" }}>
+                Carrega o CSV do Estúdio Creator para criar contas e enviar links de acesso automático. Válido 14 dias.
+              </p>
+            </div>
+
+            {/* Drop zone */}
+            {!importParsed.length && !importResult && (
+              <div
+                onDragOver={(e) => e.preventDefault()}
+                onDrop={(e) => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) handleCsvFile(f); }}
+                style={{
+                  border: "2px dashed var(--border-clr)", borderRadius: 12, padding: "48px 24px",
+                  textAlign: "center", marginBottom: 20, cursor: "pointer",
+                  background: "rgba(255,107,53,.04)", transition: "border-color .2s",
+                }}
+                onClick={() => { const i = document.createElement("input"); i.type = "file"; i.accept = ".csv"; i.onchange = (e) => { const f = (e.target as HTMLInputElement).files?.[0]; if (f) handleCsvFile(f); }; i.click(); }}
+              >
+                <div style={{ fontSize: 36, marginBottom: 12 }}>📥</div>
+                <p style={{ color: "var(--t2)", fontSize: 15, fontWeight: 700, margin: "0 0 6px" }}>Arrasta o CSV aqui ou clica para selecionar</p>
+                <p style={{ color: "var(--t3)", fontSize: 12, margin: 0 }}>Formato: export do Estúdio Creator (Circle.so)</p>
+              </div>
+            )}
+
+            {importError && (
+              <div style={{ background: "rgba(255,96,96,.08)", border: "1px solid rgba(255,96,96,.3)", borderRadius: 8, padding: "12px 16px", marginBottom: 16, fontSize: 12, color: "#ff6060" }}>{importError}</div>
+            )}
+
+            {/* Preview parsed */}
+            {importParsed.length > 0 && !importResult && (
+              <div>
+                <div style={{ background: "rgba(76,175,112,.08)", border: "1px solid rgba(76,175,112,.3)", borderRadius: 8, padding: "12px 16px", marginBottom: 16, fontSize: 13, color: "#4caf70" }}>
+                  ✓ CSV carregado — <strong>{importParsed.length} utilizadores</strong> válidos encontrados.
+                </div>
+
+                <div style={{ background: "var(--bg-card)", border: "1px solid var(--border-clr)", borderRadius: 10, overflow: "hidden", marginBottom: 20, maxHeight: 220, overflowY: "auto" }}>
+                  <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 11 }}>
+                    <thead>
+                      <tr style={{ background: "rgba(255,107,53,.08)", borderBottom: "1px solid var(--border-clr)" }}>
+                        <th style={{ padding: "8px 12px", textAlign: "left", fontWeight: 700, color: "var(--t2)" }}>Nome</th>
+                        <th style={{ padding: "8px 12px", textAlign: "left", fontWeight: 700, color: "var(--t2)" }}>Email</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {importParsed.map((u, i) => (
+                        <tr key={i} style={{ borderBottom: "1px solid rgba(255,255,255,.04)" }}>
+                          <td style={{ padding: "7px 12px", color: "var(--t1)" }}>{u.name}</td>
+                          <td style={{ padding: "7px 12px", color: "var(--t3)", fontFamily: "monospace" }}>{u.email}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20, padding: "14px 18px", background: "var(--bg-card)", borderRadius: 10, border: "1px solid var(--border-clr)" }}>
+                  <input type="checkbox" id="sendEmails" checked={importSendEmails} onChange={(e) => setImportSendEmails(e.target.checked)}
+                    style={{ width: 16, height: 16, accentColor: "#ff6b35", cursor: "pointer" }} />
+                  <label htmlFor="sendEmails" style={{ fontSize: 13, color: "var(--t1)", cursor: "pointer" }}>
+                    Enviar email com link de acesso a cada utilizador
+                    <span style={{ color: "var(--t3)", fontSize: 11, display: "block" }}>
+                      Requer RESEND_API_KEY configurado · Links válidos 14 dias
+                    </span>
+                  </label>
+                </div>
+
+                <div style={{ display: "flex", gap: 12 }}>
+                  <button onClick={handleImport} disabled={importLoading}
+                    style={{
+                      background: importLoading ? "var(--bg-card)" : "linear-gradient(135deg,#ff6b35,#ffb347)",
+                      border: "none", borderRadius: 50, color: "#fff", fontWeight: 700,
+                      fontSize: 14, padding: "12px 28px", cursor: importLoading ? "not-allowed" : "pointer", fontFamily: "inherit",
+                    }}>
+                    {importLoading ? "A importar..." : `🚀 Importar ${importParsed.length} utilizadores`}
+                  </button>
+                  <button onClick={() => { setImportParsed([]); setImportError(""); setImportResult(null); }}
+                    style={{ background: "transparent", border: "1px solid var(--border-clr)", borderRadius: 50, color: "var(--t2)", fontWeight: 700, fontSize: 13, padding: "12px 20px", cursor: "pointer", fontFamily: "inherit" }}>
+                    Cancelar
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Results */}
+            {importResult && (
+              <div>
+                <div style={{ background: "rgba(76,175,112,.08)", border: "1px solid rgba(76,175,112,.3)", borderRadius: 10, padding: "18px 20px", marginBottom: 20 }}>
+                  <p style={{ color: "#4caf70", fontWeight: 700, fontSize: 15, margin: "0 0 8px" }}>✓ Import concluído!</p>
+                  <p style={{ color: "var(--t2)", fontSize: 13, margin: "0 0 4px" }}>
+                    <strong>{importResult.imported}</strong> contas criadas/atualizadas.
+                    {importResult.emailsSent !== undefined && (
+                      <> <strong>{importResult.emailsSent}</strong> emails enviados.</>
+                    )}
+                    {importResult.emailsSkipped && (
+                      <span style={{ color: "#ffb347" }}> Emails não enviados: {importResult.reason}</span>
+                    )}
+                  </p>
+                  {importResult.emailErrors && importResult.emailErrors.length > 0 && (
+                    <p style={{ color: "#ff6060", fontSize: 12, margin: "4px 0 0" }}>
+                      {importResult.emailErrors.length} email(s) falharam.
+                    </p>
+                  )}
+                </div>
+
+                {importResult.results && (
+                  <div style={{ background: "var(--bg-card)", border: "1px solid var(--border-clr)", borderRadius: 10, overflow: "hidden", maxHeight: 320, overflowY: "auto" }}>
+                    <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 11 }}>
+                      <thead>
+                        <tr style={{ background: "rgba(255,107,53,.08)", borderBottom: "1px solid var(--border-clr)" }}>
+                          <th style={{ padding: "8px 12px", textAlign: "left", color: "var(--t2)", fontWeight: 700 }}>Nome</th>
+                          <th style={{ padding: "8px 12px", textAlign: "left", color: "var(--t2)", fontWeight: 700 }}>Email</th>
+                          <th style={{ padding: "8px 12px", textAlign: "left", color: "var(--t2)", fontWeight: 700 }}>Estado</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {importResult.results.map((r, i) => (
+                          <tr key={i} style={{ borderBottom: "1px solid rgba(255,255,255,.04)" }}>
+                            <td style={{ padding: "7px 12px", color: "var(--t1)" }}>{r.name}</td>
+                            <td style={{ padding: "7px 12px", color: "var(--t3)", fontFamily: "monospace" }}>{r.email}</td>
+                            <td style={{ padding: "7px 12px" }}>
+                              <span style={{
+                                fontSize: 10, fontWeight: 700, borderRadius: 6, padding: "2px 8px",
+                                background: r.alreadyExisted ? "rgba(255,179,71,.15)" : "rgba(76,175,112,.15)",
+                                color: r.alreadyExisted ? "#ffb347" : "#4caf70",
+                              }}>
+                                {r.alreadyExisted ? "Já existia" : "Nova conta"}
+                              </span>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+
+                <button onClick={() => { setImportParsed([]); setImportResult(null); setImportError(""); }}
+                  style={{ marginTop: 16, background: "transparent", border: "1px solid var(--border-clr)", borderRadius: 50, color: "var(--t2)", fontWeight: 700, fontSize: 13, padding: "10px 20px", cursor: "pointer", fontFamily: "inherit" }}>
+                  Fazer novo import
+                </button>
               </div>
             )}
           </div>

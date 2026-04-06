@@ -8,6 +8,7 @@ import {
   updateUserPassword,
   hashPassword,
   createToken,
+  consumeMagicToken,
 } from "../lib/usersDb.js";
 
 const router = Router();
@@ -121,6 +122,28 @@ router.post("/change-password", async (req: Request, res: Response) => {
     res.json({ ok: true });
   } catch (err) {
     console.error("Change-password error:", err);
+    res.status(500).json({ error: "Erro interno." });
+  }
+});
+
+// Magic link login — GET /api/auth/magic/:token
+router.get("/magic/:token", async (req: Request, res: Response) => {
+  try {
+    const { token } = req.params;
+    const user = await consumeMagicToken(token as string);
+    if (!user) {
+      res.status(400).json({ error: "Link inválido ou expirado." });
+      return;
+    }
+    if (user.status === "rejected") {
+      res.status(403).json({ error: "Conta rejeitada." });
+      return;
+    }
+    const sessionToken = createToken();
+    await saveSession(sessionToken, user.id);
+    res.json({ token: sessionToken, user: safeUser(user) });
+  } catch (err) {
+    console.error("Magic login error:", err);
     res.status(500).json({ error: "Erro interno." });
   }
 });

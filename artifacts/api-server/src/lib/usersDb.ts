@@ -36,6 +36,13 @@ async function ensureTables(): Promise<void> {
       user_id TEXT NOT NULL REFERENCES iapc_users(id) ON DELETE CASCADE,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
+    CREATE TABLE IF NOT EXISTS iapc_magic_tokens (
+      token TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL REFERENCES iapc_users(id) ON DELETE CASCADE,
+      used BOOLEAN NOT NULL DEFAULT false,
+      expires_at TIMESTAMPTZ NOT NULL DEFAULT (NOW() + INTERVAL '14 days'),
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
   `);
 }
 
@@ -149,4 +156,73 @@ export async function getAllUsers(): Promise<Omit<UserRecord, "passwordHash">[]>
     const { passwordHash: _ph, ...rest } = rowToUser(row);
     return rest;
   });
+}
+
+export async function createMagicToken(userId: string): Promise<string> {
+  await ensureTables();
+  const token = crypto.randomBytes(32).toString("hex");
+  await pool.query(
+    "INSERT INTO iapc_magic_tokens (token, user_id) VALUES ($1, $2)",
+    [token, userId]
+  );
+  return token;
+}
+
+export async function consumeMagicToken(token: string): Promise<UserRecord | null> {
+  await ensureTables();
+  const res = await pool.query(
+    `UPDATE iapc_magic_tokens SET used = true
+     WHERE token = $1 AND used = false AND expires_at > NOW()
+     RETURNING user_id`,
+    [token]
+  );
+  if (!res.rows.length) return null;
+  const userId = res.rows[0]["user_id"] as string;
+  const userRes = await pool.query("SELECT * FROM iapc_users WHERE id = $1", [userId]);
+  if (!userRes.rows.length) return null;
+  return rowToUser(userRes.rows[0]);
+}
+
+export interface BulkImportUser {
+  email: string;
+  name: string;
+}
+
+export interface BulkImportResult {
+  email: string;
+  name: string;
+  userId: string;
+  magicToken: string;
+  alreadyExisted: boolean;
+}
+
+export async function bulkImportUsers(users: BulkImportUser[]): Promise<BulkImportResult[]> {
+  await ensureTables();
+  const results: BulkImportResult[] = [];
+  for (const u of users) {
+    const existing = await findUserByEmail(u.email);
+    let userId: string;
+    let alreadyExisted = false;
+    if (existing) {
+      userId = existing.id;
+      alreadyExisted = true;
+      if (existing.status !== "approved") {
+        await pool.query("UPDATE iapc_users SET status = 'approved' WHERE id = $1", [userId]);
+      }
+    } else {
+      const id = crypto.randomUUID();
+      const randomPwd = crypto.randomBytes(24).toString("base64");
+      const passwordHash = await hashPassword(randomPwd);
+      const isAdmin = u.email === ADMIN_EMAIL;
+      await pool.query(
+        `INSERT INTO iapc_users (id, name, email, password_hash, status, is_admin)
+         VALUES ($1, $2, $3, $4, 'approved', $5)`,
+        [id, u.name, u.email, passwordHash, isAdmin]
+      );
+      userId = id;
+    }
+    const magicToken = await createMagicToken(userId);
+    results.push({ email: u.email, name: u.name, userId, magicToken, alreadyExisted });
+  }
+  return results;
 }
