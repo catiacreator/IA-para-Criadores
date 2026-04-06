@@ -17,11 +17,15 @@ export default function Home() {
   const [activePricing, setActivePricing] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [customTools, setCustomTools] = useState<Tool[]>([]);
+  const [totalToolCount, setTotalToolCount] = useState<number>(TOOLS.length);
 
   useEffect(() => {
     fetch("/api/tools")
       .then((r) => r.json())
-      .then((data) => { if (Array.isArray(data.tools)) setCustomTools(data.tools); })
+      .then((data) => {
+        if (Array.isArray(data.tools)) setCustomTools(data.tools);
+        if (typeof data.totalCount === "number") setTotalToolCount(data.totalCount);
+      })
       .catch(() => {});
   }, []);
 
@@ -208,7 +212,7 @@ export default function Home() {
         </form>
         <div style={{ display: "flex", justifyContent: "center", gap: 36 }}>
           {[
-            { num: "422", lblKey: "stat_tools" },
+            { num: String(totalToolCount), lblKey: "stat_tools" },
             { num: "16", lblKey: "stat_cats" },
             { num: "100%", lblKey: "stat_tested" },
           ].map((stat) => (

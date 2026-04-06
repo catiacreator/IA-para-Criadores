@@ -78,7 +78,13 @@ router.delete("/users/:id", async (req: Request, res: Response) => {
 
 router.get("/tools", async (req: Request, res: Response) => {
   if (!await getAdminUser(req, res)) return;
-  res.json({ tools: getAllCustomTools() });
+  try {
+    const tools = await getAllCustomTools();
+    res.json({ tools });
+  } catch (err) {
+    console.error("Get tools error:", err);
+    res.status(500).json({ error: "Erro ao carregar ferramentas." });
+  }
 });
 
 router.post("/tools", async (req: Request, res: Response) => {
@@ -88,47 +94,62 @@ router.post("/tools", async (req: Request, res: Response) => {
     res.status(400).json({ error: "Campos obrigatórios em falta: name, tagline, desc, category." });
     return;
   }
-  const tool = createCustomTool({
-    name,
-    url: url || "",
-    tagline,
-    desc,
-    tags: Array.isArray(tags) ? tags : [],
-    badges: Array.isArray(badges) ? badges : ["freemium"],
-    pricingLabel: pricingLabel || undefined,
-    rating: rating ? Number(rating) : undefined,
-    stars: stars ? Number(stars) : undefined,
-    category,
-    featured: Boolean(featured),
-  });
-  res.json({ ok: true, tool });
+  try {
+    const tool = await createCustomTool({
+      name,
+      url: url || "",
+      tagline,
+      desc,
+      tags: Array.isArray(tags) ? tags : [],
+      badges: Array.isArray(badges) ? badges : ["freemium"],
+      pricingLabel: pricingLabel || undefined,
+      rating: rating ? Number(rating) : undefined,
+      stars: stars ? Number(stars) : undefined,
+      category,
+      featured: Boolean(featured),
+    });
+    res.json({ ok: true, tool });
+  } catch (err) {
+    console.error("Create tool error:", err);
+    res.status(500).json({ error: "Erro ao criar ferramenta." });
+  }
 });
 
 router.put("/tools/:id", async (req: Request, res: Response) => {
   if (!await getAdminUser(req, res)) return;
   const { name, url, tagline, desc, tags, badges, pricingLabel, rating, stars, category, featured } = req.body;
-  const ok = updateCustomTool(String(req.params["id"]), {
-    name,
-    url,
-    tagline,
-    desc,
-    tags: Array.isArray(tags) ? tags : undefined,
-    badges: Array.isArray(badges) ? badges : undefined,
-    pricingLabel: pricingLabel || undefined,
-    rating: rating !== undefined ? Number(rating) : undefined,
-    stars: stars !== undefined ? Number(stars) : undefined,
-    category,
-    featured: featured !== undefined ? Boolean(featured) : undefined,
-  });
-  if (!ok) { res.status(404).json({ error: "Ferramenta não encontrada." }); return; }
-  res.json({ ok: true });
+  try {
+    const ok = await updateCustomTool(String(req.params["id"]), {
+      name,
+      url,
+      tagline,
+      desc,
+      tags: Array.isArray(tags) ? tags : undefined,
+      badges: Array.isArray(badges) ? badges : undefined,
+      pricingLabel: pricingLabel || undefined,
+      rating: rating !== undefined ? Number(rating) : undefined,
+      stars: stars !== undefined ? Number(stars) : undefined,
+      category,
+      featured: featured !== undefined ? Boolean(featured) : undefined,
+    });
+    if (!ok) { res.status(404).json({ error: "Ferramenta não encontrada." }); return; }
+    res.json({ ok: true });
+  } catch (err) {
+    console.error("Update tool error:", err);
+    res.status(500).json({ error: "Erro ao atualizar ferramenta." });
+  }
 });
 
 router.delete("/tools/:id", async (req: Request, res: Response) => {
   if (!await getAdminUser(req, res)) return;
-  const ok = deleteCustomTool(String(req.params["id"]));
-  if (!ok) { res.status(404).json({ error: "Ferramenta não encontrada." }); return; }
-  res.json({ ok: true });
+  try {
+    const ok = await deleteCustomTool(String(req.params["id"]));
+    if (!ok) { res.status(404).json({ error: "Ferramenta não encontrada." }); return; }
+    res.json({ ok: true });
+  } catch (err) {
+    console.error("Delete tool error:", err);
+    res.status(500).json({ error: "Erro ao eliminar ferramenta." });
+  }
 });
 
 // ── Email broadcast ───────────────────────────────────────────────────────────
