@@ -143,28 +143,22 @@ export default function Home() {
             </div>
           </a>
         </div>
-        <ul style={{ display: "flex", alignItems: "center", gap: 4, listStyle: "none" }}>
-          <li><a href="#ferramentas" style={navLinkStyle}>Ferramentas</a></li>
-          <li><a href="/leaderboard" style={navLinkStyle} onClick={(e) => { e.preventDefault(); navigate("/leaderboard"); }}>🏆 Leaderboard</a></li>
+        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           {!session ? (
-            <li>
-              <button
-                onClick={() => navigate("/login")}
-                style={{ ...navLinkStyle, background: "transparent", border: "1px solid var(--border-clr)", cursor: "pointer", fontFamily: "inherit" }}
-                data-testid="btn-login"
-              >
-                Entrar
-              </button>
-            </li>
+            <button
+              onClick={() => navigate("/login")}
+              style={{ padding: "6px 14px", background: "transparent", border: "1px solid var(--border-clr)", borderRadius: 6, color: "var(--t2)", fontSize: 11, fontWeight: 700, letterSpacing: ".04em", textTransform: "uppercase", cursor: "pointer", fontFamily: "inherit" }}
+              data-testid="btn-login"
+            >
+              Entrar
+            </button>
           ) : null}
-          <li>
-            <a href="https://estudiocreatorbycatia.lovable.app" target="_blank" rel="noopener noreferrer"
-              style={{ ...navLinkStyle, background: "var(--clr-accent)", color: "#fff", fontWeight: 700 }}
-              data-testid="link-estudio-cta">
-              Estúdio Creator →
-            </a>
-          </li>
-        </ul>
+          <a href="https://estudiocreatorbycatia.lovable.app" target="_blank" rel="noopener noreferrer"
+            style={{ padding: "6px 14px", background: "var(--clr-accent)", borderRadius: 6, color: "#fff", fontSize: 11, fontWeight: 700, letterSpacing: ".04em", textTransform: "uppercase", textDecoration: "none" }}
+            data-testid="link-estudio-cta">
+            Estúdio Creator →
+          </a>
+        </div>
       </nav>
 
       {/* MAIN CONTENT WITH LEFT NAV */}
@@ -567,15 +561,6 @@ export default function Home() {
   );
 }
 
-const navLinkStyle: React.CSSProperties = {
-  fontSize: 12,
-  fontWeight: 600,
-  color: "var(--t2)",
-  textDecoration: "none",
-  padding: "6px 12px",
-  borderRadius: 6,
-  transition: "all .15s",
-};
 
 function BadgeEl({ type, children }: { type: string; children: React.ReactNode }) {
   const styles: Record<string, React.CSSProperties> = {
