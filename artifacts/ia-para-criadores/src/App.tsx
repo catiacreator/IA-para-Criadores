@@ -44,12 +44,12 @@ function ProtectedRoute({ component: Component }: { component: React.ComponentTy
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={() => <ProtectedRoute component={Home} />} />
+      <Route path="/" component={Home} />
       <Route path="/login" component={Login} />
       <Route path="/perfil" component={() => <ProtectedRoute component={Profile} />} />
       <Route path="/admin" component={Admin} />
-      <Route path="/leaderboard" component={() => <ProtectedRoute component={Leaderboard} />} />
-      <Route path="/forum" component={() => <ProtectedRoute component={Forum} />} />
+      <Route path="/leaderboard" component={Leaderboard} />
+      <Route path="/forum" component={Forum} />
       <Route path="/magic" component={MagicLogin} />
       <Route path="/u/:userId" component={UserProfile} />
       <Route component={NotFound} />

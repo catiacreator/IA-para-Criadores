@@ -232,81 +232,6 @@ export default function Home() {
       </section>
 
 
-      {/* ACCESS GATE */}
-      {!session ? (
-        <div id="ferramentas" style={{
-          maxWidth: 520, margin: "60px auto", padding: "0 24px", textAlign: "center",
-        }}>
-          <div style={{
-            background: "var(--bg-card)", border: "1px solid var(--border-clr)",
-            borderRadius: 16, padding: "48px 40px",
-          }}>
-            <div style={{ fontSize: 36, marginBottom: 16 }}>🔒</div>
-            <h2 style={{ fontSize: 20, fontWeight: 900, color: "var(--t1)", marginBottom: 10, letterSpacing: "-.02em" }}>
-              {t("gate_title")}
-            </h2>
-            <p style={{ fontSize: 13, color: "var(--t2)", lineHeight: 1.65, marginBottom: 28 }}>
-              {t("gate_desc")}
-            </p>
-            <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
-              <button
-                onClick={() => navigate("/login?mode=register")}
-                style={{
-                  background: "var(--clr-accent)", border: "none", color: "#fff",
-                  padding: "12px 24px", borderRadius: 8, fontSize: 12, fontWeight: 800,
-                  letterSpacing: ".04em", textTransform: "uppercase", cursor: "pointer", fontFamily: "inherit",
-                }}
-              >
-                {t("gate_register")}
-              </button>
-              <button
-                onClick={() => navigate("/login")}
-                style={{
-                  background: "transparent", border: "1px solid var(--border-clr)", color: "var(--t2)",
-                  padding: "12px 24px", borderRadius: 8, fontSize: 12, fontWeight: 700,
-                  letterSpacing: ".04em", textTransform: "uppercase", cursor: "pointer", fontFamily: "inherit",
-                }}
-              >
-                {t("nav_enter")}
-              </button>
-            </div>
-          </div>
-        </div>
-      ) : session.status === "pending" ? (
-        <div id="ferramentas" style={{
-          maxWidth: 520, margin: "60px auto", padding: "0 24px", textAlign: "center",
-        }}>
-          <div style={{
-            background: "var(--bg-card)", border: "1px solid rgba(255,179,71,.25)",
-            borderRadius: 16, padding: "48px 40px",
-          }}>
-            <div style={{ fontSize: 36, marginBottom: 16 }}>⏳</div>
-            <h2 style={{ fontSize: 20, fontWeight: 900, color: "var(--t1)", marginBottom: 10, letterSpacing: "-.02em" }}>
-              {t("pending_title")}
-            </h2>
-            <p style={{ fontSize: 13, color: "var(--t2)", lineHeight: 1.65 }}>
-              {t("pending_desc").replace("{name}", session.name || "")}
-            </p>
-          </div>
-        </div>
-      ) : session.status === "rejected" ? (
-        <div id="ferramentas" style={{
-          maxWidth: 520, margin: "60px auto", padding: "0 24px", textAlign: "center",
-        }}>
-          <div style={{
-            background: "var(--bg-card)", border: "1px solid rgba(255,96,96,.25)",
-            borderRadius: 16, padding: "48px 40px",
-          }}>
-            <div style={{ fontSize: 36, marginBottom: 16 }}>❌</div>
-            <h2 style={{ fontSize: 20, fontWeight: 900, color: "var(--t1)", marginBottom: 10, letterSpacing: "-.02em" }}>
-              {t("rejected_title")}
-            </h2>
-            <p style={{ fontSize: 13, color: "var(--t2)", lineHeight: 1.65 }}>
-              {t("rejected_desc")}
-            </p>
-          </div>
-        </div>
-      ) : (
       <div id="ferramentas" ref={toolsAreaRef} style={{
         maxWidth: 1120,
         margin: "0 auto",
@@ -474,7 +399,6 @@ export default function Home() {
           </div>
         </div>
       </div>
-      )}
 
       {/* NEWSLETTER */}
       <section style={{ background: "var(--bg-card)", borderTop: "1px solid var(--border-clr)", padding: "56px 32px", textAlign: "center" }}>
