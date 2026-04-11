@@ -213,7 +213,7 @@ export default function Admin() {
 
   useEffect(() => {
     if (authLoading) return;
-    if (!session) { navigate("/login"); return; }
+    if (!session) { navigate("/"); return; }
     if (!session.isAdmin) { navigate("/"); return; }
   }, [session, authLoading, navigate]);
 

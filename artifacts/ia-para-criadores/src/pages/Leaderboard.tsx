@@ -144,12 +144,6 @@ export default function Leaderboard() {
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <LangPicker />
-          {!session ? (
-            <button onClick={() => navigate("/login")}
-              style={{ padding: "6px 14px", background: "transparent", border: "1px solid var(--border-clr)", borderRadius: 6, color: "var(--t2)", fontSize: 11, fontWeight: 700, letterSpacing: ".04em", textTransform: "uppercase", cursor: "pointer", fontFamily: "inherit" }}>
-              {t("nav_enter")}
-            </button>
-          ) : null}
           <a href="https://estudiocreatorbycatia.lovable.app" target="_blank" rel="noopener noreferrer"
             style={{ padding: "6px 14px", background: "var(--clr-accent)", borderRadius: 6, color: "#fff", fontSize: 11, fontWeight: 700, letterSpacing: ".04em", textTransform: "uppercase", textDecoration: "none" }}>
             {t("nav_estudio")}

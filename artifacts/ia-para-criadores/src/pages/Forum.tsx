@@ -623,13 +623,6 @@ export default function Forum() {
             IA para <em style={{ fontStyle: "normal", color: "var(--clr-accent)" }}>Criadores</em>
           </div>
         </button>
-        {!session && (
-          <button onClick={() => navigate("/login")} style={{
-            background: "var(--clr-accent)", border: "none", color: "#fff",
-            padding: "7px 16px", borderRadius: 7, fontSize: 11, fontWeight: 800,
-            cursor: "pointer", fontFamily: "inherit", letterSpacing: ".04em", textTransform: "uppercase",
-          }}>Entrar</button>
-        )}
         {session && (
           <button onClick={() => navigate("/perfil")} style={{
             background: "rgba(255,107,53,.12)", border: "1px solid rgba(255,107,53,.3)",
@@ -687,21 +680,6 @@ export default function Forum() {
               <Composer session={session} onPost={p => setPosts(prev => [p, ...prev])} />
             )}
 
-            {!session && (
-              <div style={{
-                background: "var(--bg-card)", border: "1px solid var(--border-clr)",
-                borderRadius: 14, padding: "24px", marginBottom: 20, textAlign: "center",
-              }}>
-                <div style={{ fontSize: 13, color: "var(--t2)", marginBottom: 12 }}>
-                  Entra na tua conta para participar na comunidade.
-                </div>
-                <button onClick={() => navigate("/login")} style={{
-                  background: "var(--clr-accent)", border: "none", color: "#fff",
-                  padding: "9px 22px", borderRadius: 8, fontSize: 11, fontWeight: 800,
-                  cursor: "pointer", fontFamily: "inherit",
-                }}>Entrar</button>
-              </div>
-            )}
 
             {loading && posts.length === 0 ? (
               <div style={{ textAlign: "center", padding: 60, color: "var(--t3)", fontSize: 13 }}>A carregar...</div>

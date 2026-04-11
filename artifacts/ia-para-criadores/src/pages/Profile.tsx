@@ -56,7 +56,7 @@ export default function Profile() {
   }, [session]);
 
   if (!session) {
-    navigate("/login");
+    navigate("/");
     return null;
   }
 

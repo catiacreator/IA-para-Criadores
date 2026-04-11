@@ -68,14 +68,14 @@ export default function MagicLogin() {
           </h2>
           <p style={{ color: "#888", fontSize: 14, margin: "0 0 24px" }}>{errorMsg}</p>
           <button
-            onClick={() => navigate("/login")}
+            onClick={() => navigate("/")}
             style={{
               background: "linear-gradient(135deg,#ff6b35,#ffb347)", border: "none",
               borderRadius: 50, color: "#fff", fontWeight: 700, fontSize: 15,
               padding: "12px 28px", cursor: "pointer",
             }}
           >
-            Ir para o login
+            Ir para a biblioteca
           </button>
         </div>
       )}
