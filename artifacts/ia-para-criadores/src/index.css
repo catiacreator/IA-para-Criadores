@@ -154,3 +154,94 @@ body {
     @apply hidden;
   }
 }
+
+/* ============================================
+   IA PARA CRIADORES — RESPONSIVE (CSS-FIRST)
+   Breakpoint: 768px
+   ============================================ */
+
+/* --- Sidebar & Bottom Nav defaults (desktop) --- */
+.iapc-sidenav   { display: flex; }
+.iapc-bottom-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 200; }
+
+/* --- Default cat sidebar visible, chips hidden --- */
+.iapc-cat-desktop { display: block; }
+.iapc-cat-mobile  { display: none; }
+
+/* ====== MOBILE overrides ====== */
+@media (max-width: 767px) {
+
+  /* Page-level bottom padding so content isn't hidden behind bottom nav */
+  .iapc-page { padding-bottom: 60px !important; }
+
+  /* Top nav padding */
+  .iapc-topnav { padding-left: 16px !important; padding-right: 16px !important; }
+  .iapc-nav-logo-text { white-space: nowrap !important; }
+  .iapc-nav-cta { font-size: 10px !important; padding: 6px 10px !important; }
+
+  /* Sidebar hidden, bottom nav shown */
+  .iapc-sidenav    { display: none !important; }
+  .iapc-bottom-nav { display: flex !important; }
+
+  /* Hero */
+  .iapc-hero { padding: 36px 16px 28px !important; }
+  .iapc-hero-title { font-size: 26px !important; line-height: 1.15 !important; letter-spacing: -.01em !important; }
+  .iapc-hero-sub   { font-size: 13px !important; }
+  .iapc-hero-form  { margin-bottom: 20px !important; }
+  .iapc-hero-stats { gap: 20px !important; }
+  .iapc-stat-num   { font-size: 18px !important; }
+
+  /* Outer layout grid (sidebar + content) → single column */
+  .iapc-tools-layout {
+    grid-template-columns: 1fr !important;
+    padding: 14px 12px !important;
+    gap: 0 !important;
+  }
+
+  /* Category filter: hide desktop sidebar, show mobile horizontal chips */
+  .iapc-cat-desktop { display: none !important; }
+  .iapc-cat-mobile  { display: block !important; }
+
+  /* Tools grid → 1 column */
+  .iapc-tools-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  /* Featured card → stacked */
+  .iapc-featured-card { flex-direction: column !important; padding: 14px !important; }
+  .iapc-featured-panel { width: auto !important; padding: 14px !important; }
+
+  /* Promo banners → stacked */
+  .iapc-banner { flex-direction: column !important; padding: 18px 16px !important; gap: 14px !important; }
+  .iapc-banner-btn { align-self: stretch !important; text-align: center !important; }
+
+  /* Newsletter */
+  .iapc-nl-section { padding: 36px 16px !important; }
+  .iapc-nl-form {
+    flex-direction: column !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    gap: 8px !important;
+  }
+  .iapc-nl-input { border: 1px solid var(--border-clr) !important; border-radius: 8px !important; }
+  .iapc-nl-btn   { border-radius: 8px !important; padding: 13px !important; }
+
+  /* Footer */
+  .iapc-footer {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 20px 16px !important;
+    gap: 12px !important;
+  }
+
+  /* Leaderboard */
+  .iapc-lb-main   { padding: 16px 12px 40px !important; }
+  .iapc-lb-title  { font-size: 22px !important; letter-spacing: -.01em !important; }
+  .iapc-lb-podium { grid-template-columns: 1fr !important; gap: 10px !important; margin-bottom: 20px !important; }
+
+  /* Forum */
+  .iapc-forum-main { padding: 16px 12px 40px !important; }
+}

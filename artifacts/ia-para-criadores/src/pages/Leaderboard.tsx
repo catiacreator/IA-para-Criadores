@@ -123,13 +123,13 @@ export default function Leaderboard() {
   const isMobile = useIsMobile();
 
   return (
-    <div style={{ fontFamily: "'Montserrat', sans-serif", background: "var(--bg)", color: "var(--t1)", minHeight: "100vh", paddingBottom: isMobile ? 60 : 0 }}>
+    <div className="iapc-page" style={{ fontFamily: "'Montserrat', sans-serif", background: "var(--bg)", color: "var(--t1)", minHeight: "100vh" }}>
 
       {/* TOP NAV */}
-      <nav style={{
+      <nav className="iapc-topnav" style={{
         background: "rgba(13,13,15,0.97)", backdropFilter: "blur(12px)",
         borderBottom: "1px solid var(--border-clr)",
-        padding: isMobile ? "0 16px" : "0 24px", height: 56,
+        padding: "0 24px", height: 56,
         display: "flex", alignItems: "center", justifyContent: "space-between",
         position: "sticky", top: 0, zIndex: 100,
       }}>
@@ -142,14 +142,15 @@ export default function Leaderboard() {
           )}
           <button onClick={() => navigate("/")} style={{ display: "flex", alignItems: "center", gap: 10, background: "none", border: "none", cursor: "pointer", fontFamily: "inherit" }}>
             <div style={{ width: 30, height: 30, background: "var(--clr-accent)", borderRadius: 6, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 900, color: "#fff" }}>IA</div>
-            <div style={{ fontSize: 13, fontWeight: 800, color: "var(--t1)", whiteSpace: "nowrap" }}>IA para <em style={{ fontStyle: "normal", color: "var(--clr-accent)" }}>Criadores</em></div>
+            <div className="iapc-nav-logo-text" style={{ fontSize: 13, fontWeight: 800, color: "var(--t1)" }}>IA para <em style={{ fontStyle: "normal", color: "var(--clr-accent)" }}>Criadores</em></div>
           </button>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <LangPicker />
           <a href="https://estudiocreatorbycatia.lovable.app" target="_blank" rel="noopener noreferrer"
-            style={{ padding: isMobile ? "6px 10px" : "6px 14px", background: "var(--clr-accent)", borderRadius: 6, color: "#fff", fontSize: isMobile ? 10 : 11, fontWeight: 700, letterSpacing: ".04em", textTransform: "uppercase", textDecoration: "none", whiteSpace: "nowrap" }}>
-            {isMobile ? "Estúdio →" : t("nav_estudio")}
+            className="iapc-nav-cta"
+            style={{ padding: "6px 14px", background: "var(--clr-accent)", borderRadius: 6, color: "#fff", fontSize: 11, fontWeight: 700, letterSpacing: ".04em", textTransform: "uppercase", textDecoration: "none", whiteSpace: "nowrap" }}>
+            {t("nav_estudio")}
           </a>
         </div>
       </nav>
@@ -158,7 +159,7 @@ export default function Leaderboard() {
       <div style={{ display: "flex", minHeight: "calc(100vh - 56px)" }}>
         <LeftNav />
 
-        <main style={{ flex: 1, minWidth: 0, padding: isMobile ? "20px 14px 40px" : "36px 32px 60px" }}>
+        <main className="iapc-lb-main" style={{ flex: 1, minWidth: 0, padding: "36px 32px 60px" }}>
 
           {/* Header */}
           <div style={{ marginBottom: 28 }}>
@@ -177,7 +178,7 @@ export default function Leaderboard() {
                 <div style={{ fontSize: 10, color: "var(--t3)", fontWeight: 600 }}>Atualiza diariamente às 9h (Lisboa)</div>
               )}
             </div>
-            <h1 style={{ fontSize: isMobile ? 24 : 30, fontWeight: 900, letterSpacing: "-.02em", color: "var(--t1)", marginBottom: 6 }}>
+            <h1 className="iapc-lb-title" style={{ fontSize: 30, fontWeight: 900, letterSpacing: "-.02em", color: "var(--t1)", marginBottom: 6 }}>
               {t("lb_title")}
             </h1>
             <p style={{ fontSize: 13, color: "var(--t3)", maxWidth: 520, lineHeight: 1.55 }}>
@@ -189,7 +190,7 @@ export default function Leaderboard() {
 
           {/* TOP 3 PODIUM */}
           {activeCat === "all" && displayed.length >= 3 && (
-            <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)", gap: isMobile ? 10 : 14, marginBottom: 28 }}>
+            <div className="iapc-lb-podium" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 14, marginBottom: 28 }}>
               {displayed.slice(0, 3).map((entry, i) => {
                 const med = MEDAL[i];
                 return (
