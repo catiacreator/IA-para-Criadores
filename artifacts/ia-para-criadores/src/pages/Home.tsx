@@ -8,11 +8,13 @@ import LangPicker from "@/components/LangPicker";
 import { useLang } from "@/lib/i18n";
 import { getTranslatedTool } from "@/lib/toolI18n";
 import ToolLogo from "@/components/ToolLogo";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 export default function Home() {
   const [, navigate] = useLocation();
   const { session } = useAuth();
   const { t, lang } = useLang();
+  const isMobile = useIsMobile();
   const [activeSidebarCat, setActiveSidebarCat] = useState("carrosseis-slides");
   const [activePricing, setActivePricing] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
@@ -86,14 +88,14 @@ export default function Home() {
   }
 
   return (
-    <div style={{ fontFamily: "'Montserrat', sans-serif", background: "var(--bg)", color: "var(--t1)", minHeight: "100vh", fontSize: 14 }}>
+    <div style={{ fontFamily: "'Montserrat', sans-serif", background: "var(--bg)", color: "var(--t1)", minHeight: "100vh", fontSize: 14, paddingBottom: isMobile ? 60 : 0 }}>
       {/* ANNOUNCEMENT BANNER */}
       <div style={{
         background: "linear-gradient(90deg, #1a1008 0%, #1f1200 50%, #1a1008 100%)",
         borderBottom: "1px solid rgba(255,107,53,.2)",
         textAlign: "center",
         padding: "8px 16px",
-        fontSize: 12,
+        fontSize: isMobile ? 11 : 12,
         color: "var(--t2)",
         letterSpacing: ".02em",
       }}>
@@ -106,7 +108,7 @@ export default function Home() {
         background: "rgba(13,13,15,0.96)",
         backdropFilter: "blur(12px)",
         borderBottom: "1px solid var(--border-clr)",
-        padding: "0 32px",
+        padding: isMobile ? "0 16px" : "0 32px",
         height: 56,
         display: "flex",
         alignItems: "center",
@@ -148,9 +150,9 @@ export default function Home() {
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <LangPicker />
           <a href="https://estudiocreatorbycatia.lovable.app" target="_blank" rel="noopener noreferrer"
-            style={{ padding: "6px 14px", background: "var(--clr-accent)", borderRadius: 6, color: "#fff", fontSize: 11, fontWeight: 700, letterSpacing: ".04em", textTransform: "uppercase", textDecoration: "none" }}
+            style={{ padding: isMobile ? "6px 10px" : "6px 14px", background: "var(--clr-accent)", borderRadius: 6, color: "#fff", fontSize: isMobile ? 10 : 11, fontWeight: 700, letterSpacing: ".04em", textTransform: "uppercase", textDecoration: "none", whiteSpace: "nowrap" }}
             data-testid="link-estudio-cta">
-            {t("nav_estudio")}
+            {isMobile ? "Estúdio →" : t("nav_estudio")}
           </a>
         </div>
       </nav>
@@ -164,7 +166,7 @@ export default function Home() {
       <section style={{
         background: "var(--bg)",
         borderBottom: "1px solid var(--border-clr)",
-        padding: "64px 32px 52px",
+        padding: isMobile ? "40px 20px 36px" : "64px 32px 52px",
         textAlign: "center",
         position: "relative",
         overflow: "hidden",
@@ -177,19 +179,19 @@ export default function Home() {
           display: "inline-flex", alignItems: "center", gap: 8,
           background: "var(--accent-d)", border: "1px solid rgba(255,107,53,.25)",
           borderRadius: 20, padding: "4px 14px",
-          fontSize: 11, fontWeight: 700, color: "var(--clr-accent)",
-          letterSpacing: ".06em", textTransform: "uppercase", marginBottom: 24,
+          fontSize: 10, fontWeight: 700, color: "var(--clr-accent)",
+          letterSpacing: ".06em", textTransform: "uppercase", marginBottom: isMobile ? 16 : 24,
         }}>
           {t("hero_badge")}
         </div>
-        <h1 style={{ fontSize: 48, fontWeight: 900, color: "var(--t1)", lineHeight: 1.05, letterSpacing: "-.03em", marginBottom: 16 }}>
+        <h1 style={{ fontSize: isMobile ? 30 : 48, fontWeight: 900, color: "var(--t1)", lineHeight: 1.1, letterSpacing: "-.02em", marginBottom: isMobile ? 12 : 16 }}>
           {t("hero_title1")}<br />{t("hero_title2")}
         </h1>
-        <p style={{ fontSize: 15, color: "var(--t2)", maxWidth: 480, margin: "0 auto 36px", lineHeight: 1.7 }}>
+        <p style={{ fontSize: isMobile ? 13 : 15, color: "var(--t2)", maxWidth: 480, margin: isMobile ? "0 auto 24px" : "0 auto 36px", lineHeight: 1.65 }}>
           {t("hero_subtitle")}
         </p>
         <form onSubmit={handleSearch} style={{
-          display: "flex", maxWidth: 520, margin: "0 auto 32px",
+          display: "flex", maxWidth: 520, margin: isMobile ? "0 auto 24px" : "0 auto 32px",
           background: "var(--bg-input)", border: "1px solid var(--border-clr)", borderRadius: 10, overflow: "hidden",
         }}>
           <input
@@ -197,26 +199,26 @@ export default function Home() {
             placeholder={t("search_placeholder")}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            style={{ flex: 1, padding: "13px 18px", background: "transparent", border: "none", color: "var(--t1)", fontFamily: "inherit", fontSize: 14, outline: "none" }}
+            style={{ flex: 1, padding: isMobile ? "12px 14px" : "13px 18px", background: "transparent", border: "none", color: "var(--t1)", fontFamily: "inherit", fontSize: 14, outline: "none" }}
             data-testid="input-search"
           />
           <button type="submit" style={{
-            background: "var(--clr-accent)", border: "none", color: "#fff", padding: "13px 22px",
+            background: "var(--clr-accent)", border: "none", color: "#fff", padding: isMobile ? "12px 16px" : "13px 22px",
             fontFamily: "inherit", fontSize: 11, fontWeight: 800, letterSpacing: ".06em", textTransform: "uppercase", cursor: "pointer",
           }}
             data-testid="button-search">
             {t("search_btn")}
           </button>
         </form>
-        <div style={{ display: "flex", justifyContent: "center", gap: 36 }}>
+        <div style={{ display: "flex", justifyContent: "center", gap: isMobile ? 24 : 36 }}>
           {[
             { num: String(totalToolCount), lblKey: "stat_tools" },
             { num: "16", lblKey: "stat_cats" },
             { num: "100%", lblKey: "stat_tested" },
           ].map((stat) => (
             <div key={stat.lblKey} style={{ textAlign: "center" }}>
-              <span style={{ fontSize: 22, fontWeight: 900, color: "var(--t1)", display: "block" }}>{stat.num}</span>
-              <span style={{ fontSize: 11, fontWeight: 600, color: "var(--t3)", textTransform: "uppercase", letterSpacing: ".06em" }}>{t(stat.lblKey)}</span>
+              <span style={{ fontSize: isMobile ? 18 : 22, fontWeight: 900, color: "var(--t1)", display: "block" }}>{stat.num}</span>
+              <span style={{ fontSize: 10, fontWeight: 600, color: "var(--t3)", textTransform: "uppercase", letterSpacing: ".06em" }}>{t(stat.lblKey)}</span>
             </div>
           ))}
         </div>
@@ -226,98 +228,158 @@ export default function Home() {
       <div id="ferramentas" ref={toolsAreaRef} style={{
         maxWidth: 1120,
         margin: "0 auto",
-        padding: "36px 32px",
+        padding: isMobile ? "20px 14px" : "36px 32px",
         display: "grid",
-        gridTemplateColumns: "200px 1fr",
-        gap: 32,
+        gridTemplateColumns: isMobile ? "1fr" : "200px 1fr",
+        gap: isMobile ? 0 : 32,
         alignItems: "start",
       }}>
-        {/* SIDEBAR */}
-        <aside style={{ position: "sticky", top: 72 }}>
-          <div style={{ marginBottom: 24 }}>
-            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--t3)", marginBottom: 8 }}>{t("sidebar_cats")}</div>
-            {SIDEBAR_CATEGORIES.map((cat) => {
-              const isActive = activeSidebarCat === cat.id && !activePricing && !searchQuery;
-              const isCatia = cat.id === "catia-creator";
-              const catiaCount = isCatia ? 3 + customTools.length : cat.count;
-              return (
+        {/* SIDEBAR — desktop sticky / mobile horizontal scroll */}
+        {isMobile ? (
+          <div style={{ marginBottom: 16 }}>
+            <div style={{
+              overflowX: "auto", display: "flex", gap: 6, paddingBottom: 10,
+              scrollbarWidth: "none", WebkitOverflowScrolling: "touch",
+            }}>
+              {SIDEBAR_CATEGORIES.map((cat) => {
+                const isActive = activeSidebarCat === cat.id && !activePricing && !searchQuery;
+                const isCatia = cat.id === "catia-creator";
+                const catiaCount = isCatia ? 3 + customTools.length : cat.count;
+                return (
+                  <a
+                    key={cat.id}
+                    href="#ferramentas"
+                    onClick={(e) => { e.preventDefault(); setActiveSidebarCat(cat.id); setActivePricing(null); setSearchQuery(""); }}
+                    data-testid={`sidebar-cat-${cat.id}`}
+                    style={{
+                      display: "inline-flex", alignItems: "center", gap: 5, flexShrink: 0,
+                      padding: "6px 12px", borderRadius: 20,
+                      fontSize: 11, fontWeight: isCatia ? 700 : 600,
+                      color: isActive ? "#fff" : isCatia ? "var(--accent2)" : "var(--t2)",
+                      background: isActive ? "var(--clr-accent)" : isCatia && !isActive ? "rgba(255,179,71,.1)" : "var(--bg-card)",
+                      border: isActive ? "none" : isCatia ? "1px solid rgba(255,179,71,.25)" : "1px solid var(--border-clr)",
+                      textDecoration: "none", cursor: "pointer", whiteSpace: "nowrap",
+                      transition: "all .15s",
+                    }}
+                  >
+                    {cat.label}
+                    <span style={{ fontSize: 9, fontWeight: 700, opacity: 0.7 }}>{catiaCount}</span>
+                  </a>
+                );
+              })}
+            </div>
+            <div style={{
+              overflowX: "auto", display: "flex", gap: 6, paddingBottom: 4,
+              scrollbarWidth: "none", WebkitOverflowScrolling: "touch",
+            }}>
+              {PRICING_FILTERS.map((pf) => (
                 <a
-                  key={cat.id}
+                  key={pf.id}
                   href="#ferramentas"
-                  onClick={(e) => { e.preventDefault(); setActiveSidebarCat(cat.id); setActivePricing(null); setSearchQuery(""); }}
-                  data-testid={`sidebar-cat-${cat.id}`}
+                  onClick={(e) => { e.preventDefault(); setActivePricing(activePricing === pf.id ? null : pf.id); setSearchQuery(""); }}
+                  data-testid={`sidebar-pricing-${pf.id}`}
+                  style={{
+                    display: "inline-flex", alignItems: "center", gap: 5, flexShrink: 0,
+                    padding: "5px 10px", borderRadius: 20,
+                    fontSize: 11, fontWeight: 600,
+                    color: activePricing === pf.id ? "#fff" : "var(--t3)",
+                    background: activePricing === pf.id ? "var(--clr-accent)" : "var(--bg-card)",
+                    border: activePricing === pf.id ? "none" : "1px solid var(--border-clr)",
+                    textDecoration: "none", cursor: "pointer", whiteSpace: "nowrap",
+                    transition: "all .15s",
+                  }}
+                >
+                  {pf.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <aside style={{ position: "sticky", top: 72 }}>
+            <div style={{ marginBottom: 24 }}>
+              <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--t3)", marginBottom: 8 }}>{t("sidebar_cats")}</div>
+              {SIDEBAR_CATEGORIES.map((cat) => {
+                const isActive = activeSidebarCat === cat.id && !activePricing && !searchQuery;
+                const isCatia = cat.id === "catia-creator";
+                const catiaCount = isCatia ? 3 + customTools.length : cat.count;
+                return (
+                  <a
+                    key={cat.id}
+                    href="#ferramentas"
+                    onClick={(e) => { e.preventDefault(); setActiveSidebarCat(cat.id); setActivePricing(null); setSearchQuery(""); }}
+                    data-testid={`sidebar-cat-${cat.id}`}
+                    style={{
+                      display: "flex", alignItems: "center", justifyContent: "space-between",
+                      padding: "7px 10px", borderRadius: 6,
+                      fontSize: 12, fontWeight: isCatia ? 700 : 600,
+                      color: isActive ? "var(--clr-accent)" : isCatia ? "var(--accent2)" : "var(--t2)",
+                      background: isActive ? "var(--accent-d)" : isCatia && !isActive ? "rgba(255,179,71,.07)" : "transparent",
+                      border: isCatia && !isActive ? "1px solid rgba(255,179,71,.18)" : "1px solid transparent",
+                      textDecoration: "none",
+                      transition: "all .15s",
+                      cursor: "pointer",
+                      marginBottom: isCatia ? 8 : 2,
+                    }}
+                  >
+                    <span>{cat.label}</span>
+                    <span style={{
+                      fontSize: 10, fontWeight: 700,
+                      color: isActive ? "var(--clr-accent)" : isCatia ? "var(--accent2)" : "var(--t3)",
+                      background: isActive ? "rgba(255,107,53,.15)" : isCatia ? "rgba(255,179,71,.15)" : "var(--tag-bg)",
+                      padding: "1px 6px", borderRadius: 4,
+                    }}>
+                      {catiaCount}
+                    </span>
+                  </a>
+                );
+              })}
+            </div>
+
+            <div style={{ height: 1, background: "var(--border-clr)", margin: "16px 0" }} />
+
+            <div style={{ marginBottom: 24 }}>
+              <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--t3)", marginBottom: 8 }}>{t("sidebar_price")}</div>
+              {PRICING_FILTERS.map((pf) => (
+                <a
+                  key={pf.id}
+                  href="#ferramentas"
+                  onClick={(e) => { e.preventDefault(); setActivePricing(activePricing === pf.id ? null : pf.id); setSearchQuery(""); }}
+                  data-testid={`sidebar-pricing-${pf.id}`}
                   style={{
                     display: "flex", alignItems: "center", justifyContent: "space-between",
                     padding: "7px 10px", borderRadius: 6,
-                    fontSize: 12, fontWeight: isCatia ? 700 : 600,
-                    color: isActive ? "var(--clr-accent)" : isCatia ? "var(--accent2)" : "var(--t2)",
-                    background: isActive ? "var(--accent-d)" : isCatia && !isActive ? "rgba(255,179,71,.07)" : "transparent",
-                    border: isCatia && !isActive ? "1px solid rgba(255,179,71,.18)" : "1px solid transparent",
+                    fontSize: 12, fontWeight: 600,
+                    color: activePricing === pf.id ? "var(--clr-accent)" : "var(--t2)",
+                    background: activePricing === pf.id ? "var(--accent-d)" : "transparent",
                     textDecoration: "none",
                     transition: "all .15s",
                     cursor: "pointer",
-                    marginBottom: isCatia ? 8 : 2,
+                    marginBottom: 2,
                   }}
                 >
-                  <span>{cat.label}</span>
+                  <span>{pf.label}</span>
                   <span style={{
                     fontSize: 10, fontWeight: 700,
-                    color: isActive ? "var(--clr-accent)" : isCatia ? "var(--accent2)" : "var(--t3)",
-                    background: isActive ? "rgba(255,107,53,.15)" : isCatia ? "rgba(255,179,71,.15)" : "var(--tag-bg)",
+                    color: activePricing === pf.id ? "var(--clr-accent)" : "var(--t3)",
+                    background: activePricing === pf.id ? "rgba(255,107,53,.15)" : "var(--tag-bg)",
                     padding: "1px 6px", borderRadius: 4,
                   }}>
-                    {catiaCount}
+                    {pf.count}
                   </span>
                 </a>
-              );
-            })}
-          </div>
-
-          <div style={{ height: 1, background: "var(--border-clr)", margin: "16px 0" }} />
-
-          <div style={{ marginBottom: 24 }}>
-            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--t3)", marginBottom: 8 }}>{t("sidebar_price")}</div>
-            {PRICING_FILTERS.map((pf) => (
-              <a
-                key={pf.id}
-                href="#ferramentas"
-                onClick={(e) => { e.preventDefault(); setActivePricing(activePricing === pf.id ? null : pf.id); setSearchQuery(""); }}
-                data-testid={`sidebar-pricing-${pf.id}`}
-                style={{
-                  display: "flex", alignItems: "center", justifyContent: "space-between",
-                  padding: "7px 10px", borderRadius: 6,
-                  fontSize: 12, fontWeight: 600,
-                  color: activePricing === pf.id ? "var(--clr-accent)" : "var(--t2)",
-                  background: activePricing === pf.id ? "var(--accent-d)" : "transparent",
-                  textDecoration: "none",
-                  transition: "all .15s",
-                  cursor: "pointer",
-                  marginBottom: 2,
-                }}
-              >
-                <span>{pf.label}</span>
-                <span style={{
-                  fontSize: 10, fontWeight: 700,
-                  color: activePricing === pf.id ? "var(--clr-accent)" : "var(--t3)",
-                  background: activePricing === pf.id ? "rgba(255,107,53,.15)" : "var(--tag-bg)",
-                  padding: "1px 6px", borderRadius: 4,
-                }}>
-                  {pf.count}
-                </span>
-              </a>
-            ))}
-          </div>
-
-        </aside>
+              ))}
+            </div>
+          </aside>
+        )}
 
         {/* TOOLS AREA */}
         <div>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
-            <h2 style={{ fontSize: 16, fontWeight: 800, color: "var(--t1)" }}>{currentCatLabel}</h2>
-            <span style={{ fontSize: 12, color: "var(--t3)", fontWeight: 600 }}>{filteredTools.length} ferramentas</span>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: isMobile ? 12 : 16 }}>
+            <h2 style={{ fontSize: isMobile ? 14 : 16, fontWeight: 800, color: "var(--t1)" }}>{currentCatLabel}</h2>
+            <span style={{ fontSize: 11, color: "var(--t3)", fontWeight: 600 }}>{filteredTools.length} ferramentas</span>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 12 }}>
+          <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(2, 1fr)", gap: isMobile ? 10 : 12 }}>
 
             {/* FEATURED CARD */}
             {featuredTool && (
@@ -327,13 +389,13 @@ export default function Home() {
                   gridColumn: "span 2",
                   background: "rgba(255,107,53,.04)",
                   border: "1px solid rgba(255,107,53,.35)",
-                  borderRadius: 10, padding: 18,
+                  borderRadius: 10, padding: isMobile ? 14 : 18,
                   textDecoration: "none", color: "inherit",
-                  display: "grid", gridTemplateColumns: "1fr auto", gap: 24,
+                  display: "flex", flexDirection: isMobile ? "column" : "row" as const, gap: isMobile ? 14 : 24,
                   transition: "border-color .2s, background .2s",
                   cursor: "pointer",
                 }}>
-                <div>
+                <div style={{ flex: 1 }}>
                   <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 12 }}>
                     <ToolLogo tool={featuredTool} size={38} borderRadius={8} />
                     <div style={{ display: "flex", gap: 5, flexWrap: "wrap" as const, justifyContent: "flex-end" }}>
@@ -351,16 +413,18 @@ export default function Home() {
                   </div>
                 </div>
                 <div style={{
-                  background: "var(--clr-accent)", borderRadius: 8, padding: 20, width: 220,
+                  background: "var(--clr-accent)", borderRadius: 8, padding: isMobile ? 14 : 20,
+                  width: isMobile ? "auto" : 220,
                   display: "flex", flexDirection: "column" as const, justifyContent: "center",
                 }}>
                   <h3 style={{ fontSize: 13, fontWeight: 800, color: "#fff", marginBottom: 8, lineHeight: 1.3 }}>Porque o Estúdio é diferente</h3>
-                  <p style={{ fontSize: 11, color: "rgba(255,255,255,.75)", lineHeight: 1.55, marginBottom: 16 }}>As ferramentas abaixo fazem tarefas. O Estúdio dá-te o sistema — a estratégia e o contexto para realmente crescer.</p>
+                  {!isMobile && <p style={{ fontSize: 11, color: "rgba(255,255,255,.75)", lineHeight: 1.55, marginBottom: 16 }}>As ferramentas abaixo fazem tarefas. O Estúdio dá-te o sistema — a estratégia e o contexto para realmente crescer.</p>}
                   <span style={{
                     display: "inline-block", background: "rgba(0,0,0,.3)", color: "#fff",
                     border: "1px solid rgba(255,255,255,.2)",
                     fontSize: 10, fontWeight: 800, letterSpacing: ".06em", textTransform: "uppercase",
                     padding: "9px 16px", borderRadius: 6, textDecoration: "none", width: "fit-content",
+                    marginTop: isMobile ? 8 : 0,
                   }}>
                     Entrar no Estúdio →
                   </span>
@@ -392,23 +456,33 @@ export default function Home() {
       </div>
 
       {/* NEWSLETTER */}
-      <section style={{ background: "var(--bg-card)", borderTop: "1px solid var(--border-clr)", padding: "56px 32px", textAlign: "center" }}>
-        <h2 style={{ fontSize: 28, fontWeight: 900, color: "var(--t1)", marginBottom: 10, letterSpacing: "-.02em" }}>{t("nl_title")}</h2>
-        <p style={{ fontSize: 14, color: "var(--t2)", maxWidth: 420, margin: "0 auto 28px", lineHeight: 1.65 }}>
+      <section style={{ background: "var(--bg-card)", borderTop: "1px solid var(--border-clr)", padding: isMobile ? "40px 20px" : "56px 32px", textAlign: "center" }}>
+        <h2 style={{ fontSize: isMobile ? 22 : 28, fontWeight: 900, color: "var(--t1)", marginBottom: 10, letterSpacing: "-.02em" }}>{t("nl_title")}</h2>
+        <p style={{ fontSize: isMobile ? 13 : 14, color: "var(--t2)", maxWidth: 420, margin: "0 auto 24px", lineHeight: 1.65 }}>
           {t("nl_desc")}
         </p>
         <form onSubmit={(e) => e.preventDefault()} style={{
-          display: "flex", maxWidth: 420, margin: "0 auto",
-          background: "var(--bg-input)", border: "1px solid var(--border-clr)", borderRadius: 10, overflow: "hidden",
+          display: "flex", flexDirection: isMobile ? "column" : "row" as const,
+          maxWidth: 420, margin: "0 auto", gap: isMobile ? 8 : 0,
+          background: isMobile ? "transparent" : "var(--bg-input)",
+          border: isMobile ? "none" : "1px solid var(--border-clr)",
+          borderRadius: isMobile ? 0 : 10, overflow: isMobile ? "visible" : "hidden",
         }}>
           <input
             type="email"
             placeholder={t("nl_placeholder")}
-            style={{ flex: 1, padding: "13px 18px", background: "transparent", border: "none", color: "var(--t1)", fontFamily: "inherit", fontSize: 14, outline: "none" }}
+            style={{
+              flex: 1, padding: "13px 18px",
+              background: "var(--bg-input)", border: isMobile ? "1px solid var(--border-clr)" : "none",
+              borderRadius: isMobile ? 8 : 0,
+              color: "var(--t1)", fontFamily: "inherit", fontSize: 14, outline: "none",
+            }}
             data-testid="input-newsletter-email"
           />
           <button type="submit" style={{
-            background: "var(--clr-accent)", border: "none", color: "#fff", padding: "13px 22px",
+            background: "var(--clr-accent)", border: "none", color: "#fff",
+            padding: isMobile ? "13px 0" : "13px 22px",
+            borderRadius: isMobile ? 8 : 0,
             fontFamily: "inherit", fontSize: 11, fontWeight: 800, letterSpacing: ".06em", textTransform: "uppercase", cursor: "pointer",
           }}
             data-testid="button-newsletter-submit">
@@ -420,12 +494,15 @@ export default function Home() {
       {/* FOOTER */}
       <footer style={{
         background: "var(--bg)", borderTop: "1px solid var(--border-clr)",
-        padding: "28px 32px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" as const, gap: 16,
+        padding: isMobile ? "24px 20px" : "28px 32px",
+        display: "flex", flexDirection: isMobile ? "column" : "row" as const,
+        alignItems: isMobile ? "flex-start" : "center",
+        justifyContent: "space-between", flexWrap: "wrap" as const, gap: isMobile ? 12 : 16,
       }}>
         <div style={{ fontSize: 13, fontWeight: 800, color: "var(--t3)" }}>
           IA para <em style={{ fontStyle: "normal", color: "var(--clr-accent)" }}>Criadores</em>
         </div>
-        <div style={{ display: "flex", gap: 20 }}>
+        <div style={{ display: "flex", gap: isMobile ? 14 : 20, flexWrap: "wrap" as const }}>
           {[
             { label: t("sidebar_cats"), href: "#" },
             { label: "Estúdio Creator", href: "https://estudiocreatorbycatia.lovable.app" },
@@ -530,19 +607,22 @@ function ToolCard({ tool: rawTool }: { tool: Tool }) {
 }
 
 function EstudioBanner() {
+  const isMobile = useIsMobile();
   return (
     <div style={{
       gridColumn: "span 2",
       background: "var(--bg-card)",
       border: "1px solid rgba(255,107,53,.2)",
-      borderRadius: 12, padding: "28px 32px",
-      display: "flex", alignItems: "center", justifyContent: "space-between", gap: 24,
+      borderRadius: 12, padding: isMobile ? "20px 18px" : "28px 32px",
+      display: "flex", flexDirection: isMobile ? "column" : "row" as const,
+      alignItems: isMobile ? "flex-start" : "center",
+      justifyContent: "space-between", gap: isMobile ? 16 : 24,
     }}>
       <div>
         <span style={{ fontSize: 10, fontWeight: 800, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--clr-accent)", display: "block", marginBottom: 8 }}>
           Estúdio Creator by Cátia
         </span>
-        <h3 style={{ fontSize: 20, fontWeight: 900, color: "var(--t1)", lineHeight: 1.2, marginBottom: 6 }}>
+        <h3 style={{ fontSize: isMobile ? 16 : 20, fontWeight: 900, color: "var(--t1)", lineHeight: 1.2, marginBottom: 6 }}>
           As ferramentas fazem tarefas.<br />A estratégia és tu.
         </h3>
         <p style={{ fontSize: 13, color: "var(--t2)" }}>8 agentes de IA + comunidade + mentoria. O sistema que faz as ferramentas acima realmente funcionarem.</p>
@@ -556,6 +636,7 @@ function EstudioBanner() {
           display: "inline-block", background: "var(--clr-accent)", color: "#fff",
           fontSize: 12, fontWeight: 800, letterSpacing: ".05em", textTransform: "uppercase",
           padding: "13px 24px", borderRadius: 8, textDecoration: "none", whiteSpace: "nowrap" as const, flexShrink: 0,
+          alignSelf: isMobile ? "stretch" : "auto", textAlign: "center",
         }}
       >
         Entrar por €90/ano →
@@ -565,19 +646,22 @@ function EstudioBanner() {
 }
 
 function RobotsBanner() {
+  const isMobile = useIsMobile();
   return (
     <div style={{
       gridColumn: "span 2",
       background: "linear-gradient(135deg, rgba(255,179,71,.06) 0%, rgba(255,107,53,.06) 100%)",
       border: "1px solid rgba(255,179,71,.25)",
-      borderRadius: 12, padding: "28px 32px",
-      display: "flex", alignItems: "center", justifyContent: "space-between", gap: 24,
+      borderRadius: 12, padding: isMobile ? "20px 18px" : "28px 32px",
+      display: "flex", flexDirection: isMobile ? "column" : "row" as const,
+      alignItems: isMobile ? "flex-start" : "center",
+      justifyContent: "space-between", gap: isMobile ? 16 : 24,
     }}>
       <div>
         <span style={{ fontSize: 10, fontWeight: 800, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--accent2)", display: "block", marginBottom: 8 }}>
           ✦ Criado por @catiacreator
         </span>
-        <h3 style={{ fontSize: 20, fontWeight: 900, color: "var(--t1)", lineHeight: 1.2, marginBottom: 6 }}>
+        <h3 style={{ fontSize: isMobile ? 16 : 20, fontWeight: 900, color: "var(--t1)", lineHeight: 1.2, marginBottom: 6 }}>
           Robots Criadores.<br />Agentes prontos a trabalhar por ti.
         </h3>
         <p style={{ fontSize: 13, color: "var(--t2)", maxWidth: 480 }}>
@@ -595,6 +679,7 @@ function RobotsBanner() {
           color: "#0d0d0f",
           fontSize: 12, fontWeight: 800, letterSpacing: ".05em", textTransform: "uppercase",
           padding: "13px 24px", borderRadius: 8, textDecoration: "none", whiteSpace: "nowrap" as const, flexShrink: 0,
+          alignSelf: isMobile ? "stretch" : "auto", textAlign: "center",
         }}
       >
         Ver Robots Criadores →
@@ -604,19 +689,22 @@ function RobotsBanner() {
 }
 
 function CarouselSnapBanner() {
+  const isMobile = useIsMobile();
   return (
     <div style={{
       gridColumn: "span 2",
       background: "linear-gradient(135deg, rgba(80,120,255,.06) 0%, rgba(120,80,255,.06) 100%)",
       border: "1px solid rgba(100,130,255,.22)",
-      borderRadius: 12, padding: "28px 32px",
-      display: "flex", alignItems: "center", justifyContent: "space-between", gap: 24,
+      borderRadius: 12, padding: isMobile ? "20px 18px" : "28px 32px",
+      display: "flex", flexDirection: isMobile ? "column" : "row" as const,
+      alignItems: isMobile ? "flex-start" : "center",
+      justifyContent: "space-between", gap: isMobile ? 16 : 24,
     }}>
       <div>
         <span style={{ fontSize: 10, fontWeight: 800, letterSpacing: ".1em", textTransform: "uppercase", color: "#8fa8ff", display: "block", marginBottom: 8 }}>
           Destaque · Carrosséis
         </span>
-        <h3 style={{ fontSize: 20, fontWeight: 900, color: "var(--t1)", lineHeight: 1.2, marginBottom: 6 }}>
+        <h3 style={{ fontSize: isMobile ? 16 : 20, fontWeight: 900, color: "var(--t1)", lineHeight: 1.2, marginBottom: 6 }}>
           Carousel Snap.<br />Carrosséis Instagram com IA em minutos.
         </h3>
         <p style={{ fontSize: 13, color: "var(--t2)", maxWidth: 480 }}>
@@ -634,6 +722,7 @@ function CarouselSnapBanner() {
           color: "#fff",
           fontSize: 12, fontWeight: 800, letterSpacing: ".05em", textTransform: "uppercase",
           padding: "13px 24px", borderRadius: 8, textDecoration: "none", whiteSpace: "nowrap" as const, flexShrink: 0,
+          alignSelf: isMobile ? "stretch" : "auto", textAlign: "center",
         }}
       >
         Experimentar Grátis →

@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { SIDEBAR_CATEGORIES } from "@/data/tools";
 import { useLang } from "@/lib/i18n";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface LeftNavProps {
   activeCat?: string;
@@ -27,7 +28,61 @@ const LINKS = [
 const COLLAPSED_W = 52;
 const EXPANDED_W = 220;
 
+function MobileBottomNav() {
+  const [location, navigate] = useLocation();
+  const { t } = useLang();
+
+  return (
+    <nav style={{
+      position: "fixed",
+      bottom: 0,
+      left: 0,
+      right: 0,
+      zIndex: 200,
+      background: "rgba(13,13,15,0.97)",
+      backdropFilter: "blur(16px)",
+      borderTop: "1px solid var(--border-clr)",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "space-around",
+      height: 60,
+      paddingBottom: "env(safe-area-inset-bottom)",
+    }}>
+      {NAV_ITEMS.map((item) => {
+        const active = location === item.href || (item.href !== "/" && location.startsWith(item.href));
+        const label = item.labelKey ? t(item.labelKey) : item.label;
+        return (
+          <button
+            key={item.href}
+            onClick={() => navigate(item.href)}
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              gap: 3,
+              background: "transparent",
+              border: "none",
+              cursor: "pointer",
+              padding: "6px 20px",
+              color: active ? "var(--clr-accent)" : "var(--t3)",
+              fontFamily: "inherit",
+              transition: "color .12s",
+              flex: 1,
+            }}
+          >
+            <span style={{ fontSize: 20 }}>{item.icon}</span>
+            <span style={{ fontSize: 9, fontWeight: active ? 800 : 600, letterSpacing: ".04em", textTransform: "uppercase" }}>
+              {label}
+            </span>
+          </button>
+        );
+      })}
+    </nav>
+  );
+}
+
 export default function LeftNav({ activeCat, onCatClick, showCats = false, onCollapseChange }: LeftNavProps) {
+  const isMobile = useIsMobile();
   const [location, navigate] = useLocation();
   const { t } = useLang();
   const [collapsed, setCollapsed] = useState(() => {
@@ -40,6 +95,10 @@ export default function LeftNav({ activeCat, onCatClick, showCats = false, onCol
   }, [collapsed, onCollapseChange]);
 
   const toggle = () => setCollapsed((c) => !c);
+
+  if (isMobile) {
+    return <MobileBottomNav />;
+  }
 
   return (
     <aside style={{
