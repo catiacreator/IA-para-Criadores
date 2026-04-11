@@ -4,6 +4,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { getToken } from "@/lib/auth";
 import LeftNav from "@/components/LeftNav";
 import { TOOLS } from "@/data/tools";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const API_BASE = "/api/forum";
 
@@ -602,11 +603,13 @@ export default function Forum() {
 
   const canPost = session && (session.status === "approved" || session.isAdmin);
 
+  const isMobile = useIsMobile();
+
   return (
-    <div style={{ fontFamily: "'Montserrat', sans-serif", background: "var(--bg)", minHeight: "100vh", color: "var(--t1)" }}>
+    <div style={{ fontFamily: "'Montserrat', sans-serif", background: "var(--bg)", minHeight: "100vh", color: "var(--t1)", paddingBottom: isMobile ? 60 : 0 }}>
       <nav style={{
         background: "rgba(13,13,15,0.96)", backdropFilter: "blur(12px)",
-        borderBottom: "1px solid var(--border-clr)", padding: "0 24px",
+        borderBottom: "1px solid var(--border-clr)", padding: isMobile ? "0 16px" : "0 24px",
         height: 56, display: "flex", alignItems: "center", justifyContent: "space-between",
         position: "sticky", top: 0, zIndex: 100,
       }}>
@@ -619,23 +622,23 @@ export default function Forum() {
             display: "flex", alignItems: "center", justifyContent: "center",
             fontSize: 11, fontWeight: 900, color: "#fff",
           }}>IA</div>
-          <div style={{ fontSize: 13, fontWeight: 800, color: "var(--t1)" }}>
+          <div style={{ fontSize: 13, fontWeight: 800, color: "var(--t1)", whiteSpace: "nowrap" }}>
             IA para <em style={{ fontStyle: "normal", color: "var(--clr-accent)" }}>Criadores</em>
           </div>
         </button>
         {session && (
           <button onClick={() => navigate("/perfil")} style={{
             background: "rgba(255,107,53,.12)", border: "1px solid rgba(255,107,53,.3)",
-            color: "var(--clr-accent)", padding: "7px 14px", borderRadius: 7,
-            fontSize: 11, fontWeight: 800, cursor: "pointer", fontFamily: "inherit",
-          }}>O meu perfil</button>
+            color: "var(--clr-accent)", padding: isMobile ? "6px 10px" : "7px 14px", borderRadius: 7,
+            fontSize: isMobile ? 10 : 11, fontWeight: 800, cursor: "pointer", fontFamily: "inherit", whiteSpace: "nowrap",
+          }}>{isMobile ? "Perfil" : "O meu perfil"}</button>
         )}
       </nav>
 
       <div style={{ display: "flex", maxWidth: 1100, margin: "0 auto", minHeight: "calc(100vh - 56px)" }}>
         <LeftNav />
 
-        <main style={{ flex: 1, padding: "28px 32px 60px", minWidth: 0 }}>
+        <main style={{ flex: 1, padding: isMobile ? "20px 14px 40px" : "28px 32px 60px", minWidth: 0 }}>
           <div style={{ maxWidth: 640, margin: "0 auto" }}>
 
             <div style={{ marginBottom: 20 }}>
